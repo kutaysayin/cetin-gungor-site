@@ -28,7 +28,7 @@ const navItems = [
   { label: "Profilim", href: "/portal/profil", icon: User },
   { label: "Etkinliklerim", href: "/portal/etkinliklerim", icon: Calendar },
   { label: "Aidat Durumu", href: "/portal/aidat", icon: CreditCard },
-  { label: "Odeme", href: "/portal/odeme", icon: Wallet },
+  { label: "Ödeme", href: "/portal/odeme", icon: Wallet },
   { label: "Belgelerim", href: "/portal/belgelerim", icon: FileText },
   { label: "Avantajlar", href: "/portal/avantajlar", icon: Gift },
 ];
@@ -103,7 +103,7 @@ export default function PortalSidebar({ userName, companyName }: PortalSidebarPr
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white/60 hover:bg-white/5 hover:text-red-300 transition-all duration-150 border-l-2 border-transparent"
         >
           <LogOut size={16} />
-          Cikis Yap
+          Çıkış Yap
         </button>
       </div>
     </aside>

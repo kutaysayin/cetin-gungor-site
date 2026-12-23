@@ -6,6 +6,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Building } from "lucide-react";
+import { etiket } from "@/lib/etiketler";
 
 interface NewsCardProps {
   title: string;
@@ -38,6 +39,7 @@ export default function NewsCard({
 }: NewsCardProps) {
   const date = new Date(publishedAt);
   const formatted = date.toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -70,7 +72,7 @@ export default function NewsCard({
         <span
           className={`absolute bottom-3 left-3 px-2.5 py-1 text-xs font-semibold rounded-full text-white ${getCategoryBg(category)}`}
         >
-          {category}
+          {etiket(category)}
         </span>
       </div>
 

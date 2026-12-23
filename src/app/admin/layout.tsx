@@ -4,9 +4,10 @@ import { authOptions } from "@/lib/auth";
 import { ExternalLink } from "lucide-react";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import { ToastProvider } from "@/components/admin/Toast";
+import DemoNotu from "@/components/ui/DemoNotu";
 
 export const metadata = {
-  title: "Yonetim Paneli | Manisa Insaat Malzemecileri Dernegi",
+  title: "Yönetim Paneli | Manisa İnşaat Malzemecileri Derneği",
 };
 
 export default async function AdminLayout({
@@ -35,7 +36,7 @@ export default async function AdminLayout({
           {/* Top bar */}
           <header className="sticky top-0 z-30 bg-white border-b border-neutral-200 px-6 py-3 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-neutral-800 pl-12 lg:pl-0">
-              Yonetim Paneli
+              Yönetim Paneli
             </h2>
             <a
               href="/"
@@ -44,12 +45,15 @@ export default async function AdminLayout({
               className="flex items-center gap-1.5 text-sm text-primary-500 hover:text-primary-700 transition"
             >
               <ExternalLink className="w-4 h-4" />
-              <span className="hidden sm:inline">Siteyi Goruntule</span>
+              <span className="hidden sm:inline">Siteyi Görüntüle</span>
             </a>
           </header>
 
           {/* Page content */}
-          <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
+          <main className="flex-1 p-4 md:p-6 lg:p-8">
+            <DemoNotu className="mb-6" />
+            {children}
+          </main>
         </div>
       </div>
     </ToastProvider>

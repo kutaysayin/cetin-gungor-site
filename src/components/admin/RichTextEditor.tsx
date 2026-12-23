@@ -43,7 +43,7 @@ function ToolbarButton({
 export default function RichTextEditor({
   content,
   onChange,
-  placeholder = "Icerik yazin...",
+  placeholder = "İçerik yazın...",
 }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [
@@ -72,7 +72,7 @@ export default function RichTextEditor({
   });
 
   const addImage = useCallback(() => {
-    const url = window.prompt("Gorsel URL giriniz:");
+    const url = window.prompt("Görsel URL giriniz:");
     if (url && editor) {
       editor.chain().focus().setImage({ src: url }).run();
     }
@@ -108,14 +108,14 @@ export default function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           active={editor.isActive("bold")}
-          title="Kalin"
+          title="Kalın"
         >
           <strong>B</strong>
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleItalic().run()}
           active={editor.isActive("italic")}
-          title="Italik"
+          title="İtalik"
         >
           <em>I</em>
         </ToolbarButton>
@@ -127,7 +127,7 @@ export default function RichTextEditor({
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }
           active={editor.isActive("heading", { level: 2 })}
-          title="Baslik 2"
+          title="Başlık 2"
         >
           H2
         </ToolbarButton>
@@ -136,7 +136,7 @@ export default function RichTextEditor({
             editor.chain().focus().toggleHeading({ level: 3 }).run()
           }
           active={editor.isActive("heading", { level: 3 })}
-          title="Baslik 3"
+          title="Başlık 3"
         >
           H3
         </ToolbarButton>
@@ -153,7 +153,7 @@ export default function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           active={editor.isActive("orderedList")}
-          title="Numarali Liste"
+          title="Numaralı Liste"
         >
           1. Liste
         </ToolbarButton>
@@ -163,17 +163,17 @@ export default function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
           active={editor.isActive("blockquote")}
-          title="Alinti"
+          title="Alıntı"
         >
-          &ldquo; Alinti
+          &ldquo; Alıntı
         </ToolbarButton>
 
         <ToolbarButton onClick={addLink} active={editor.isActive("link")} title="Link">
           &#128279; Link
         </ToolbarButton>
 
-        <ToolbarButton onClick={addImage} title="Gorsel">
-          &#128248; Gorsel
+        <ToolbarButton onClick={addImage} title="Görsel">
+          &#128248; Görsel
         </ToolbarButton>
       </div>
 

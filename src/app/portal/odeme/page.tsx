@@ -31,13 +31,13 @@ interface Payment {
 const typeBadge: Record<string, { label: string; className: string }> = {
   AIDAT: { label: "Aidat", className: "bg-blue-50 text-blue-700 ring-1 ring-blue-200" },
   ETKINLIK: { label: "Etkinlik", className: "bg-green-50 text-green-700 ring-1 ring-green-200" },
-  DIGER: { label: "Diger", className: "bg-neutral-100 text-neutral-600 ring-1 ring-neutral-200" },
+  DIGER: { label: "Diğer", className: "bg-neutral-100 text-neutral-600 ring-1 ring-neutral-200" },
 };
 
 const statusBadge: Record<string, { label: string; className: string }> = {
   BEKLEMEDE: { label: "Beklemede", className: "bg-amber-50 text-amber-700 ring-1 ring-amber-200" },
-  ODENDI: { label: "Odendi", className: "bg-green-50 text-green-700 ring-1 ring-green-200" },
-  IPTAL: { label: "Iptal", className: "bg-red-50 text-red-700 ring-1 ring-red-200" },
+  ODENDI: { label: "Ödendi", className: "bg-green-50 text-green-700 ring-1 ring-green-200" },
+  IPTAL: { label: "İptal", className: "bg-red-50 text-red-700 ring-1 ring-red-200" },
 };
 
 function formatCurrency(amount: number): string {
@@ -51,6 +51,7 @@ function formatCurrency(amount: number): string {
 function formatDate(dateStr: string | null): string {
   if (!dateStr) return "-";
   return new Date(dateStr).toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -144,11 +145,11 @@ export default function OdemePage() {
         fetchPayments();
       } else {
         const err = await res.json();
-        alert(err.error || "Odeme islemi basarisiz");
+        alert(err.error || "Ödeme işlemi başarısız");
         setProcessing(false);
       }
     } catch {
-      alert("Bir hata olustu");
+      alert("Bir hata oluştu");
       setProcessing(false);
     }
   }
@@ -164,9 +165,9 @@ export default function OdemePage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-primary">Odeme</h1>
+        <h1 className="text-2xl font-bold text-primary">Ödeme</h1>
         <p className="text-sm text-neutral-400 mt-1">
-          Bekleyen odemelerinizi goruntuleyin ve online odeme yapin.
+          Bekleyen ödemelerinizi görüntüleyin ve online ödeme yapın.
         </p>
       </div>
 
@@ -175,7 +176,7 @@ export default function OdemePage() {
         <div className="space-y-3">
           <h2 className="font-semibold text-primary text-sm flex items-center gap-2">
             <Clock size={16} className="text-amber-500" />
-            Bekleyen Odemeler ({pendingPayments.length})
+            Bekleyen Ödemeler ({pendingPayments.length})
           </h2>
           {pendingPayments.map((payment) => {
             const tb = typeBadge[payment.type] || typeBadge.DIGER;
@@ -208,7 +209,7 @@ export default function OdemePage() {
                     onClick={() => openModal(payment)}
                     className="mt-2 px-4 py-1.5 rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 text-white text-xs font-semibold hover:shadow-lg transition-all"
                   >
-                    Ode
+                    Öde
                   </button>
                 </div>
               </div>
@@ -218,8 +219,8 @@ export default function OdemePage() {
       ) : (
         <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 p-8 text-center">
           <BadgeCheck size={40} className="text-green-400 mx-auto mb-3" />
-          <p className="font-semibold text-primary text-sm">Bekleyen odemeniz bulunmuyor</p>
-          <p className="text-xs text-neutral-400 mt-1">Tum odemeleriniz guncel.</p>
+          <p className="font-semibold text-primary text-sm">Bekleyen ödemeniz bulunmuyor</p>
+          <p className="text-xs text-neutral-400 mt-1">Tüm ödemeleriniz güncel.</p>
         </div>
       )}
 
@@ -229,13 +230,13 @@ export default function OdemePage() {
           <div className="px-5 py-4 border-b border-neutral-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <History size={16} className="text-secondary-500" />
-              <h2 className="font-semibold text-primary text-sm">Odeme Gecmisi</h2>
+              <h2 className="font-semibold text-primary text-sm">Ödeme Geçmişi</h2>
             </div>
             <Link
               href="/portal/odeme/gecmis"
               className="text-xs text-secondary-600 hover:text-secondary-700 font-medium"
             >
-              Tumunu Gor
+              Tümünü Gör
             </Link>
           </div>
           <div className="divide-y divide-neutral-50">
@@ -269,7 +270,7 @@ export default function OdemePage() {
                       {formatCurrency(payment.amount)}
                     </p>
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-50 text-green-700 ring-1 ring-green-200">
-                      Odendi
+                      Ödendi
                     </span>
                   </div>
                 </div>
@@ -301,7 +302,7 @@ export default function OdemePage() {
                 <div className="px-6 py-4 border-b border-neutral-100 flex items-center justify-between">
                   <h3 className="font-bold text-primary flex items-center gap-2">
                     <CreditCard size={18} className="text-secondary-500" />
-                    Odeme Yap
+                    Ödeme Yap
                   </h3>
                   {!processing && !success && (
                     <button
@@ -324,13 +325,13 @@ export default function OdemePage() {
                       <CheckCircle2 size={64} className="text-green-500 mx-auto mb-4" />
                     </motion.div>
                     <h4 className="text-lg font-bold text-primary mb-2">
-                      Odeme Basarili!
+                      Ödeme Başarılı!
                     </h4>
                     <p className="text-sm text-neutral-500 mb-3">
-                      Odemeniz basariyla tamamlandi.
+                      Ödemeniz başarıyla tamamlandı.
                     </p>
                     <div className="bg-neutral-50 rounded-xl px-4 py-3 inline-block">
-                      <p className="text-xs text-neutral-400 mb-1">Islem No</p>
+                      <p className="text-xs text-neutral-400 mb-1">İşlem No</p>
                       <p className="font-mono text-sm text-primary font-semibold">{success}</p>
                     </div>
                     <button
@@ -347,13 +348,13 @@ export default function OdemePage() {
                     <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-start gap-2">
                       <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
                       <p className="text-xs text-amber-700 leading-relaxed">
-                        Bu bir demo odeme sayfasidir. Gercek odeme islemi yapilmaz.
+                        Bu bir demo ödeme sayfasıdır. Gerçek ödeme işlemi yapılmaz.
                       </p>
                     </div>
 
                     {/* Amount */}
                     <div className="bg-neutral-50 rounded-xl p-4 text-center">
-                      <p className="text-xs text-neutral-400 mb-1">Odenecek Tutar</p>
+                      <p className="text-xs text-neutral-400 mb-1">Ödenecek Tutar</p>
                       <p className="text-3xl font-bold text-primary">
                         {formatCurrency(selectedPayment.amount)}
                       </p>
@@ -365,7 +366,7 @@ export default function OdemePage() {
                     {/* Card number */}
                     <div>
                       <label className="block text-xs font-semibold text-neutral-600 mb-1.5">
-                        Kart Numarasi
+                        Kart Numarası
                       </label>
                       <div className="relative">
                         <CreditCard
@@ -438,12 +439,12 @@ export default function OdemePage() {
                       {processing ? (
                         <>
                           <Loader2 size={16} className="animate-spin" />
-                          Odeme isleniyor...
+                          Ödeme işleniyor...
                         </>
                       ) : (
                         <>
                           <Wallet size={16} />
-                          Odemeyi Tamamla
+                          Ödemeyi Tamamla
                         </>
                       )}
                     </button>

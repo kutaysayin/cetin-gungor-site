@@ -23,6 +23,19 @@ Tarayicida http://localhost:3000 adresine gidin.
 
 ---
 
+## Tanıtım Modu
+
+Site varsayılan olarak tanıtım modundadır (`src/lib/demo.ts`):
+
+- Giriş sayfasında "Yönetici olarak gez" ve "Üye olarak gez" düğmeleri vardır; bilgiler herkese açıktır.
+- Veri değiştiren istekler sunucuda geri çevrilir (`src/proxy.ts`). Etkinlik kaydı ile ödeme denenebilir; ödeme yalnız canlandırılır.
+- Panelde yalnız örnek kişiler listelenir (`src/lib/db.ts`).
+- `npm run build`, derlemeden önce yayındaki veritabanında ilk tohumdan kalan eski metinleri ve tanıtım şifresini düzeltir (`prisma/canli-duzelt.mjs`). Satır eklemez, silmez.
+
+Gerçek kullanıma geçerken `DEMO_MODU=kapali` ortam değişkeni verilir ve hesapların şifresi değiştirilir.
+
+---
+
 ## Demo Senaryosu (Tahmini Sure: 20 dakika)
 
 ### 1. Anasayfa Turu (3 dk)
@@ -66,7 +79,7 @@ Tarayicida http://localhost:3000 adresine gidin.
 
 ### 6. Uyelik Sistemi (3 dk)
 - **Kayit:** `/kayit` → 3 adimli wizard gosterin (doldurmak zorunda degilsiniz)
-- **Giris:** `/giris` → `uye1@test.com` / `Test1234!` ile giris yapin
+- **Giris:** `/giris` → "Üye olarak gez" düğmesi (elle: `uye1@test.com` / `deneme`)
 - **Portal Dashboard:** `/portal` → Ozet kartlari, hizli erisim
 - `/portal/profil` → Profil duzenleme formu
 - `/portal/etkinliklerim` → Kayitli etkinlikler
@@ -78,7 +91,7 @@ Tarayicida http://localhost:3000 adresine gidin.
 - **Etkinlige Kayit:** `/etkinlikler` → Bir etkinlige gidin, "Kayit Ol" butonuna basin
 
 ### 7. Admin Paneli (5 dk)
-- **Cikis yapin**, ardindan `admin@cetingungor.org.tr` / `Admin123!` ile giris yapin
+- **Cikis yapin**, ardindan "Yönetici olarak gez" düğmesine basın (elle: `admin@cetingungor.org.tr` / `deneme`)
 - **Dashboard:** `/admin`
   - 6 ozet karti (uye, haber, etkinlik, yayin, mesaj sayilari)
   - Son haberler, mesajlar, yaklasan etkinlikler

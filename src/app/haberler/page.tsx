@@ -6,11 +6,11 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Haberler",
   description:
-    "Manisa Insaat Malzemecileri Dernegi guncel haberleri. Sektor haberleri, dernek duyurulari ve TIMFED gelismeleri.",
+    "Manisa İnşaat Malzemecileri Derneği güncel haberleri. Sektör haberleri, dernek duyuruları ve TIMFED gelişmeleri.",
   openGraph: {
     title: "Haberler",
     description:
-      "Manisa Insaat Malzemecileri Dernegi guncel haberleri. Sektor haberleri, dernek duyurulari ve TIMFED gelismeleri.",
+      "Manisa İnşaat Malzemecileri Derneği güncel haberleri. Sektör haberleri, dernek duyuruları ve TIMFED gelişmeleri.",
   },
 };
 import { ChevronLeft, ChevronRight, Newspaper } from "lucide-react";

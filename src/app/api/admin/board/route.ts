@@ -6,8 +6,8 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const boardMemberSchema = z.object({
-  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalidir"),
-  title: z.string().min(2, "Unvan en az 2 karakter olmalidir"),
+  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalıdır"),
+  title: z.string().min(2, "Unvan en az 2 karakter olmalıdır"),
   company: z.string().optional().nullable(),
   image: z.string().optional().nullable(),
   bio: z.string().optional().nullable(),
@@ -20,7 +20,7 @@ export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const members = await prisma.boardMember.findMany({
@@ -29,8 +29,8 @@ export async function GET() {
 
     return NextResponse.json({ members });
   } catch (error) {
-    console.error("Yonetim kurulu listesi hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Yönetim kurulu listesi hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -38,14 +38,14 @@ export async function POST(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const body = await request.json();
     const parsed = boardMemberSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ member }, { status: 201 });
   } catch (error) {
-    console.error("Yonetim kurulu ekleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Yönetim kurulu ekleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

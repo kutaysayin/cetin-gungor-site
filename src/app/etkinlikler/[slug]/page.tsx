@@ -18,6 +18,7 @@ import Badge from "@/components/ui/Badge";
 import SectionTitle from "@/components/ui/SectionTitle";
 import EventRegisterButton from "@/components/etkinlikler/EventRegisterButton";
 import { prisma } from "@/lib/db";
+import { trGirdi, trTarih } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -31,11 +32,12 @@ const TURKCE_GUNLER = [
 ];
 
 function formatTurkishDate(date: Date): string {
-  return `${TURKCE_GUNLER[date.getDay()]}, ${date.getDate()} ${TURKCE_AYLAR[date.getMonth()]} ${date.getFullYear()}`;
+  const d = trTarih(date);
+  return `${TURKCE_GUNLER[d.getUTCDay()]}, ${d.getUTCDate()} ${TURKCE_AYLAR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 function formatTime(date: Date): string {
-  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  return trGirdi(date).slice(11);
 }
 
 function buildShareUrls(url: string, title: string) {
@@ -148,7 +150,7 @@ export default async function EtkinlikDetayPage({ params }: Props) {
             : {}),
           organizer: {
             "@type": "Organization",
-            name: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+            name: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
             url: "https://cetingungor.org.tr",
           },
           eventStatus: isUpcoming
@@ -224,7 +226,7 @@ export default async function EtkinlikDetayPage({ params }: Props) {
                     {registrationCount}
                   </span>
                   {" / "}
-                  {etkinlik.capacity} kayitli
+                  {etkinlik.capacity} kayıtlı
                 </span>
               </p>
             )}
@@ -256,11 +258,11 @@ export default async function EtkinlikDetayPage({ params }: Props) {
                   <p className="text-neutral-500 text-sm mb-5">
                     {isLoggedIn
                       ? isRegistered
-                        ? "Bu etkinlige kayitlisiniz."
+                        ? "Bu etkinliğe kayıtlısınız."
                         : isFull
-                        ? "Bu etkinligin kontenjanı dolmustur."
-                        : "Bu etkinlige katilmak icin asagidaki butona tiklayin."
-                      : "Bu etkinlige kayit olmak icin uye girisi yapmaniz gerekmektedir."}
+                        ? "Bu etkinliğin kontenjanı dolmuştur."
+                        : "Bu etkinliğe katılmak için aşağıdaki butona tıklayın."
+                      : "Bu etkinliğe kayıt olmak için üye girişi yapmanız gerekmektedir."}
                   </p>
                   <EventRegisterButton
                     eventId={etkinlik.id}
@@ -410,7 +412,7 @@ export default async function EtkinlikDetayPage({ params }: Props) {
                     {isLoggedIn && isRegistered && (
                       <div className="mt-2">
                         <Badge color="green" size="sm">
-                          Kayitlisiniz
+                          Kayıtlısınız
                         </Badge>
                       </div>
                     )}
@@ -429,8 +431,8 @@ export default async function EtkinlikDetayPage({ params }: Props) {
             <SectionTitle title="Diğer Etkinlikler" className="mb-8" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {digerEtkinlikler.map((ev) => {
-                const d = new Date(ev.date);
-                const evIsUpcoming = d > now;
+                const d = trTarih(ev.date);
+                const evIsUpcoming = new Date(ev.date) > now;
                 return (
                   <a
                     key={ev.id}
@@ -440,10 +442,10 @@ export default async function EtkinlikDetayPage({ params }: Props) {
                     <div className="flex items-center gap-3 mb-3">
                       <div className="bg-secondary text-white rounded-xl px-2.5 py-1.5 text-center shrink-0">
                         <div className="text-[10px] font-bold tracking-widest uppercase opacity-90">
-                          {TURKCE_AYLAR[d.getMonth()].substring(0, 3).toUpperCase()}
+                          {TURKCE_AYLAR[d.getUTCMonth()].substring(0, 3).toUpperCase()}
                         </div>
                         <div className="text-xl font-bold leading-none">
-                          {d.getDate()}
+                          {d.getUTCDate()}
                         </div>
                       </div>
                       <div className="flex-1 min-w-0">

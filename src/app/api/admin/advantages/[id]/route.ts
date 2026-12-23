@@ -6,8 +6,8 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const updateAdvantageSchema = z.object({
-  companyName: z.string().min(2, "Firma adi en az 2 karakter olmalidir"),
-  description: z.string().min(5, "Aciklama en az 5 karakter olmalidir"),
+  companyName: z.string().min(2, "Firma adı en az 2 karakter olmalıdır"),
+  description: z.string().min(5, "Açıklama en az 5 karakter olmalıdır"),
   category: z.string().min(1, "Kategori gereklidir"),
   discount: z.string().optional().nullable(),
   contact: z.string().optional().nullable(),
@@ -21,7 +21,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -29,7 +29,7 @@ export async function PUT(
     const parsed = updateAdvantageSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -49,8 +49,8 @@ export async function PUT(
 
     return NextResponse.json({ advantage });
   } catch (error) {
-    console.error("Avantaj guncelleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Avantaj güncelleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -61,7 +61,7 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -70,7 +70,7 @@ export async function DELETE(
 
     return NextResponse.json({ message: "Avantaj silindi" });
   } catch (error) {
-    console.error("Avantaj silme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Avantaj silme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

@@ -1,7 +1,7 @@
 /* Uye giris formu — client component */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
@@ -9,7 +9,15 @@ import { motion } from "framer-motion";
 import { Building2, Eye, EyeOff, AlertCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
 
-export default function GirisForm() {
+interface DemoGirisi {
+  sifre: string;
+  hesaplar: { eposta: string; etiket: string; hedef: string }[];
+}
+
+/** Site başka bir sitenin penceresinde (portfolyo) açıksa tarayıcı oturum çerezini kabul etmez; giriş yeni sekmede yapılır. */
+const cercevede = () => window.self !== window.top;
+
+export default function GirisForm({ demo }: { demo: DemoGirisi | null }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,8 +25,7 @@ export default function GirisForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function girisYap(email: string, password: string, hedef: string) {
     setError(null);
     setLoading(true);
 
@@ -32,14 +39,40 @@ export default function GirisForm() {
       if (result?.error) {
         setError(result.error);
       } else {
-        router.push("/portal");
+        router.push(hedef);
       }
     } catch {
-      setError("Bir hata olustu, lutfen tekrar deneyin");
+      setError("Bir hata oluştu, lütfen tekrar deneyin");
     } finally {
       setLoading(false);
     }
   }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (cercevede()) {
+      window.open("/giris", "_blank");
+      setError("Giriş bu pencerenin içinde yapılamıyor, giriş sayfası yeni sekmede açıldı.");
+      return;
+    }
+    girisYap(email, password, "/portal");
+  }
+
+  /** Tanıtım hesabıyla giriş; çerçevede aynı işi yeni sekmedeki /giris?gez=... yapar. */
+  function gez(hedef: string) {
+    const hesap = demo?.hesaplar.find((h) => h.hedef === hedef);
+    if (!demo || !hesap) return;
+    if (cercevede()) window.open(`/giris?gez=${hedef}`, "_blank");
+    else girisYap(hesap.eposta, demo.sifre, hedef);
+  }
+
+  const denendi = useRef(false);
+  useEffect(() => {
+    const hedef = new URLSearchParams(window.location.search).get("gez");
+    if (!hedef || denendi.current || cercevede()) return;
+    denendi.current = true;
+    gez(hedef);
+  });
 
   return (
     <motion.div
@@ -55,12 +88,38 @@ export default function GirisForm() {
             <Building2 size={26} className="text-secondary-400" />
           </div>
           <h2 className="text-2xl font-bold text-primary-900 text-center">
-            Uye Giris Paneli
+            Üye Giriş Paneli
           </h2>
           <p className="text-neutral-500 text-sm mt-1 text-center">
-            Uye portalina erisim icin giris yapin
+            Üye portalına erişim için giriş yapın
           </p>
         </div>
+
+        {/* Tanitim girisi */}
+        {demo && (
+          <div className="mb-6 rounded-xl border border-secondary-200 bg-secondary-50 p-4 text-sm text-primary-800">
+            <p className="font-semibold">Tanıtım girişi</p>
+            <p className="mt-1">
+              Bu bir tanıtım sitesi. Üye portalını ve yönetim panelini tek tıkla gezebilirsiniz.
+            </p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {demo.hesaplar.map((h) => (
+                <button
+                  key={h.eposta}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => gez(h.hedef)}
+                  className="rounded-full border border-primary-800 px-4 py-2 font-medium text-primary-800 hover:bg-primary-800 hover:text-white transition-colors disabled:opacity-50"
+                >
+                  {h.etiket}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-xs">
+              Elle girmek için: {demo.hesaplar.map((h) => h.eposta).join(" ya da ")}, şifre: {demo.sifre}
+            </p>
+          </div>
+        )}
 
         {/* Hata mesaji */}
         {error && (
@@ -101,7 +160,7 @@ export default function GirisForm() {
               htmlFor="password"
               className="block text-sm font-medium text-primary-800 mb-1.5"
             >
-              Sifre
+              Şifre
             </label>
             <div className="relative">
               <input
@@ -118,7 +177,7 @@ export default function GirisForm() {
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-primary-700 transition-colors"
-                aria-label={showPassword ? "Sifreyi gizle" : "Sifreyi goster"}
+                aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -133,18 +192,18 @@ export default function GirisForm() {
             loading={loading}
             className="w-full mt-2"
           >
-            Giris Yap
+            Giriş Yap
           </Button>
         </form>
 
         {/* Alt link */}
         <p className="text-center text-sm text-neutral-500 mt-6">
-          Hesabiniz yok mu?{" "}
+          Hesabınız yok mu?{" "}
           <Link
             href="/kayit"
             className="text-secondary-600 font-medium hover:text-secondary-700 transition-colors"
           >
-            Uyelik Basvurusu
+            Üyelik Başvurusu
           </Link>
         </p>
       </div>

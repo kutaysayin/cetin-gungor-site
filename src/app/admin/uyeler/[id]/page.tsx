@@ -5,7 +5,7 @@ import UserEditForm from "./UserEditForm";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Uye Duzenleme" };
+export const metadata = { title: "Üye Düzenleme" };
 
 export default async function AdminUserDetailPage({
   params,
@@ -41,7 +41,7 @@ export default async function AdminUserDetailPage({
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
         <h1 className="font-display text-2xl md:text-3xl text-primary-900">
-          Uye Duzenleme
+          Üye Düzenleme
         </h1>
         <p className="text-neutral-500 mt-1">{user.name} — {user.email}</p>
       </div>
@@ -50,21 +50,21 @@ export default async function AdminUserDetailPage({
       <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <span className="text-neutral-400">Uyelik Tarihi</span>
+            <span className="text-neutral-400">Üyelik Tarihi</span>
             <p className="font-medium text-neutral-800">
-              {new Date(user.memberSince).toLocaleDateString("tr-TR")}
+              {new Date(user.memberSince).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
             </p>
           </div>
           <div>
-            <span className="text-neutral-400">Kayit Tarihi</span>
+            <span className="text-neutral-400">Kayıt Tarihi</span>
             <p className="font-medium text-neutral-800">
-              {new Date(user.createdAt).toLocaleDateString("tr-TR")}
+              {new Date(user.createdAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
             </p>
           </div>
           <div>
-            <span className="text-neutral-400">Son Guncelleme</span>
+            <span className="text-neutral-400">Son Güncelleme</span>
             <p className="font-medium text-neutral-800">
-              {new Date(user.updatedAt).toLocaleDateString("tr-TR")}
+              {new Date(user.updatedAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
             </p>
           </div>
         </div>

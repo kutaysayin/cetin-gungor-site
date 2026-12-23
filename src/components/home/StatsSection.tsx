@@ -13,10 +13,10 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { icon: Users, value: 150, suffix: "+", label: "Uye Firma" },
-  { icon: Calendar, value: 2024, suffix: "", label: "Kurulus Yili" },
+  { icon: Users, value: 150, suffix: "+", label: "Üye Firma" },
+  { icon: Calendar, value: 2024, suffix: "", label: "Kuruluş Yılı" },
   { icon: Award, value: 25, suffix: "+", label: "Etkinlik" },
-  { icon: Layers, value: 550, suffix: "+", label: "Alt Sektor" },
+  { icon: Layers, value: 550, suffix: "+", label: "Alt Sektör" },
 ];
 
 function CountUp({ target, suffix }: { target: number; suffix: string }) {

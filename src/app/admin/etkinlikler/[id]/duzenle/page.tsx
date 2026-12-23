@@ -4,7 +4,8 @@ import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import RichTextEditor from "@/components/admin/RichTextEditor";
-import { slugify } from "@/lib/utils";
+import { slugify, trGirdi } from "@/lib/utils";
+import { etiket } from "@/lib/etiketler";
 
 interface Registration {
   id: string;
@@ -58,7 +59,7 @@ export default function EditEventPage({
       try {
         const res = await fetch(`/api/admin/events/${id}`);
         if (!res.ok) {
-          setError("Etkinlik bulunamadi");
+          setError("Etkinlik bulunamadı");
           setFetching(false);
           return;
         }
@@ -67,15 +68,14 @@ export default function EditEventPage({
         setTitle(ev.title);
         setSlug(ev.slug);
         setDescription(ev.description);
-        // datetime-local icin format
-        setDate(new Date(ev.date).toISOString().slice(0, 16));
-        setEndDate(ev.endDate ? new Date(ev.endDate).toISOString().slice(0, 16) : "");
+        setDate(trGirdi(ev.date));
+        setEndDate(ev.endDate ? trGirdi(ev.endDate) : "");
         setLocation(ev.location || "");
         setImage(ev.image || "");
         setCapacity(ev.capacity ? String(ev.capacity) : "");
         setRegistrations(ev.registrations || []);
       } catch {
-        setError("Veri yuklenirken bir hata olustu");
+        setError("Veri yüklenirken bir hata oluştu");
       } finally {
         setFetching(false);
       }
@@ -112,7 +112,7 @@ export default function EditEventPage({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Bir hata olustu");
+        setError(data.error || "Bir hata oluştu");
         setLoading(false);
         return;
       }
@@ -120,7 +120,7 @@ export default function EditEventPage({
       setSuccess(true);
       setTimeout(() => router.push("/admin/etkinlikler"), 1000);
     } catch {
-      setError("Sunucu hatasi olustu");
+      setError("Sunucu hatası oluştu");
       setLoading(false);
     }
   }
@@ -145,16 +145,16 @@ export default function EditEventPage({
           href="/admin/etkinlikler"
           className="text-sm text-primary-600 hover:text-primary-800"
         >
-          &larr; Etkinliklere Don
+          &larr; Etkinliklere Dön
         </Link>
         <h1 className="font-display text-2xl md:text-3xl text-primary-900 mt-3">
-          Etkinlik Duzenle
+          Etkinlik Düzenle
         </h1>
       </div>
 
       {success && (
         <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl">
-          Etkinlik basariyla guncellendi! Yonlendiriliyorsunuz...
+          Etkinlik başarıyla güncellendi! Yönlendiriliyorsunuz...
         </div>
       )}
 
@@ -168,7 +168,7 @@ export default function EditEventPage({
         {/* Baslik */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Baslik *
+            Başlık *
           </label>
           <input
             type="text"
@@ -176,7 +176,7 @@ export default function EditEventPage({
             onChange={(e) => handleTitleChange(e.target.value)}
             required
             className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-            placeholder="Etkinlik basligi"
+            placeholder="Etkinlik başlığı"
           />
         </div>
 
@@ -211,7 +211,7 @@ export default function EditEventPage({
           </div>
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-              Bitis Tarihi
+              Bitiş Tarihi
             </label>
             <input
               type="datetime-local"
@@ -246,7 +246,7 @@ export default function EditEventPage({
               onChange={(e) => setCapacity(e.target.value)}
               min={1}
               className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-              placeholder="Sinirsiz"
+              placeholder="Sınırsız"
             />
           </div>
         </div>
@@ -254,7 +254,7 @@ export default function EditEventPage({
         {/* Gorsel URL */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Gorsel URL
+            Görsel URL
           </label>
           <input
             type="text"
@@ -268,12 +268,12 @@ export default function EditEventPage({
         {/* Aciklama */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Aciklama *
+            Açıklama *
           </label>
           <RichTextEditor
             content={description}
             onChange={setDescription}
-            placeholder="Etkinlik aciklamasini yazin..."
+            placeholder="Etkinlik açıklamasını yazın..."
           />
         </div>
 
@@ -284,13 +284,13 @@ export default function EditEventPage({
             disabled={loading || success}
             className="px-8 py-3 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Guncelleniyor..." : "Guncelle"}
+            {loading ? "Güncelleniyor..." : "Güncelle"}
           </button>
           <Link
             href="/admin/etkinlikler"
             className="px-6 py-3 text-neutral-600 hover:text-neutral-800 font-medium"
           >
-            Iptal
+            İptal
           </Link>
         </div>
       </form>
@@ -299,7 +299,7 @@ export default function EditEventPage({
       {registrations.length > 0 && (
         <div className="mt-12">
           <h2 className="font-display text-xl text-primary-900 mb-4">
-            Kayitli Katilimcilar ({registrations.length})
+            Kayıtlı Katılımcılar ({registrations.length})
           </h2>
           <div className="overflow-x-auto bg-white rounded-2xl shadow-sm border border-neutral-100">
             <table className="w-full text-left">
@@ -318,7 +318,7 @@ export default function EditEventPage({
                     Durum
                   </th>
                   <th className="px-5 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-                    Kayit Tarihi
+                    Kayıt Tarihi
                   </th>
                 </tr>
               </thead>
@@ -336,11 +336,11 @@ export default function EditEventPage({
                     </td>
                     <td className="px-5 py-3">
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        {reg.status}
+                        {etiket(reg.status)}
                       </span>
                     </td>
                     <td className="px-5 py-3 text-sm text-neutral-500">
-                      {new Date(reg.createdAt).toLocaleDateString("tr-TR")}
+                      {new Date(reg.createdAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
                     </td>
                   </tr>
                 ))}

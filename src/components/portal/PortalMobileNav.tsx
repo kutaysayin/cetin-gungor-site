@@ -19,7 +19,7 @@ const primaryTabs = [
 ];
 
 const moreTabs = [
-  { label: "Odeme", href: "/portal/odeme", icon: Wallet },
+  { label: "Ödeme", href: "/portal/odeme", icon: Wallet },
   { label: "Belgelerim", href: "/portal/belgelerim", icon: FileText },
   { label: "Avantajlar", href: "/portal/avantajlar", icon: Gift },
 ];
@@ -81,7 +81,7 @@ export default function PortalMobileNav() {
           />
           <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-2xl shadow-elevated p-5">
             <div className="flex items-center justify-between mb-4">
-              <p className="font-semibold text-primary text-sm">Diger Sayfalar</p>
+              <p className="font-semibold text-primary text-sm">Diğer Sayfalar</p>
               <button
                 onClick={() => setMoreOpen(false)}
                 className="p-1.5 rounded-full text-neutral-400 hover:bg-neutral-100"
@@ -108,7 +108,7 @@ export default function PortalMobileNav() {
                   className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition-colors duration-150"
                 >
                   <LogOut size={18} />
-                  Cikis Yap
+                  Çıkış Yap
                 </button>
               </li>
             </ul>

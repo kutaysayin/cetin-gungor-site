@@ -27,14 +27,14 @@ interface FormData {
 
 const SEKTORLER = [
   "Seramik & Fayans",
-  "Boya & Yalitim",
-  "Tesisat & Isitma",
-  "Elektrik & Aydinlatma",
-  "Hirdavat & Nalburiye",
-  "Diger",
+  "Boya & Yalıtım",
+  "Tesisat & Isıtma",
+  "Elektrik & Aydınlatma",
+  "Hırdavat & Nalburiye",
+  "Diğer",
 ];
 
-const STEP_LABELS = ["Kisisel Bilgiler", "Firma Bilgileri", "Onay"];
+const STEP_LABELS = ["Kişisel Bilgiler", "Firma Bilgileri", "Onay"];
 const STEP_ICONS = [User, Building2, ClipboardList];
 
 // ---- Step indicator ----
@@ -144,7 +144,7 @@ function Step1({
           autoComplete="name"
           value={data.name}
           onChange={(e) => onChange("name", e.target.value)}
-          placeholder="Ahmet Yilmaz"
+          placeholder="Ahmet Yılmaz"
           className={inputClass}
         />
       </FormInput>
@@ -173,7 +173,7 @@ function Step1({
         />
       </FormInput>
 
-      <FormInput id="password" label="Sifre" required error={errors.password}>
+      <FormInput id="password" label="Şifre" required error={errors.password}>
         <div className="relative">
           <input
             id="password"
@@ -188,14 +188,14 @@ function Step1({
             type="button"
             onClick={onTogglePass}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-primary-700 transition-colors"
-            aria-label={showPass ? "Sifreyi gizle" : "Sifreyi goster"}
+            aria-label={showPass ? "Şifreyi gizle" : "Şifreyi göster"}
           >
             {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
       </FormInput>
 
-      <FormInput id="passwordConfirm" label="Sifre Tekrar" required error={errors.passwordConfirm}>
+      <FormInput id="passwordConfirm" label="Şifre Tekrar" required error={errors.passwordConfirm}>
         <div className="relative">
           <input
             id="passwordConfirm"
@@ -203,14 +203,14 @@ function Step1({
             autoComplete="new-password"
             value={data.passwordConfirm}
             onChange={(e) => onChange("passwordConfirm", e.target.value)}
-            placeholder="Sifreyi tekrar girin"
+            placeholder="Şifreyi tekrar girin"
             className={`${inputClass} pr-11`}
           />
           <button
             type="button"
             onClick={onToggleConfirm}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-primary-700 transition-colors"
-            aria-label={showConfirm ? "Sifreyi gizle" : "Sifreyi goster"}
+            aria-label={showConfirm ? "Şifreyi gizle" : "Şifreyi göster"}
           >
             {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
@@ -232,25 +232,25 @@ function Step2({
 }) {
   return (
     <div className="space-y-5">
-      <FormInput id="companyName" label="Firma Adi" required error={errors.companyName}>
+      <FormInput id="companyName" label="Firma Adı" required error={errors.companyName}>
         <input
           id="companyName"
           type="text"
           value={data.companyName}
           onChange={(e) => onChange("companyName", e.target.value)}
-          placeholder="Yilmaz Insaat Malzemeleri Ltd."
+          placeholder="Yılmaz İnşaat Malzemeleri Ltd."
           className={inputClass}
         />
       </FormInput>
 
-      <FormInput id="sector" label="Sektor" required error={errors.sector}>
+      <FormInput id="sector" label="Sektör" required error={errors.sector}>
         <select
           id="sector"
           value={data.sector}
           onChange={(e) => onChange("sector", e.target.value)}
           className={inputClass}
         >
-          <option value="">Sektor secin...</option>
+          <option value="">Sektör seçin...</option>
           {SEKTORLER.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -309,8 +309,8 @@ function Step3({
     { label: "Ad Soyad", value: data.name },
     { label: "Email", value: data.email },
     { label: "Telefon", value: data.phone },
-    { label: "Firma Adi", value: data.companyName },
-    { label: "Sektor", value: data.sector },
+    { label: "Firma Adı", value: data.companyName },
+    { label: "Sektör", value: data.sector },
     { label: "Adres", value: data.address || "-" },
     { label: "Firma Telefonu", value: data.companyPhone || "-" },
     { label: "Web Sitesi", value: data.website || "-" },
@@ -321,7 +321,7 @@ function Step3({
       {/* Ozet tablosu */}
       <div className="bg-neutral-50 rounded-xl border border-neutral-200 overflow-hidden">
         <div className="px-4 py-3 bg-primary-50 border-b border-neutral-200">
-          <p className="text-sm font-semibold text-primary-800">Basvuru Ozeti</p>
+          <p className="text-sm font-semibold text-primary-800">Başvuru Özeti</p>
         </div>
         <dl className="divide-y divide-neutral-100">
           {rows.map(({ label, value }) => (
@@ -343,9 +343,9 @@ function Step3({
             className="mt-0.5 w-4 h-4 rounded border-neutral-300 text-secondary-500 focus:ring-secondary-400 cursor-pointer shrink-0"
           />
           <span className="text-sm text-neutral-600 leading-relaxed group-hover:text-neutral-800 transition-colors">
-            Kisisel verilerimin islenmesine iliskin{" "}
+            Kişisel verilerimin işlenmesine ilişkin{" "}
             <Link href="/kvkk" className="text-secondary-600 hover:underline font-medium">
-              aydinlatma metnini
+              aydınlatma metnini
             </Link>{" "}
             okudum, kabul ediyorum.
           </span>
@@ -394,27 +394,27 @@ export default function KayitForm() {
 
     if (s === 0) {
       if (!formData.name.trim() || formData.name.trim().length < 2)
-        newErrors.name = "Ad Soyad en az 2 karakter olmalidir";
+        newErrors.name = "Ad Soyad en az 2 karakter olmalıdır";
       if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
-        newErrors.email = "Gecerli bir email adresi giriniz";
+        newErrors.email = "Geçerli bir email adresi giriniz";
       if (!formData.phone.trim())
-        newErrors.phone = "Telefon numarasi gereklidir";
+        newErrors.phone = "Telefon numarası gereklidir";
       if (formData.password.length < 8)
-        newErrors.password = "Sifre en az 8 karakter olmalidir";
+        newErrors.password = "Şifre en az 8 karakter olmalıdır";
       if (formData.password !== formData.passwordConfirm)
-        newErrors.passwordConfirm = "Sifreler eslesmiyor";
+        newErrors.passwordConfirm = "Şifreler eşleşmiyor";
     }
 
     if (s === 1) {
       if (!formData.companyName.trim())
-        newErrors.companyName = "Firma adi gereklidir";
+        newErrors.companyName = "Firma adı gereklidir";
       if (!formData.sector)
-        newErrors.sector = "Sektor secimi gereklidir";
+        newErrors.sector = "Sektör seçimi gereklidir";
     }
 
     if (s === 2) {
       if (!formData.kvkk)
-        newErrors.kvkk = "Devam edebilmek icin KVKK metnini onaylamaniz gereklidir";
+        newErrors.kvkk = "Devam edebilmek için KVKK metnini onaylamanız gereklidir";
     }
 
     setErrors(newErrors);
@@ -459,7 +459,7 @@ export default function KayitForm() {
         setGlobalError(data.message);
       }
     } catch {
-      setGlobalError("Bir hata olustu, lutfen tekrar deneyin");
+      setGlobalError("Bir hata oluştu, lütfen tekrar deneyin");
     } finally {
       setLoading(false);
     }
@@ -478,14 +478,14 @@ export default function KayitForm() {
           <CheckCircle2 size={32} className="text-green-500" />
         </div>
         <h2 className="text-xl font-bold text-primary-900 mb-3">
-          Basvurunuz Alindi!
+          Başvurunuz Alındı!
         </h2>
         <p className="text-neutral-600 text-sm leading-relaxed mb-6">
-          Uyelik basvurunuz incelendikten sonra email adresinize bilgilendirme
-          yapilacaktir.
+          Üyelik başvurunuz incelendikten sonra email adresinize bilgilendirme
+          yapılacaktır.
         </p>
         <Button href="/" variant="primary" size="md">
-          Anasayfaya Don
+          Anasayfaya Dön
         </Button>
       </motion.div>
     );
@@ -496,9 +496,9 @@ export default function KayitForm() {
       <div className="bg-white rounded-2xl shadow-elevated p-8">
         {/* Baslik */}
         <div className="text-center mb-2">
-          <h2 className="text-2xl font-bold text-primary-900">Uyelik Basvurusu</h2>
+          <h2 className="text-2xl font-bold text-primary-900">Üyelik Başvurusu</h2>
           <p className="text-neutral-500 text-sm mt-1">
-            Lutfen bilgilerinizi eksiksiz doldurun
+            Lütfen bilgilerinizi eksiksiz doldurun
           </p>
         </div>
 
@@ -564,7 +564,7 @@ export default function KayitForm() {
 
           {step < 2 ? (
             <Button type="button" variant="primary" size="md" onClick={handleNext}>
-              Ileri
+              İleri
               <ChevronRight size={16} />
             </Button>
           ) : (
@@ -575,19 +575,19 @@ export default function KayitForm() {
               loading={loading}
               onClick={handleSubmit}
             >
-              Basvuruyu Gonder
+              Başvuruyu Gönder
             </Button>
           )}
         </div>
 
         {/* Giris linki */}
         <p className="text-center text-sm text-neutral-500 mt-5">
-          Zaten hesabiniz var mi?{" "}
+          Zaten hesabınız var mı?{" "}
           <Link
             href="/giris"
             className="text-secondary-600 font-medium hover:text-secondary-700 transition-colors"
           >
-            Giris Yapin
+            Giriş Yapın
           </Link>
         </p>
       </div>

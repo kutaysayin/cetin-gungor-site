@@ -48,7 +48,7 @@ export default function SettingsClient({
   const toast = useToast();
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    name: settings?.name ?? "Manisa Insaat Malzemecileri Dernegi",
+    name: settings?.name ?? "Manisa İnşaat Malzemecileri Derneği",
     description: settings?.description ?? "",
     address: settings?.address ?? "",
     phone: settings?.phone ?? "",
@@ -92,13 +92,13 @@ export default function SettingsClient({
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error ?? "Kaydetme basarisiz");
+        toast.error(data.error ?? "Kaydetme başarısız");
         return;
       }
 
       toast.success("Ayarlar kaydedildi");
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -113,7 +113,7 @@ export default function SettingsClient({
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField
-            label="Dernek Adi"
+            label="Dernek Adı"
             name="name"
             value={form.name}
             onChange={handleChange}
@@ -134,7 +134,7 @@ export default function SettingsClient({
             placeholder="+90 236 XXX XX XX"
           />
           <FormField
-            label="Aciklama"
+            label="Açıklama"
             name="description"
             type="textarea"
             value={form.description}
@@ -211,7 +211,7 @@ export default function SettingsClient({
           className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-medium transition disabled:opacity-50"
         >
           <Save className="w-4 h-4" />
-          {saving ? "Kaydediliyor..." : "Ayarlari Kaydet"}
+          {saving ? "Kaydediliyor..." : "Ayarları Kaydet"}
         </button>
       </div>
     </form>

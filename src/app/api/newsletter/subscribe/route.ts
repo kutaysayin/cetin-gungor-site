@@ -4,7 +4,7 @@ import { z } from "zod/v4";
 import { prisma } from "@/lib/db";
 
 const schema = z.object({
-  email: z.email("Gecerli bir email adresi giriniz"),
+  email: z.email("Geçerli bir email adresi giriniz"),
   name: z.string().optional(),
 });
 
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          message: parsed.error.issues[0]?.message ?? "Gecersiz email",
+          message: parsed.error.issues[0]?.message ?? "Geçersiz email",
         },
         { status: 400 }
       );
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     if (existing) {
       if (existing.active) {
         return NextResponse.json(
-          { success: false, message: "Bu email adresi zaten kayitli." },
+          { success: false, message: "Bu email adresi zaten kayıtlı." },
           { status: 409 }
         );
       }
@@ -47,11 +47,11 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Basariyla abone oldunuz!",
+      message: "Başarıyla abone oldunuz!",
     });
   } catch {
     return NextResponse.json(
-      { success: false, message: "Bir hata olustu, lutfen tekrar deneyin." },
+      { success: false, message: "Bir hata oluştu, lütfen tekrar deneyin." },
       { status: 500 }
     );
   }

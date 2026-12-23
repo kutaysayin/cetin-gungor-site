@@ -173,7 +173,7 @@ export default function Footer() {
               <div className="flex items-center gap-3 mb-5">
                 <FooterLogoIcon />
                 <div className="flex flex-col leading-none">
-                  <span className="font-bold text-white tracking-tight">Cetin Gungor</span>
+                  <span className="font-bold text-white tracking-tight">Çetin Güngör</span>
                   <span className="text-[10px] text-secondary-400 uppercase tracking-[0.08em] mt-0.5">
                     İnşaat Malzemecileri Derneği
                   </span>
@@ -267,7 +267,7 @@ export default function Footer() {
 
           {/* Alt çizgi */}
           <div className="border-t border-white/5 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-primary-400">
-            <span>© {new Date().getFullYear()} Cetin Gungor. Tüm hakları saklıdır.</span>
+            <span>© {new Date().getFullYear()} Çetin Güngör. Tüm hakları saklıdır.</span>
             <div className="flex items-center gap-4">
               <Link
                 href="/kvkk"

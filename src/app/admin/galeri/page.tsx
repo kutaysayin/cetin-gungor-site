@@ -4,7 +4,7 @@ import GalleryClient from "./GalleryClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Galeri Yonetimi" };
+export const metadata = { title: "Galeri Yönetimi" };
 
 export default async function AdminGalleryPage() {
   const albums = await prisma.galleryAlbum.findMany({
@@ -19,10 +19,10 @@ export default async function AdminGalleryPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl md:text-3xl text-primary-900">
-            Galeri Yonetimi
+            Galeri Yönetimi
           </h1>
           <p className="text-neutral-500 mt-1">
-            Toplam {albums.length} album
+            Toplam {albums.length} albüm
           </p>
         </div>
       </div>

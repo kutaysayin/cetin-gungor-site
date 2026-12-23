@@ -10,11 +10,11 @@ export const authOptions: AuthOptions = {
       name: "Credentials",
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Sifre", type: "password" },
+        password: { label: "Şifre", type: "password" },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
-          throw new Error("Email ve sifre gereklidir");
+          throw new Error("Email ve şifre gereklidir");
         }
 
         const user = await prisma.user.findUnique({
@@ -22,16 +22,16 @@ export const authOptions: AuthOptions = {
         });
 
         if (!user) {
-          throw new Error("Gecersiz email veya sifre");
+          throw new Error("Geçersiz email veya şifre");
         }
 
         if (!user.active) {
-          throw new Error("Hesabiniz henuz aktif edilmemistir");
+          throw new Error("Hesabınız henüz aktif edilmemiştir");
         }
 
         const isValid = await compare(credentials.password, user.password);
         if (!isValid) {
-          throw new Error("Gecersiz email veya sifre");
+          throw new Error("Geçersiz email veya şifre");
         }
 
         return {

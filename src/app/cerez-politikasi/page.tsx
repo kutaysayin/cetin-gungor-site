@@ -7,18 +7,18 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Cerez Politikasi",
+  title: "Çerez Politikası",
   description:
-    "Manisa Insaat Malzemecileri Dernegi Cerez Politikasi — web sitemizde kullanilan cerezler ve yonetimi hakkinda bilgilendirme.",
+    "Manisa İnşaat Malzemecileri Derneği Çerez Politikası — web sitemizde kullanılan çerezler ve yönetimi hakkında bilgilendirme.",
 };
 
 export default function CerezPolitikasiPage() {
   return (
     <>
       <PageHeader
-        title="Cerez Politikasi"
-        subtitle="Web sitemizde kullanilan cerezler hakkinda bilgilendirme"
-        breadcrumbs={[{ label: "Cerez Politikasi" }]}
+        title="Çerez Politikası"
+        subtitle="Web sitemizde kullanılan çerezler hakkında bilgilendirme"
+        breadcrumbs={[{ label: "Çerez Politikası" }]}
       />
 
       <section className="py-16 md:py-20">
@@ -27,36 +27,36 @@ export default function CerezPolitikasiPage() {
             {/* 1. Cerez Nedir? */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                1. Cerez Nedir?
+                1. Çerez Nedir?
               </h2>
               <p className="text-neutral-700 leading-relaxed">
-                Bu web sitesi, kullanici deneyimini iyilestirmek ve site
-                islevselligini saglamak amaciyla cerezler (cookies)
-                kullanmaktadir. Cerezler, web sitesini ziyaret ettiginizde
-                cihaziniza kaydedilen kucuk metin dosyalaridir.
+                Bu web sitesi, kullanıcı deneyimini iyileştirmek ve site
+                işlevselliğini sağlamak amacıyla çerezler (cookies)
+                kullanmaktadır. Çerezler, web sitesini ziyaret ettiğinizde
+                cihazınıza kaydedilen küçük metin dosyalarıdır.
               </p>
             </div>
 
             {/* 2. Kullanilan Cerez Turleri */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                2. Kullanilan Cerez Turleri
+                2. Kullanılan Çerez Türleri
               </h2>
               <div className="overflow-x-auto rounded-2xl border border-neutral-200">
                 <table className="w-full text-sm text-left">
                   <thead>
                     <tr className="bg-primary-50">
                       <th className="px-4 py-3 font-semibold text-primary-800">
-                        Cerez Adi
+                        Çerez Adı
                       </th>
                       <th className="px-4 py-3 font-semibold text-primary-800">
-                        Turu
+                        Türü
                       </th>
                       <th className="px-4 py-3 font-semibold text-primary-800">
-                        Amaci
+                        Amacı
                       </th>
                       <th className="px-4 py-3 font-semibold text-primary-800">
-                        Suresi
+                        Süresi
                       </th>
                     </tr>
                   </thead>
@@ -70,8 +70,8 @@ export default function CerezPolitikasiPage() {
                           Zorunlu
                         </span>
                       </td>
-                      <td className="px-4 py-3">Oturum yonetimi</td>
-                      <td className="px-4 py-3">Oturum suresi</td>
+                      <td className="px-4 py-3">Oturum yönetimi</td>
+                      <td className="px-4 py-3">Oturum süresi</td>
                     </tr>
                     <tr className="border-t border-neutral-100 bg-neutral-50/50">
                       <td className="px-4 py-3 font-mono text-xs">
@@ -83,9 +83,9 @@ export default function CerezPolitikasiPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        Guvenlik (CSRF korumasi)
+                        Güvenlik (CSRF koruması)
                       </td>
-                      <td className="px-4 py-3">Oturum suresi</td>
+                      <td className="px-4 py-3">Oturum süresi</td>
                     </tr>
                     <tr className="border-t border-neutral-100">
                       <td className="px-4 py-3 font-mono text-xs">
@@ -96,8 +96,8 @@ export default function CerezPolitikasiPage() {
                           Zorunlu
                         </span>
                       </td>
-                      <td className="px-4 py-3">Yonlendirme bilgisi</td>
-                      <td className="px-4 py-3">Oturum suresi</td>
+                      <td className="px-4 py-3">Yönlendirme bilgisi</td>
+                      <td className="px-4 py-3">Oturum süresi</td>
                     </tr>
                     <tr className="border-t border-neutral-100 bg-neutral-50/50">
                       <td className="px-4 py-3 font-mono text-xs">
@@ -108,8 +108,8 @@ export default function CerezPolitikasiPage() {
                           Zorunlu
                         </span>
                       </td>
-                      <td className="px-4 py-3">Cerez tercihi kaydi</td>
-                      <td className="px-4 py-3">1 yil</td>
+                      <td className="px-4 py-3">Çerez tercihi kaydı</td>
+                      <td className="px-4 py-3">1 yıl</td>
                     </tr>
                     <tr className="border-t border-neutral-100">
                       <td className="px-4 py-3 font-mono text-xs">_ga</td>
@@ -119,9 +119,9 @@ export default function CerezPolitikasiPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        Google Analytics ziyaretci takibi
+                        Google Analytics ziyaretçi takibi
                       </td>
-                      <td className="px-4 py-3">2 yil</td>
+                      <td className="px-4 py-3">2 yıl</td>
                     </tr>
                     <tr className="border-t border-neutral-100 bg-neutral-50/50">
                       <td className="px-4 py-3 font-mono text-xs">_gid</td>
@@ -143,20 +143,20 @@ export default function CerezPolitikasiPage() {
             {/* 3. Cerez Kategorileri */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                3. Cerez Kategorileri
+                3. Çerez Kategorileri
               </h2>
               <ul className="list-disc list-inside space-y-2 text-neutral-700 leading-relaxed">
                 <li>
-                  <strong>Zorunlu Cerezler:</strong> Site islevselligini saglar,
-                  devre disi birakilamaz.
+                  <strong>Zorunlu Çerezler:</strong> Site işlevselliğini sağlar,
+                  devre dışı bırakılamaz.
                 </li>
                 <li>
-                  <strong>Analitik Cerezler:</strong> Ziyaretci istatistikleri
-                  toplar, anonim veriler icerir.
+                  <strong>Analitik Çerezler:</strong> Ziyaretçi istatistikleri
+                  toplar, anonim veriler içerir.
                 </li>
                 <li>
-                  <strong>Pazarlama Cerezleri:</strong> Su an
-                  kullanilmamaktadir.
+                  <strong>Pazarlama Çerezleri:</strong> Şu an
+                  kullanılmamaktadır.
                 </li>
               </ul>
             </div>
@@ -164,23 +164,23 @@ export default function CerezPolitikasiPage() {
             {/* 4. Cerez Yonetimi */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                4. Cerez Yonetimi
+                4. Çerez Yönetimi
               </h2>
               <p className="text-neutral-700 leading-relaxed">
-                Tarayici ayarlarinizdan cerezleri yonetebilir veya
-                silebilirsiniz. Ancak zorunlu cerezleri devre disi birakmak
-                sitenin duzgun calismammasina neden olabilir.
+                Tarayıcı ayarlarınızdan çerezleri yönetebilir veya
+                silebilirsiniz. Ancak zorunlu çerezleri devre dışı bırakmak
+                sitenin düzgün çalışmamasına neden olabilir.
               </p>
             </div>
 
             {/* 5. Iletisim */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                5. Iletisim
+                5. İletişim
               </h2>
               <div className="bg-neutral-50 rounded-2xl p-6 space-y-2 text-neutral-700">
                 <p className="font-semibold text-primary-800">
-                  Manisa Insaat Malzemecileri Dernegi
+                  Manisa İnşaat Malzemecileri Derneği
                 </p>
                 <p>
                   <strong>Web:</strong>{" "}

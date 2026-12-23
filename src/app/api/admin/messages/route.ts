@@ -8,7 +8,7 @@ export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const messages = await prisma.contactMessage.findMany({
@@ -17,7 +17,7 @@ export async function GET() {
 
     return NextResponse.json({ messages });
   } catch (error) {
-    console.error("Mesaj listesi hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Mesaj listesi hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

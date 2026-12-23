@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
+import { trGirdiden } from "@/lib/utils";
 
 export async function GET(
   _request: NextRequest,
@@ -12,7 +13,7 @@ export async function GET(
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -31,20 +32,20 @@ export async function GET(
     });
 
     if (!event) {
-      return NextResponse.json({ error: "Etkinlik bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Etkinlik bulunamadı" }, { status: 404 });
     }
 
     return NextResponse.json({ event });
   } catch (error) {
-    console.error("Etkinlik getirme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Etkinlik getirme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
 const eventUpdateSchema = z.object({
-  title: z.string().min(1, "Baslik gereklidir"),
+  title: z.string().min(1, "Başlık gereklidir"),
   slug: z.string().min(1, "Slug gereklidir"),
-  description: z.string().min(1, "Aciklama gereklidir"),
+  description: z.string().min(1, "Açıklama gereklidir"),
   date: z.string().min(1, "Tarih gereklidir"),
   endDate: z.string().optional(),
   location: z.string().optional(),
@@ -59,7 +60,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -67,7 +68,7 @@ export async function PUT(
     const parsed = eventUpdateSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz veri";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz veri";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -76,7 +77,7 @@ export async function PUT(
     // Slug benzersizlik kontrolu (kendi id'si haric)
     const existingSlug = await prisma.event.findUnique({ where: { slug } });
     if (existingSlug && existingSlug.id !== id) {
-      return NextResponse.json({ error: "Bu slug zaten kullaniliyor" }, { status: 409 });
+      return NextResponse.json({ error: "Bu slug zaten kullanılıyor" }, { status: 409 });
     }
 
     const event = await prisma.event.update({
@@ -85,8 +86,8 @@ export async function PUT(
         title,
         slug,
         description,
-        date: new Date(date),
-        endDate: endDate ? new Date(endDate) : null,
+        date: trGirdiden(date),
+        endDate: endDate ? trGirdiden(endDate) : null,
         location: location || null,
         image: image || null,
         capacity: capacity ?? null,
@@ -95,9 +96,9 @@ export async function PUT(
 
     return NextResponse.json({ success: true, event });
   } catch (error) {
-    console.error("Etkinlik guncelleme hatasi:", error);
+    console.error("Etkinlik güncelleme hatası:", error);
     return NextResponse.json(
-      { error: "Sunucu hatasi olustu" },
+      { error: "Sunucu hatası oluştu" },
       { status: 500 }
     );
   }
@@ -110,7 +111,7 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -119,11 +120,11 @@ export async function DELETE(
     await prisma.eventRegistration.deleteMany({ where: { eventId: id } });
     await prisma.event.delete({ where: { id } });
 
-    return NextResponse.json({ success: true, message: "Etkinlik basariyla silindi" });
+    return NextResponse.json({ success: true, message: "Etkinlik başarıyla silindi" });
   } catch (error) {
-    console.error("Etkinlik silme hatasi:", error);
+    console.error("Etkinlik silme hatası:", error);
     return NextResponse.json(
-      { error: "Sunucu hatasi olustu" },
+      { error: "Sunucu hatası oluştu" },
       { status: 500 }
     );
   }

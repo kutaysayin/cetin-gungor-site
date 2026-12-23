@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Mail, Download, UserMinus, Users, UserCheck, UserX } from "lucide-react";
+import { hataMetni } from "@/lib/utils";
 
 interface Subscriber {
   id: string;
@@ -36,7 +37,7 @@ export default function AdminNewsletterPage() {
   }, [fetchSubscribers]);
 
   async function handleDeactivate(id: string) {
-    if (!confirm("Bu aboneyi devre disi birakmak istediginize emin misiniz?")) return;
+    if (!confirm("Bu aboneyi devre dışı bırakmak istediğinize emin mısınız?")) return;
     try {
       const res = await fetch("/api/admin/newsletter", {
         method: "DELETE",
@@ -47,6 +48,8 @@ export default function AdminNewsletterPage() {
         setSubscribers((prev) =>
           prev.map((s) => (s.id === id ? { ...s, active: false } : s))
         );
+      } else {
+        alert(await hataMetni(res, "Abone devre dışı bırakılamadı"));
       }
     } catch {
       // silent
@@ -54,12 +57,12 @@ export default function AdminNewsletterPage() {
   }
 
   function downloadCSV() {
-    const headers = ["Email", "Isim", "Durum", "Kayit Tarihi"];
+    const headers = ["Email", "İsim", "Durum", "Kayıt Tarihi"];
     const rows = subscribers.map((s) => [
       s.email,
       s.name ?? "-",
       s.active ? "Aktif" : "Pasif",
-      new Date(s.createdAt).toLocaleDateString("tr-TR"),
+      new Date(s.createdAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" }),
     ]);
     const csv = [headers, ...rows].map((r) => r.join(",")).join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
@@ -89,7 +92,7 @@ export default function AdminNewsletterPage() {
             Newsletter Aboneleri
           </h1>
           <p className="text-sm text-neutral-500 mt-1">
-            E-bulten abone listesini yonetin
+            E-bülten abone listesini yönetin
           </p>
         </div>
         <button
@@ -98,7 +101,7 @@ export default function AdminNewsletterPage() {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition disabled:opacity-50"
         >
           <Download className="w-4 h-4" />
-          CSV Indir
+          CSV İndir
         </button>
       </div>
 
@@ -153,11 +156,11 @@ export default function AdminNewsletterPage() {
 
         {/* Tablo */}
         {loading ? (
-          <div className="p-12 text-center text-neutral-400">Yukleniyor...</div>
+          <div className="p-12 text-center text-neutral-400">Yükleniyor...</div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center">
             <Mail className="w-12 h-12 mx-auto text-neutral-300 mb-3" />
-            <p className="text-neutral-500">Abone bulunamadi</p>
+            <p className="text-neutral-500">Abone bulunamadı</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -165,10 +168,10 @@ export default function AdminNewsletterPage() {
               <thead>
                 <tr className="bg-neutral-50 text-left">
                   <th className="px-4 py-3 font-semibold text-neutral-600">Email</th>
-                  <th className="px-4 py-3 font-semibold text-neutral-600">Isim</th>
-                  <th className="px-4 py-3 font-semibold text-neutral-600">Kayit Tarihi</th>
+                  <th className="px-4 py-3 font-semibold text-neutral-600">İsim</th>
+                  <th className="px-4 py-3 font-semibold text-neutral-600">Kayıt Tarihi</th>
                   <th className="px-4 py-3 font-semibold text-neutral-600">Durum</th>
-                  <th className="px-4 py-3 font-semibold text-neutral-600">Islemler</th>
+                  <th className="px-4 py-3 font-semibold text-neutral-600">İşlemler</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-100">
@@ -177,7 +180,7 @@ export default function AdminNewsletterPage() {
                     <td className="px-4 py-3 font-medium text-neutral-800">{sub.email}</td>
                     <td className="px-4 py-3 text-neutral-600">{sub.name ?? "-"}</td>
                     <td className="px-4 py-3 text-neutral-500">
-                      {new Date(sub.createdAt).toLocaleDateString("tr-TR")}
+                      {new Date(sub.createdAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -194,7 +197,7 @@ export default function AdminNewsletterPage() {
                       {sub.active && (
                         <button
                           onClick={() => handleDeactivate(sub.id)}
-                          title="Aboneligi Iptal Et"
+                          title="Aboneliği İptal Et"
                           className="p-1.5 rounded-lg hover:bg-red-50 text-neutral-400 hover:text-red-600 transition"
                         >
                           <UserMinus className="w-4 h-4" />

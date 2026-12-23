@@ -51,8 +51,8 @@ export default async function BoardPreview() {
       <div className="max-w-6xl mx-auto px-4">
         <AnimatedSection>
           <SectionTitle
-            title="Yonetim Kurulu"
-            linkText="Tum Yonetim →"
+            title="Yönetim Kurulu"
+            linkText="Tüm Yönetim →"
             linkHref="/hakkimizda/yonetim"
             className="mb-12"
           />

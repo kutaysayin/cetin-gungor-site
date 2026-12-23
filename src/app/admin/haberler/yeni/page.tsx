@@ -7,7 +7,7 @@ import RichTextEditor from "@/components/admin/RichTextEditor";
 import { slugify } from "@/lib/utils";
 
 const categories = [
-  { value: "SEKTOR", label: "Sektor" },
+  { value: "SEKTOR", label: "Sektör" },
   { value: "DERNEK", label: "Dernek" },
   { value: "TIMFED", label: "TIMFED" },
   { value: "DERNEKLERDEN", label: "Derneklerden" },
@@ -61,7 +61,7 @@ export default function NewNewsPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Bir hata olustu");
+        setError(data.error || "Bir hata oluştu");
         setLoading(false);
         return;
       }
@@ -69,7 +69,7 @@ export default function NewNewsPage() {
       setSuccess(true);
       setTimeout(() => router.push("/admin/haberler"), 1000);
     } catch {
-      setError("Sunucu hatasi olustu");
+      setError("Sunucu hatası oluştu");
       setLoading(false);
     }
   }
@@ -81,7 +81,7 @@ export default function NewNewsPage() {
           href="/admin/haberler"
           className="text-sm text-primary-600 hover:text-primary-800"
         >
-          &larr; Haberlere Don
+          &larr; Haberlere Dön
         </Link>
         <h1 className="font-display text-2xl md:text-3xl text-primary-900 mt-3">
           Yeni Haber Ekle
@@ -90,7 +90,7 @@ export default function NewNewsPage() {
 
       {success && (
         <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl">
-          Haber basariyla eklendi! Yonlendiriliyorsunuz...
+          Haber başarıyla eklendi! Yönlendiriliyorsunuz...
         </div>
       )}
 
@@ -104,7 +104,7 @@ export default function NewNewsPage() {
         {/* Baslik */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Baslik *
+            Başlık *
           </label>
           <input
             type="text"
@@ -112,7 +112,7 @@ export default function NewNewsPage() {
             onChange={(e) => handleTitleChange(e.target.value)}
             required
             className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-            placeholder="Haber basligi"
+            placeholder="Haber başlığı"
           />
         </div>
 
@@ -130,7 +130,7 @@ export default function NewNewsPage() {
             placeholder="haber-slug"
           />
           <p className="text-xs text-neutral-400 mt-1">
-            URL&apos;de kullanilacak benzersiz tanimlayici
+            URL&apos;de kullanılacak benzersiz tanımlayıcı
           </p>
         </div>
 
@@ -161,7 +161,7 @@ export default function NewNewsPage() {
               className="w-5 h-5 rounded border-neutral-300 text-primary-600 focus:ring-primary-400"
             />
             <label htmlFor="featured" className="text-sm font-medium text-neutral-700">
-              One Cikan Haber
+              Öne Çıkan Haber
             </label>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function NewNewsPage() {
         {/* Ozet */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Ozet * <span className="text-neutral-400">({excerpt.length}/200)</span>
+            Özet * <span className="text-neutral-400">({excerpt.length}/200)</span>
           </label>
           <textarea
             value={excerpt}
@@ -178,14 +178,14 @@ export default function NewNewsPage() {
             rows={3}
             maxLength={200}
             className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none resize-none"
-            placeholder="Haberin kisa ozeti (max 200 karakter)"
+            placeholder="Haberin kısa özeti (max 200 karakter)"
           />
         </div>
 
         {/* Gorsel URL */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Gorsel URL
+            Görsel URL
           </label>
           <input
             type="text"
@@ -199,12 +199,12 @@ export default function NewNewsPage() {
         {/* Icerik */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Icerik *
+            İçerik *
           </label>
           <RichTextEditor
             content={content}
             onChange={setContent}
-            placeholder="Haber icerigini yazin..."
+            placeholder="Haber içeriğini yazın..."
           />
         </div>
 
@@ -212,19 +212,19 @@ export default function NewNewsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-              Yazar Adi
+              Yazar Adı
             </label>
             <input
               type="text"
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-              placeholder="Yazar adi"
+              placeholder="Yazar adı"
             />
           </div>
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-              Yayin Tarihi
+              Yayın Tarihi
             </label>
             <input
               type="date"
@@ -248,7 +248,7 @@ export default function NewNewsPage() {
             href="/admin/haberler"
             className="px-6 py-3 text-neutral-600 hover:text-neutral-800 font-medium"
           >
-            Iptal
+            İptal
           </Link>
         </div>
       </form>

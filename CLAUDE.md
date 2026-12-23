@@ -96,9 +96,9 @@
 - **Header:** Auth-aware — giris yapmis kullanici icin dropdown menu (Portal, Cikis Yap)
 - **Seed Data:** 3 kullanici (admin + 2 uye), etkinlik kayitlari, iletisim mesajlari
 - **Test Kullanicilari:**
-  - Admin: admin@cetingungor.org.tr / Admin123!
-  - Uye 1: uye1@test.com / Test1234!
-  - Uye 2: uye2@test.com / Test1234!
+  - Admin: admin@cetingungor.org.tr / deneme
+  - Uye 1: uye1@test.com / deneme
+  - Uye 2: uye2@test.com / deneme
 - TypeScript: 0 hata, Build: basarili (32 route)
 
 ## Sprint 4 Tamamlanan Isler (Admin Paneli + SEO + KVKK)
@@ -178,12 +178,21 @@
 - **DEMO.md:** Manisa Belediyesi sunum rehberi (9 adimli senaryo, 20 dk)
 - TypeScript: 0 hata, Build: basarili (77 route)
 
+## Tanıtım Modu (Aralık 2026)
+- Giriş bilgileri herkese açık (`src/lib/demo-hesaplar.json`), bu yüzden `src/proxy.ts` veri değiştiren istekleri 403 ile geri çevirir; istisnalar `src/lib/demo.ts` içinde. Kapatmak: `DEMO_MODU=kapali`.
+- `src/lib/db.ts` tanıtımda yalnız örnek kişileri listeler; gerçek birinin formdan bıraktığı kayıt panelde görünmez.
+- `prisma/canli-duzelt.mjs` + `metin-duzeltme.json`: derlemede çalışan, tekrarlanabilir canlı veri düzeltmesi.
+- Site başka bir sitenin penceresinde (portfolyo) açıksa oturum çerezi kabul edilmez; giriş düğmeleri `/giris?gez=/admin` adresini yeni sekmede açar (`GirisForm.tsx`).
+- Üst menü ve alt bölüm `/admin` ile `/portal` altında gösterilmez (`src/components/layout/SiteKabugu.tsx`).
+- Tarih ve saatler Türkiye saatidir; sunucu UTC çalışır. Gösterirken ve formdan okurken `src/lib/utils.ts` içindeki `trTarih`, `trGirdi`, `trGirdiden` kullanılır.
+- Ekrandaki bütün metinler Türkçe harflerle yazılır.
+
 ## PROJE TAMAMLANDI
 - **Toplam Route:** 77 (22 statik + 55 dinamik)
 - **Toplam Sprint:** 6 (Sprint 1, 2, 2.5, 3, 4, 5)
 - **TypeScript:** 0 hata
 - **Build:** Basarili
-- **Test Kullanicilari:** Admin (admin@cetingungor.org.tr / Admin123!), Uye1 (uye1@test.com / Test1234!), Uye2 (uye2@test.com / Test1234!)
+- **Test Kullanicilari:** Admin (admin@cetingungor.org.tr / deneme), Uye1 (uye1@test.com / deneme), Uye2 (uye2@test.com / deneme)
 
 ## Animasyon Listesi
 - HeroSection: Staggered fade-in-up (0.15s arayla), floating gradient mesh blob'lari

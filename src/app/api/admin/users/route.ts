@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { searchParams } = new URL(request.url);
@@ -53,9 +53,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ users });
   } catch (error) {
-    console.error("Uye listesi hatasi:", error);
+    console.error("Üye listesi hatası:", error);
     return NextResponse.json(
-      { error: "Sunucu hatasi olustu" },
+      { error: "Sunucu hatası oluştu" },
       { status: 500 }
     );
   }

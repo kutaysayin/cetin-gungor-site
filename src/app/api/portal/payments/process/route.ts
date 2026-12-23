@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { DEMO_MODU } from "@/lib/demo";
 
 export async function POST(request: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -18,19 +19,22 @@ export async function POST(request: NextRequest) {
   const payment = await prisma.payment.findUnique({ where: { id: paymentId } });
 
   if (!payment) {
-    return NextResponse.json({ error: "Odeme bulunamadi" }, { status: 404 });
+    return NextResponse.json({ error: "Ödeme bulunamadı" }, { status: 404 });
   }
 
   if (payment.userId !== session.user.id) {
-    return NextResponse.json({ error: "Yetkisiz islem" }, { status: 403 });
+    return NextResponse.json({ error: "Yetkisiz işlem" }, { status: 403 });
   }
 
   if (payment.status !== "BEKLEMEDE") {
-    return NextResponse.json({ error: "Bu odeme zaten islenmis" }, { status: 400 });
+    return NextResponse.json({ error: "Bu ödeme zaten işlenmiş" }, { status: 400 });
   }
 
   // Generate transaction ID
   const transactionId = `TXN-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+
+  // Tanitim surumunde odeme yalniz canlandirilir, kayit degismez
+  if (DEMO_MODU) return NextResponse.json({ success: true, transactionId });
 
   // Update payment
   await prisma.payment.update({

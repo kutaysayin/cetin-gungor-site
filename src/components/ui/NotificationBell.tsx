@@ -15,26 +15,26 @@ interface Notification {
 const notifications: Notification[] = [
   {
     id: 1,
-    text: "Yeni etkinlik eklendi: TIMFED Bolge Toplantisi",
-    time: "2 saat once",
+    text: "Yeni etkinlik eklendi: TIMFED Bölge Toplantısı",
+    time: "2 saat önce",
     read: false,
   },
   {
     id: 2,
-    text: "Aidat odemeniz basariyla alindi",
-    time: "1 gun once",
+    text: "Aidat ödemeniz başarıyla alındı",
+    time: "1 gün önce",
     read: false,
   },
   {
     id: 3,
-    text: "Yeni haber: Sektor bulusma etkinligi",
-    time: "3 gun once",
+    text: "Yeni haber: Sektör buluşma etkinliği",
+    time: "3 gün önce",
     read: true,
   },
   {
     id: 4,
-    text: "Uyelik basvurunuz onaylandi",
-    time: "1 hafta once",
+    text: "Üyelik başvurunuz onaylandı",
+    time: "1 hafta önce",
     read: true,
   },
 ];
@@ -143,7 +143,7 @@ export default function NotificationBell({
                 onClick={() => setOpen(false)}
                 className="text-xs font-medium text-secondary-600 hover:text-secondary-700 transition-colors"
               >
-                Tum Bildirimleri Gor
+                Tüm Bildirimleri Gör
               </Link>
             </div>
           </motion.div>

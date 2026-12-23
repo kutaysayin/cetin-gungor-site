@@ -6,8 +6,8 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const updateUserSchema = z.object({
-  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalidir"),
-  email: z.email("Gecerli bir email adresi giriniz"),
+  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalıdır"),
+  email: z.email("Geçerli bir email adresi giriniz"),
   phone: z.string().optional().nullable(),
   companyName: z.string().optional().nullable(),
   sector: z.string().optional().nullable(),
@@ -24,7 +24,7 @@ export async function GET(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -51,13 +51,13 @@ export async function GET(
     });
 
     if (!user) {
-      return NextResponse.json({ error: "Kullanici bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 404 });
     }
 
     return NextResponse.json({ user });
   } catch (error) {
-    console.error("Uye detay hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Üye detay hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -68,7 +68,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -76,7 +76,7 @@ export async function PUT(
     const parsed = updateUserSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -87,7 +87,7 @@ export async function PUT(
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing && existing.id !== id) {
       return NextResponse.json(
-        { error: "Bu email adresi baska bir kullanici tarafindan kullaniliyor" },
+        { error: "Bu email adresi başka bir kullanıcı tarafından kullanılıyor" },
         { status: 409 }
       );
     }
@@ -109,7 +109,7 @@ export async function PUT(
 
     return NextResponse.json({ user: updated });
   } catch (error) {
-    console.error("Uye guncelleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Üye güncelleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

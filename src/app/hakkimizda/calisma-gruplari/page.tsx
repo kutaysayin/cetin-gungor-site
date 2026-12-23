@@ -13,13 +13,13 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Calisma Gruplari",
+  title: "Çalışma Grupları",
   description:
-    "Manisa Insaat Malzemecileri Dernegi calisma gruplari. Sektor gelistirme, egitim, dijital donusum ve daha fazlasi.",
+    "Manisa İnşaat Malzemecileri Derneği çalışma grupları. Sektör geliştirme, eğitim, dijital dönüşüm ve daha fazlası.",
   openGraph: {
-    title: "Calisma Gruplari",
+    title: "Çalışma Grupları",
     description:
-      "Manisa Insaat Malzemecileri Dernegi calisma gruplari. Sektor gelistirme, egitim, dijital donusum ve daha fazlasi.",
+      "Manisa İnşaat Malzemecileri Derneği çalışma grupları. Sektör geliştirme, eğitim, dijital dönüşüm ve daha fazlası.",
   },
 };
 import PageHeader from "@/components/ui/PageHeader";

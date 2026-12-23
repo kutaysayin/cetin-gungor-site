@@ -34,7 +34,7 @@ export default function DataTable<T extends Record<string, unknown>>({
   searchValue,
   onSearch,
   searchPlaceholder = "Ara...",
-  emptyMessage = "Kayit bulunamadi.",
+  emptyMessage = "Kayıt bulunamadı.",
 }: DataTableProps<T>) {
   return (
     <div className="bg-white rounded-2xl shadow-card overflow-hidden">
@@ -109,7 +109,7 @@ export default function DataTable<T extends Record<string, unknown>>({
       {pagination && pagination.totalPages > 1 && (
         <div className="flex items-center justify-between px-4 py-3 border-t border-neutral-200">
           <span className="text-sm text-neutral-500">
-            Toplam {pagination.total} kayit ({pagination.page}/{pagination.totalPages} sayfa)
+            Toplam {pagination.total} kayıt ({pagination.page}/{pagination.totalPages} sayfa)
           </span>
           <div className="flex items-center gap-2">
             <button

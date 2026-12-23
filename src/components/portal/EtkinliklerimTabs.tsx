@@ -17,6 +17,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Badge from "@/components/ui/Badge";
+import { trTarih } from "@/lib/utils";
 
 interface EventData {
   id: string;
@@ -40,6 +41,7 @@ interface EtkinliklerimTabsProps {
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr);
   return d.toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -51,7 +53,7 @@ function StatusBadge({ status }: { status: string }) {
     return (
       <span className="inline-flex items-center gap-1 text-green-700 bg-green-50 px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-green-100">
         <CheckCircle2 size={11} />
-        Onaylandi
+        Onaylandı
       </span>
     );
   }
@@ -59,7 +61,7 @@ function StatusBadge({ status }: { status: string }) {
     return (
       <span className="inline-flex items-center gap-1 text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-red-100">
         <XCircle size={11} />
-        Iptal Edildi
+        İptal Edildi
       </span>
     );
   }
@@ -97,13 +99,13 @@ function RegistrationCard({
       {/* Tarih bloku */}
       <div className="sm:w-20 flex-shrink-0 bg-primary-50 flex flex-row sm:flex-col items-center justify-center gap-2 sm:gap-0 px-4 py-4 sm:px-0 sm:py-5 text-center">
         <span className="text-[10px] font-bold text-secondary-500 uppercase tracking-wider">
-          {eventDate.toLocaleDateString("tr-TR", { month: "short" })}
+          {eventDate.toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul", month: "short" })}
         </span>
         <span className="text-2xl font-bold text-primary leading-none sm:mt-0.5">
-          {eventDate.getDate()}
+          {trTarih(eventDate).getUTCDate()}
         </span>
         <span className="text-[10px] text-neutral-400">
-          {eventDate.getFullYear()}
+          {trTarih(eventDate).getUTCFullYear()}
         </span>
       </div>
 
@@ -141,7 +143,7 @@ function RegistrationCard({
               <>
                 {confirmOpen ? (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs text-red-600">Emin misiniz?</span>
+                    <span className="text-xs text-red-600">Emin mısınız?</span>
                     <button
                       onClick={() => {
                         onCancel(reg.id);
@@ -156,7 +158,7 @@ function RegistrationCard({
                       onClick={() => setConfirmOpen(false)}
                       className="text-xs bg-neutral-100 text-neutral-600 hover:bg-neutral-200 px-2 py-0.5 rounded-lg font-medium transition-colors"
                     >
-                      Hayir
+                      Hayır
                     </button>
                   </div>
                 ) : (
@@ -165,7 +167,7 @@ function RegistrationCard({
                     className="text-xs text-neutral-400 hover:text-red-500 flex items-center gap-0.5 transition-colors"
                   >
                     <Trash2 size={11} />
-                    Iptal
+                    İptal
                   </button>
                 )}
               </>
@@ -183,12 +185,14 @@ export default function EtkinliklerimTabs({ upcoming, past }: EtkinliklerimTabsP
   const [localUpcoming, setLocalUpcoming] = useState(upcoming);
 
   async function handleCancel(registrationId: string) {
+    const reg = localUpcoming.find((r) => r.id === registrationId);
+    if (!reg) return;
     setCancelLoading(registrationId);
     try {
       const res = await fetch("/api/events/unregister", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ registrationId }),
+        body: JSON.stringify({ eventId: reg.event.id }),
       });
       if (res.ok) {
         setLocalUpcoming((prev) => prev.filter((r) => r.id !== registrationId));
@@ -199,8 +203,8 @@ export default function EtkinliklerimTabs({ upcoming, past }: EtkinliklerimTabsP
   }
 
   const tabs = [
-    { key: "upcoming" as const, label: "Kayitli Olduklarim", count: localUpcoming.length },
-    { key: "past" as const, label: "Gecmis Katilimlarim", count: past.length },
+    { key: "upcoming" as const, label: "Kayıtlı Olduklarım", count: localUpcoming.length },
+    { key: "past" as const, label: "Geçmiş Katılımlarım", count: past.length },
   ];
 
   const activeList = activeTab === "upcoming" ? localUpcoming : past;
@@ -222,7 +226,7 @@ export default function EtkinliklerimTabs({ upcoming, past }: EtkinliklerimTabsP
           >
             <Calendar size={14} />
             <span className="hidden sm:inline">{tab.label}</span>
-            <span className="sm:hidden">{tab.key === "upcoming" ? "Yaklaşan" : "Gecmis"}</span>
+            <span className="sm:hidden">{tab.key === "upcoming" ? "Yaklaşan" : "Geçmiş"}</span>
             <span
               className={[
                 "text-[11px] px-1.5 py-0.5 rounded-full font-medium",
@@ -251,15 +255,15 @@ export default function EtkinliklerimTabs({ upcoming, past }: EtkinliklerimTabsP
               <Calendar size={40} className="mx-auto mb-3 text-neutral-300" />
               <p className="text-sm text-neutral-400 font-medium">
                 {activeTab === "upcoming"
-                  ? "Henuz bir etkinlige kayit olmadiniz."
-                  : "Gecmis etkinlik kaydiniз bulunmuyor."}
+                  ? "Henüz bir etkinliğe kayıt olmadınız."
+                  : "Geçmiş etkinlik kaydınız bulunmuyor."}
               </p>
               {activeTab === "upcoming" && (
                 <Link
                   href="/etkinlikler"
                   className="mt-3 inline-flex items-center gap-1 text-sm text-accent-600 hover:text-accent-700 font-medium"
                 >
-                  Etkinliklere goz at <ArrowRight size={13} />
+                  Etkinliklere göz at <ArrowRight size={13} />
                 </Link>
               )}
             </div>

@@ -73,7 +73,7 @@ export default function FormField({
           disabled={disabled}
           className={`${baseClasses} ${borderClass}`}
         >
-          <option value="">{placeholder ?? "Seciniz..."}</option>
+          <option value="">{placeholder ?? "Seçiniz..."}</option>
           {options?.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}

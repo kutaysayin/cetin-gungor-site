@@ -4,7 +4,7 @@ import UsersListClient from "./UsersListClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Uye Yonetimi" };
+export const metadata = { title: "Üye Yönetimi" };
 
 export default async function AdminUsersPage() {
   const users = await prisma.user.findMany({
@@ -29,10 +29,10 @@ export default async function AdminUsersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl md:text-3xl text-primary-900">
-            Uye Yonetimi
+            Üye Yönetimi
           </h1>
           <p className="text-neutral-500 mt-1">
-            Toplam {users.length} uye
+            Toplam {users.length} üye
           </p>
         </div>
       </div>

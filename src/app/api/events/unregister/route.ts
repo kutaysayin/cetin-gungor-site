@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
       return NextResponse.json(
-        { success: false, message: "Bu islem icin giris yapmaniz gereklidir" },
+        { success: false, message: "Bu işlem için giriş yapmanız gereklidir" },
         { status: 401 }
       );
     }
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
     if (!registration) {
       return NextResponse.json(
-        { success: false, message: "Bu etkinlige kayitli degil siniz" },
+        { success: false, message: "Bu etkinliğe kayıtlı değilsiniz" },
         { status: 404 }
       );
     }
@@ -52,13 +52,13 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(
-      { success: true, message: "Etkinlik kaydiniz iptal edildi" },
+      { success: true, message: "Etkinlik kaydınız iptal edildi" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("Etkinlik iptal hatasi:", error);
+    console.error("Etkinlik iptal hatası:", error);
     return NextResponse.json(
-      { success: false, message: "Sunucu hatasi olustu, lutfen tekrar deneyin" },
+      { success: false, message: "Sunucu hatası oluştu, lütfen tekrar deneyin" },
       { status: 500 }
     );
   }

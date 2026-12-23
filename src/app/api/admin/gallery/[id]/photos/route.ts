@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const photoSchema = z.object({
-  url: z.string().min(1, "Fotograf URL'si gereklidir"),
+  url: z.string().min(1, "Fotoğraf URL'si gereklidir"),
   caption: z.string().optional().nullable(),
   order: z.number().int().optional(),
 });
@@ -18,7 +18,7 @@ export async function POST(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id: albumId } = await params;
@@ -26,14 +26,14 @@ export async function POST(
     // Album varligini kontrol et
     const album = await prisma.galleryAlbum.findUnique({ where: { id: albumId } });
     if (!album) {
-      return NextResponse.json({ error: "Album bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Albüm bulunamadı" }, { status: 404 });
     }
 
     const body = await request.json();
     const parsed = photoSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -57,8 +57,8 @@ export async function POST(
 
     return NextResponse.json({ photo }, { status: 201 });
   } catch (error) {
-    console.error("Fotograf ekleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Fotoğraf ekleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -66,21 +66,21 @@ export async function DELETE(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { searchParams } = new URL(request.url);
     const photoId = searchParams.get("photoId");
 
     if (!photoId) {
-      return NextResponse.json({ error: "Fotograf ID gereklidir" }, { status: 400 });
+      return NextResponse.json({ error: "Fotoğraf ID gereklidir" }, { status: 400 });
     }
 
     await prisma.galleryPhoto.delete({ where: { id: photoId } });
 
-    return NextResponse.json({ message: "Fotograf silindi" });
+    return NextResponse.json({ message: "Fotoğraf silindi" });
   } catch (error) {
-    console.error("Fotograf silme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Fotoğraf silme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

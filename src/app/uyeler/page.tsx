@@ -14,7 +14,7 @@ import { prisma } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Uyelerimiz | MANİMAD",
+  title: "Üyelerimiz | MANİMAD",
   description: "Dernek üyesi firma ve işletmeler",
 };
 

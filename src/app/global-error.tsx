@@ -27,7 +27,7 @@ export default function GlobalError({
               marginBottom: "1rem",
             }}
           >
-            Beklenmeyen Bir Hata Olustu
+            Beklenmeyen Bir Hata Oluştu
           </h1>
           <p
             style={{
@@ -36,7 +36,7 @@ export default function GlobalError({
               lineHeight: 1.6,
             }}
           >
-            Uygulamada kritik bir hata meydana geldi. Lutfen sayfayi yenileyin.
+            Uygulamada kritik bir hata meydana geldi. Lütfen sayfayı yenileyin.
           </p>
           <button
             onClick={reset}
@@ -50,7 +50,7 @@ export default function GlobalError({
               fontWeight: 600,
             }}
           >
-            Sayfayi Yenile
+            Sayfayı Yenile
           </button>
         </div>
       </body>

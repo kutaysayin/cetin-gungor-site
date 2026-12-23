@@ -8,7 +8,7 @@ export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const subscribers = await prisma.newsletter.findMany({
@@ -18,7 +18,7 @@ export async function GET() {
     return NextResponse.json({ subscribers });
   } catch {
     return NextResponse.json(
-      { error: "Sunucu hatasi" },
+      { error: "Sunucu hatası" },
       { status: 500 }
     );
   }
@@ -28,7 +28,7 @@ export async function DELETE(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const body = await request.json();
@@ -46,10 +46,10 @@ export async function DELETE(request: NextRequest) {
       data: { active: false },
     });
 
-    return NextResponse.json({ success: true, message: "Abone devre disi birakildi." });
+    return NextResponse.json({ success: true, message: "Abone devre dışı bırakıldı." });
   } catch {
     return NextResponse.json(
-      { error: "Sunucu hatasi" },
+      { error: "Sunucu hatası" },
       { status: 500 }
     );
   }

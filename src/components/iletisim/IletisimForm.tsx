@@ -6,12 +6,12 @@ import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 type FormState = "idle" | "loading" | "success" | "error";
 
 const KONU_SECENEKLERI = [
-  { value: "", label: "Konu seciniz..." },
+  { value: "", label: "Konu seçiniz..." },
   { value: "Genel Bilgi", label: "Genel Bilgi" },
-  { value: "Uyelik", label: "Üyelik" },
-  { value: "Sikayet/Oneri", label: "Şikayet / Öneri" },
-  { value: "Is Birligi", label: "İş Birliği" },
-  { value: "Diger", label: "Diğer" },
+  { value: "Üyelik", label: "Üyelik" },
+  { value: "Şikayet/Öneri", label: "Şikayet / Öneri" },
+  { value: "İş Birliği", label: "İş Birliği" },
+  { value: "Diğer", label: "Diğer" },
 ];
 
 export default function IletisimForm() {
@@ -49,7 +49,7 @@ export default function IletisimForm() {
 
       if (!res.ok || !data.success) {
         setErrorMessage(
-          data.message ?? "Bir hata olustu. Lutfen tekrar deneyin."
+          data.message ?? "Bir hata oluştu. Lütfen tekrar deneyin."
         );
         setFormState("error");
         return;
@@ -58,7 +58,7 @@ export default function IletisimForm() {
       setFormState("success");
       setFields({ name: "", email: "", subject: "", message: "" });
     } catch {
-      setErrorMessage("Baglanti hatasi. Lutfen tekrar deneyin.");
+      setErrorMessage("Bağlantı hatası. Lütfen tekrar deneyin.");
       setFormState("error");
     }
   }
@@ -71,17 +71,17 @@ export default function IletisimForm() {
         </div>
         <div>
           <h3 className="text-xl font-semibold text-primary-800 mb-2">
-            Mesajiniz iletildi!
+            Mesajınız iletildi!
           </h3>
           <p className="text-neutral-600 leading-relaxed">
-            Mesajiniz basariyla iletildi. En kisa surede size donecegiz.
+            Mesajınız başarıyla iletildi. En kısa sürede size döneceğiz.
           </p>
         </div>
         <button
           onClick={() => setFormState("idle")}
           className="mt-2 text-sm text-secondary-600 hover:text-secondary font-medium underline underline-offset-4 transition-colors"
         >
-          Yeni mesaj gonder
+          Yeni mesaj gönder
         </button>
       </div>
     );
@@ -96,10 +96,10 @@ export default function IletisimForm() {
       className="bg-white rounded-2xl shadow-card p-8 space-y-5"
     >
       <h2 className="text-2xl font-bold text-primary-800 mb-1">
-        Bize Yazin
+        Bize Yazın
       </h2>
       <p className="text-neutral-500 text-sm mb-2">
-        Sorulariniz, onerileri veya is birligi teklifleriniz icin formu doldurun.
+        Sorularınız, önerileriniz veya iş birliği teklifleriniz için formu doldurun.
       </p>
 
       {/* Error alert */}
@@ -126,7 +126,7 @@ export default function IletisimForm() {
           disabled={isLoading}
           value={fields.name}
           onChange={handleChange}
-          placeholder="Adiniz Soyadiniz"
+          placeholder="Adınız Soyadınız"
           className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-primary-800 placeholder:text-neutral-400 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-400 focus:border-transparent disabled:opacity-50 transition-all duration-200"
         />
       </div>
@@ -193,7 +193,7 @@ export default function IletisimForm() {
           value={fields.message}
           onChange={handleChange}
           rows={5}
-          placeholder="Mesajinizi buraya yazin..."
+          placeholder="Mesajınızı buraya yazın..."
           className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-primary-800 placeholder:text-neutral-400 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-400 focus:border-transparent disabled:opacity-50 transition-all duration-200 resize-none min-h-[120px]"
         />
       </div>
@@ -207,12 +207,12 @@ export default function IletisimForm() {
         {isLoading ? (
           <>
             <Loader2 size={16} className="animate-spin" />
-            Gonderiliyor...
+            Gönderiliyor...
           </>
         ) : (
           <>
             <Send size={16} />
-            Gonder
+            Gönder
           </>
         )}
       </button>

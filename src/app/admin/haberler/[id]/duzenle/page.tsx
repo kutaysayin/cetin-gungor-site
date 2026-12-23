@@ -7,7 +7,7 @@ import RichTextEditor from "@/components/admin/RichTextEditor";
 import { slugify } from "@/lib/utils";
 
 const categories = [
-  { value: "SEKTOR", label: "Sektor" },
+  { value: "SEKTOR", label: "Sektör" },
   { value: "DERNEK", label: "Dernek" },
   { value: "TIMFED", label: "TIMFED" },
   { value: "DERNEKLERDEN", label: "Derneklerden" },
@@ -54,7 +54,7 @@ export default function EditNewsPage({
       try {
         const res = await fetch(`/api/admin/news/${id}`);
         if (!res.ok) {
-          setError("Haber bulunamadi");
+          setError("Haber bulunamadı");
           setFetching(false);
           return;
         }
@@ -70,7 +70,7 @@ export default function EditNewsPage({
         setAuthorName(n.authorName || "");
         setPublishedAt(new Date(n.publishedAt).toISOString().split("T")[0]);
       } catch {
-        setError("Veri yuklenirken bir hata olustu");
+        setError("Veri yüklenirken bir hata oluştu");
       } finally {
         setFetching(false);
       }
@@ -108,7 +108,7 @@ export default function EditNewsPage({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Bir hata olustu");
+        setError(data.error || "Bir hata oluştu");
         setLoading(false);
         return;
       }
@@ -116,7 +116,7 @@ export default function EditNewsPage({
       setSuccess(true);
       setTimeout(() => router.push("/admin/haberler"), 1000);
     } catch {
-      setError("Sunucu hatasi olustu");
+      setError("Sunucu hatası oluştu");
       setLoading(false);
     }
   }
@@ -141,16 +141,16 @@ export default function EditNewsPage({
           href="/admin/haberler"
           className="text-sm text-primary-600 hover:text-primary-800"
         >
-          &larr; Haberlere Don
+          &larr; Haberlere Dön
         </Link>
         <h1 className="font-display text-2xl md:text-3xl text-primary-900 mt-3">
-          Haber Duzenle
+          Haber Düzenle
         </h1>
       </div>
 
       {success && (
         <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl">
-          Haber basariyla guncellendi! Yonlendiriliyorsunuz...
+          Haber başarıyla güncellendi! Yönlendiriliyorsunuz...
         </div>
       )}
 
@@ -164,7 +164,7 @@ export default function EditNewsPage({
         {/* Baslik */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Baslik *
+            Başlık *
           </label>
           <input
             type="text"
@@ -172,7 +172,7 @@ export default function EditNewsPage({
             onChange={(e) => handleTitleChange(e.target.value)}
             required
             className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-            placeholder="Haber basligi"
+            placeholder="Haber başlığı"
           />
         </div>
 
@@ -218,7 +218,7 @@ export default function EditNewsPage({
               className="w-5 h-5 rounded border-neutral-300 text-primary-600 focus:ring-primary-400"
             />
             <label htmlFor="featured" className="text-sm font-medium text-neutral-700">
-              One Cikan Haber
+              Öne Çıkan Haber
             </label>
           </div>
         </div>
@@ -226,7 +226,7 @@ export default function EditNewsPage({
         {/* Ozet */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Ozet * <span className="text-neutral-400">({excerpt.length}/200)</span>
+            Özet * <span className="text-neutral-400">({excerpt.length}/200)</span>
           </label>
           <textarea
             value={excerpt}
@@ -235,14 +235,14 @@ export default function EditNewsPage({
             rows={3}
             maxLength={200}
             className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none resize-none"
-            placeholder="Haberin kisa ozeti (max 200 karakter)"
+            placeholder="Haberin kısa özeti (max 200 karakter)"
           />
         </div>
 
         {/* Gorsel URL */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Gorsel URL
+            Görsel URL
           </label>
           <input
             type="text"
@@ -256,12 +256,12 @@ export default function EditNewsPage({
         {/* Icerik */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Icerik *
+            İçerik *
           </label>
           <RichTextEditor
             content={content}
             onChange={setContent}
-            placeholder="Haber icerigini yazin..."
+            placeholder="Haber içeriğini yazın..."
           />
         </div>
 
@@ -269,19 +269,19 @@ export default function EditNewsPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-              Yazar Adi
+              Yazar Adı
             </label>
             <input
               type="text"
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-              placeholder="Yazar adi"
+              placeholder="Yazar adı"
             />
           </div>
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-              Yayin Tarihi
+              Yayın Tarihi
             </label>
             <input
               type="date"
@@ -299,13 +299,13 @@ export default function EditNewsPage({
             disabled={loading || success}
             className="px-8 py-3 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Guncelleniyor..." : "Guncelle"}
+            {loading ? "Güncelleniyor..." : "Güncelle"}
           </button>
           <Link
             href="/admin/haberler"
             className="px-6 py-3 text-neutral-600 hover:text-neutral-800 font-medium"
           >
-            Iptal
+            İptal
           </Link>
         </div>
       </form>

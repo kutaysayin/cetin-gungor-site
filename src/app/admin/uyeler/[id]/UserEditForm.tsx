@@ -64,14 +64,14 @@ export default function UserEditForm({ user }: { user: User }) {
       const data = await res.json();
 
       if (!res.ok) {
-        toast.error(data.error ?? "Guncelleme basarisiz");
+        toast.error(data.error ?? "Güncelleme başarısız");
         return;
       }
 
-      toast.success("Uye bilgileri guncellendi");
+      toast.success("Üye bilgileri güncellendi");
       router.refresh();
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -81,7 +81,7 @@ export default function UserEditForm({ user }: { user: User }) {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="bg-white rounded-2xl shadow-card p-6">
         <h2 className="text-lg font-semibold text-neutral-800 mb-4">
-          Kisisel Bilgiler
+          Kişisel Bilgiler
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField
@@ -113,7 +113,7 @@ export default function UserEditForm({ user }: { user: User }) {
             onChange={handleChange}
           />
           <FormField
-            label="Sektor"
+            label="Sektör"
             name="sector"
             value={form.sector}
             onChange={handleChange}
@@ -131,7 +131,7 @@ export default function UserEditForm({ user }: { user: User }) {
 
       <div className="bg-white rounded-2xl shadow-card p-6">
         <h2 className="text-lg font-semibold text-neutral-800 mb-4">
-          Uyelik Durumu
+          Üyelik Durumu
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <FormField
@@ -141,7 +141,7 @@ export default function UserEditForm({ user }: { user: User }) {
             value={form.role}
             onChange={handleChange}
             options={[
-              { value: "MEMBER", label: "Uye" },
+              { value: "MEMBER", label: "Üye" },
               { value: "ADMIN", label: "Admin" },
             ]}
           />
@@ -152,7 +152,7 @@ export default function UserEditForm({ user }: { user: User }) {
             value={form.duesStatus}
             onChange={handleChange}
             options={[
-              { value: "ODENDI", label: "Odendi" },
+              { value: "ODENDI", label: "Ödendi" },
               { value: "BEKLEMEDE", label: "Beklemede" },
               { value: "GECIKTI", label: "Gecikti" },
             ]}
@@ -192,7 +192,7 @@ export default function UserEditForm({ user }: { user: User }) {
           className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-neutral-600 border border-neutral-200 rounded-xl hover:bg-neutral-50 transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          Geri Don
+          Geri Dön
         </Link>
         <button
           type="submit"

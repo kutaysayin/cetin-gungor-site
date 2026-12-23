@@ -4,7 +4,7 @@ import AdvantagesClient from "./AdvantagesClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Avantaj Yonetimi" };
+export const metadata = { title: "Avantaj Yönetimi" };
 
 export default async function AdminAdvantagesPage() {
   const advantages = await prisma.advantage.findMany({
@@ -16,7 +16,7 @@ export default async function AdminAdvantagesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl md:text-3xl text-primary-900">
-            Avantaj Yonetimi
+            Avantaj Yönetimi
           </h1>
           <p className="text-neutral-500 mt-1">
             Toplam {advantages.length} avantaj

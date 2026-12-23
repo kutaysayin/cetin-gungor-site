@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useToast } from "@/components/admin/Toast";
+import { hataMetni } from "@/lib/utils";
 
 interface User {
   id: string;
@@ -19,7 +20,7 @@ interface User {
 }
 
 const duesStatusMap: Record<string, { label: string; color: string }> = {
-  ODENDI: { label: "Odendi", color: "bg-green-100 text-green-700" },
+  ODENDI: { label: "Ödendi", color: "bg-green-100 text-green-700" },
   BEKLEMEDE: { label: "Beklemede", color: "bg-yellow-100 text-yellow-700" },
   GECIKTI: { label: "Gecikti", color: "bg-red-100 text-red-700" },
 };
@@ -52,14 +53,14 @@ export default function UsersListClient({ users: initialUsers }: { users: User[]
       const res = await fetch(`/api/admin/users/${userId}/status`, {
         method: "PATCH",
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Durum değiştirme başarısız"));
       const data = await res.json();
       setUsers((prev) =>
         prev.map((u) => (u.id === userId ? { ...u, active: data.user.active } : u))
       );
       toast.success(data.message);
-    } catch {
-      toast.error("Durum degistirme basarisiz");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Durum değiştirme başarısız" : (e as Error).message);
     }
   }
 
@@ -72,7 +73,7 @@ export default function UsersListClient({ users: initialUsers }: { users: User[]
           onChange={(e) => setStatusFilter(e.target.value)}
           className="px-3 py-2 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"
         >
-          <option value="">Tum Durumlar</option>
+          <option value="">Tüm Durumlar</option>
           <option value="active">Aktif</option>
           <option value="inactive">Pasif</option>
         </select>
@@ -81,8 +82,8 @@ export default function UsersListClient({ users: initialUsers }: { users: User[]
           onChange={(e) => setDuesFilter(e.target.value)}
           className="px-3 py-2 border border-neutral-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"
         >
-          <option value="">Tum Aidat Durumlari</option>
-          <option value="ODENDI">Odendi</option>
+          <option value="">Tüm Aidat Durumları</option>
+          <option value="ODENDI">Ödendi</option>
           <option value="BEKLEMEDE">Beklemede</option>
           <option value="GECIKTI">Gecikti</option>
         </select>
@@ -109,17 +110,17 @@ export default function UsersListClient({ users: initialUsers }: { users: User[]
               <tr className="bg-neutral-50 border-b border-neutral-200">
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">Ad Soyad</th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">Firma</th>
-                <th className="px-4 py-3 text-left font-semibold text-neutral-600">Sektor</th>
+                <th className="px-4 py-3 text-left font-semibold text-neutral-600">Sektör</th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">Aidat</th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">Durum</th>
-                <th className="px-4 py-3 text-left font-semibold text-neutral-600">Islemler</th>
+                <th className="px-4 py-3 text-left font-semibold text-neutral-600">İşlemler</th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-12 text-center text-neutral-400">
-                    Uye bulunamadi.
+                    Üye bulunamadı.
                   </td>
                 </tr>
               ) : (
@@ -156,7 +157,7 @@ export default function UsersListClient({ users: initialUsers }: { users: User[]
                           href={`/admin/uyeler/${u.id}`}
                           className="text-primary-600 hover:text-primary-800 text-sm font-medium transition"
                         >
-                          Goruntule / Duzenle
+                          Görüntüle / Düzenle
                         </Link>
                       </td>
                     </tr>

@@ -11,14 +11,14 @@ export async function PATCH(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
 
     const user = await prisma.user.findUnique({ where: { id } });
     if (!user) {
-      return NextResponse.json({ error: "Kullanici bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 404 });
     }
 
     const updated = await prisma.user.update({
@@ -28,10 +28,10 @@ export async function PATCH(
 
     return NextResponse.json({
       user: { id: updated.id, active: updated.active },
-      message: updated.active ? "Uye aktif edildi" : "Uye pasif yapildi",
+      message: updated.active ? "Üye aktif edildi" : "Üye pasif yapıldı",
     });
   } catch (error) {
-    console.error("Uye durum degistirme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Üye durum değiştirme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

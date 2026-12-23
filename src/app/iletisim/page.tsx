@@ -6,7 +6,7 @@ import IletisimForm from "@/components/iletisim/IletisimForm";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "İletişim | Cetin Gungor - Manisa İnşaat Malzemecileri Derneği",
+  title: "İletişim | Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
   description:
     "Manisa İnşaat Malzemecileri Derneği ile iletişime geçin. Adres, telefon ve e-posta bilgilerimize ulaşın.",
 };
@@ -53,13 +53,13 @@ export default function IletisimPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          name: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+          name: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
           url: "https://cetingungor.org.tr",
           telephone: "+90 (236) 555 12 34",
           email: "info@cetingungor.org.tr",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Manisa Organize Sanayi Bolgesi",
+            streetAddress: "Manisa Organize Sanayi Bölgesi",
             addressLocality: "Yunusemre",
             addressRegion: "Manisa",
             postalCode: "45030",

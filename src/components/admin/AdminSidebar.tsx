@@ -33,10 +33,10 @@ const menuItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Haberler", href: "/admin/haberler", icon: Newspaper },
   { label: "Etkinlikler", href: "/admin/etkinlikler", icon: Calendar },
-  { label: "Uyeler", href: "/admin/uyeler", icon: Users },
-  { label: "Yayinlar", href: "/admin/yayinlar", icon: BookOpen },
+  { label: "Üyeler", href: "/admin/uyeler", icon: Users },
+  { label: "Yayınlar", href: "/admin/yayinlar", icon: BookOpen },
   { label: "Galeri", href: "/admin/galeri", icon: Image },
-  { label: "Yonetim Kurulu", href: "/admin/yonetim", icon: UserCog },
+  { label: "Yönetim Kurulu", href: "/admin/yonetim", icon: UserCog },
   { label: "Avantajlar", href: "/admin/avantajlar", icon: Gift },
   { label: "Mesajlar", href: "/admin/mesajlar", icon: MessageSquare },
   { label: "Newsletter", href: "/admin/newsletter", icon: Mail },
@@ -70,7 +70,7 @@ export default function AdminSidebar({ userName }: AdminSidebarProps) {
         </div>
         {(!collapsed || isMobile) && (
           <span className="text-sm font-semibold text-white whitespace-nowrap">
-            Yonetim Paneli
+            Yönetim Paneli
           </span>
         )}
       </div>
@@ -115,7 +115,7 @@ export default function AdminSidebar({ userName }: AdminSidebarProps) {
           )}
           <button
             onClick={() => signOut({ callbackUrl: "/giris" })}
-            title="Cikis Yap"
+            title="Çıkış Yap"
             className="p-1.5 rounded-lg hover:bg-white/10 text-neutral-400 hover:text-white transition flex-shrink-0"
           >
             <LogOut className="w-4 h-4" />

@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { MapPin, Users, CalendarDays, List, Calendar } from "lucide-react";
+import { trTarih } from "@/lib/utils";
 
 // Tarihler string olarak server'dan gelmek zorunda (serialization)
 interface SerializedEvent {
@@ -36,8 +37,8 @@ const TURKCE_GUNLER = [
 ];
 
 function formatTurkishDateTime(dateStr: string): string {
-  const d = new Date(dateStr);
-  return `${TURKCE_GUNLER[d.getDay()]}, ${d.getDate()} ${TURKCE_AYLAR_UZUN[d.getMonth()]} ${d.getFullYear()} — ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  const d = trTarih(dateStr);
+  return `${TURKCE_GUNLER[d.getUTCDay()]}, ${d.getUTCDate()} ${TURKCE_AYLAR_UZUN[d.getUTCMonth()]} ${d.getUTCFullYear()} — ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
 }
 
 // Tek etkinlik liste karti
@@ -48,9 +49,9 @@ function EventListCard({
   event: SerializedEvent;
   isPast: boolean;
 }) {
-  const d = new Date(event.date);
-  const month = TURKCE_AYLAR_KISA[d.getMonth()];
-  const day = d.getDate();
+  const d = trTarih(event.date);
+  const month = TURKCE_AYLAR_KISA[d.getUTCMonth()];
+  const day = d.getUTCDate();
   const excerpt =
     event.description.length > 140
       ? event.description.substring(0, 140) + "..."
@@ -133,9 +134,9 @@ function CalendarView({ events }: { events: SerializedEvent[] }) {
   // Bu aydaki etkinlikler
   const eventsByDay: Record<number, SerializedEvent[]> = {};
   for (const ev of events) {
-    const d = new Date(ev.date);
-    if (d.getFullYear() === year && d.getMonth() === month) {
-      const day = d.getDate();
+    const d = trTarih(ev.date);
+    if (d.getUTCFullYear() === year && d.getUTCMonth() === month) {
+      const day = d.getUTCDate();
       if (!eventsByDay[day]) eventsByDay[day] = [];
       eventsByDay[day].push(ev);
     }

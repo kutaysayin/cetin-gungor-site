@@ -4,13 +4,13 @@ import type { Metadata } from "next";
 import { Target, Eye, Shield, Users, Lightbulb, Award } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Hakkimizda",
+  title: "Hakkımızda",
   description:
-    "Manisa Insaat Malzemecileri Dernegi hakkinda bilgi edinin. Tarihcemiz, misyonumuz, vizyonumuz ve degerlerimiz.",
+    "Manisa İnşaat Malzemecileri Derneği hakkında bilgi edinin. Tarihçemiz, misyonumuz, vizyonumuz ve değerlerimiz.",
   openGraph: {
-    title: "Hakkimizda",
+    title: "Hakkımızda",
     description:
-      "Manisa Insaat Malzemecileri Dernegi hakkinda bilgi edinin. Tarihcemiz, misyonumuz, vizyonumuz ve degerlerimiz.",
+      "Manisa İnşaat Malzemecileri Derneği hakkında bilgi edinin. Tarihçemiz, misyonumuz, vizyonumuz ve değerlerimiz.",
   },
 };
 import PageHeader from "@/components/ui/PageHeader";

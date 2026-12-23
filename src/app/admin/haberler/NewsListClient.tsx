@@ -15,7 +15,7 @@ interface NewsItem {
 }
 
 const categoryLabels: Record<string, string> = {
-  SEKTOR: "Sektor",
+  SEKTOR: "Sektör",
   DERNEK: "Dernek",
   TIMFED: "TIMFED",
   DERNEKLERDEN: "Derneklerden",
@@ -31,7 +31,7 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
   );
 
   async function handleDelete(id: string, title: string) {
-    if (!window.confirm(`"${title}" haberini silmek istediginizden emin misiniz?`)) {
+    if (!window.confirm(`"${title}" haberini silmek istediğinizden emin mısınız?`)) {
       return;
     }
     setDeleting(id);
@@ -41,10 +41,10 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
         router.refresh();
       } else {
         const data = await res.json();
-        alert(data.error || "Silme islemi basarisiz");
+        alert(data.error || "Silme işlemi başarısız");
       }
     } catch {
-      alert("Bir hata olustu");
+      alert("Bir hata oluştu");
     } finally {
       setDeleting(null);
     }
@@ -69,7 +69,7 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
           <thead>
             <tr className="border-b border-neutral-100">
               <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-                Baslik
+                Başlık
               </th>
               <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
                 Kategori
@@ -78,13 +78,13 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
                 Tarih
               </th>
               <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-                One Cikan
+                Öne Çıkan
               </th>
               <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-                Goruntuleme
+                Görüntüleme
               </th>
               <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-                Islemler
+                İşlemler
               </th>
             </tr>
           </thead>
@@ -92,7 +92,7 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
             {filtered.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-5 py-10 text-center text-neutral-400">
-                  {search ? "Aramayla eslesen haber bulunamadi" : "Henuz haber eklenmemis"}
+                  {search ? "Aramayla eşleşen haber bulunamadı" : "Henüz haber eklenmemiş"}
                 </td>
               </tr>
             ) : (
@@ -105,7 +105,7 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
                     {categoryLabels[item.category] || item.category}
                   </td>
                   <td className="px-5 py-3.5 text-sm text-neutral-500">
-                    {new Date(item.publishedAt).toLocaleDateString("tr-TR")}
+                    {new Date(item.publishedAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
                   </td>
                   <td className="px-5 py-3.5">
                     {item.featured ? (
@@ -113,7 +113,7 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
                         Evet
                       </span>
                     ) : (
-                      <span className="text-xs text-neutral-400">Hayir</span>
+                      <span className="text-xs text-neutral-400">Hayır</span>
                     )}
                   </td>
                   <td className="px-5 py-3.5 text-sm text-neutral-500">
@@ -125,7 +125,7 @@ export default function NewsListClient({ news }: { news: NewsItem[] }) {
                         href={`/admin/haberler/${item.id}/duzenle`}
                         className="text-sm text-primary-600 hover:text-primary-800 font-medium"
                       >
-                        Duzenle
+                        Düzenle
                       </Link>
                       <button
                         onClick={() => handleDelete(item.id, item.title)}

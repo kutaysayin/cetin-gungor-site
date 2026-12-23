@@ -21,7 +21,7 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
   async function handleDelete(id: string, title: string) {
     if (
       !window.confirm(
-        `"${title}" etkinligini silmek istediginizden emin misiniz? Tum kayitlar da silinecektir.`
+        `"${title}" etkinliğini silmek istediğinizden emin mısınız? Tüm kayıtlar da silinecektir.`
       )
     ) {
       return;
@@ -33,10 +33,10 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
         router.refresh();
       } else {
         const data = await res.json();
-        alert(data.error || "Silme islemi basarisiz");
+        alert(data.error || "Silme işlemi başarısız");
       }
     } catch {
-      alert("Bir hata olustu");
+      alert("Bir hata oluştu");
     } finally {
       setDeleting(null);
     }
@@ -48,7 +48,7 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
         <thead>
           <tr className="border-b border-neutral-100">
             <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-              Baslik
+              Başlık
             </th>
             <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
               Tarih
@@ -57,10 +57,10 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
               Konum
             </th>
             <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-              Kayitli / Kapasite
+              Kayıtlı / Kapasite
             </th>
             <th className="px-5 py-3.5 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-              Islemler
+              İşlemler
             </th>
           </tr>
         </thead>
@@ -68,7 +68,7 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
           {events.length === 0 ? (
             <tr>
               <td colSpan={5} className="px-5 py-10 text-center text-neutral-400">
-                Henuz etkinlik eklenmemis
+                Henüz etkinlik eklenmemiş
               </td>
             </tr>
           ) : (
@@ -79,6 +79,7 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
                 </td>
                 <td className="px-5 py-3.5 text-sm text-neutral-500">
                   {new Date(item.date).toLocaleDateString("tr-TR", {
+                    timeZone: "Europe/Istanbul",
                     day: "numeric",
                     month: "long",
                     year: "numeric",
@@ -95,7 +96,7 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
                   </span>
                   <span className="text-neutral-400">
                     {" / "}
-                    {item.capacity ?? "Sinirsiz"}
+                    {item.capacity ?? "Sınırsız"}
                   </span>
                 </td>
                 <td className="px-5 py-3.5">
@@ -104,7 +105,7 @@ export default function EventsListClient({ events }: { events: EventItem[] }) {
                       href={`/admin/etkinlikler/${item.id}/duzenle`}
                       className="text-sm text-primary-600 hover:text-primary-800 font-medium"
                     >
-                      Duzenle
+                      Düzenle
                     </Link>
                     <button
                       onClick={() => handleDelete(item.id, item.title)}

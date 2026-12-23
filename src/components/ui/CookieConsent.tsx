@@ -38,13 +38,13 @@ export default function CookieConsent() {
           <div className="mx-auto max-w-2xl bg-white rounded-2xl shadow-2xl border border-neutral-100 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             {/* Metin */}
             <p className="text-sm text-neutral-700 leading-relaxed flex-1">
-              Bu web sitesi, deneyiminizi iyilestirmek icin cerezleri
-              kullanmaktadir.{" "}
+              Bu web sitesi, deneyiminizi iyileştirmek için çerezleri
+              kullanmaktadır.{" "}
               <Link
                 href="/cerez-politikasi"
                 className="text-accent-600 font-medium hover:underline"
               >
-                Cerez Politikasi
+                Çerez Politikası
               </Link>
             </p>
 

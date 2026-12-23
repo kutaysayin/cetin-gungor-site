@@ -11,12 +11,12 @@ import { compare, hash } from "bcryptjs";
 import { z } from "zod";
 
 const passwordSchema = z.object({
-  currentPassword: z.string().min(1, "Mevcut sifre gereklidir"),
+  currentPassword: z.string().min(1, "Mevcut şifre gereklidir"),
   newPassword: z
     .string()
-    .min(8, "Yeni sifre en az 8 karakter olmalidir")
+    .min(8, "Yeni şifre en az 8 karakter olmalıdır")
     .max(128),
-  confirmPassword: z.string().min(1, "Sifre tekrari gereklidir"),
+  confirmPassword: z.string().min(1, "Şifre tekrarı gereklidir"),
 });
 
 export async function PUT(request: Request) {
@@ -24,7 +24,7 @@ export async function PUT(request: Request) {
 
   if (!session?.user?.id) {
     return NextResponse.json(
-      { error: "Oturum acmaniz gerekiyor" },
+      { error: "Oturum açmanız gerekiyor" },
       { status: 401 }
     );
   }
@@ -33,13 +33,13 @@ export async function PUT(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Gecersiz istek govdesi" }, { status: 400 });
+    return NextResponse.json({ error: "Geçersiz istek gövdesi" }, { status: 400 });
   }
 
   const result = passwordSchema.safeParse(body);
   if (!result.success) {
     return NextResponse.json(
-      { error: "Dogrulama hatasi", details: result.error.flatten().fieldErrors },
+      { error: "Doğrulama hatası", details: result.error.flatten().fieldErrors },
       { status: 422 }
     );
   }
@@ -48,7 +48,7 @@ export async function PUT(request: Request) {
 
   if (newPassword !== confirmPassword) {
     return NextResponse.json(
-      { error: "Yeni sifre ve sifre tekrari eslesmyor" },
+      { error: "Yeni şifre ve şifre tekrarı eşleşmiyor" },
       { status: 422 }
     );
   }
@@ -59,13 +59,13 @@ export async function PUT(request: Request) {
   });
 
   if (!user) {
-    return NextResponse.json({ error: "Kullanici bulunamadi" }, { status: 404 });
+    return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 404 });
   }
 
   const isCurrentValid = await compare(currentPassword, user.password);
   if (!isCurrentValid) {
     return NextResponse.json(
-      { error: "Mevcut sifre yanlis" },
+      { error: "Mevcut şifre yanlış" },
       { status: 422 }
     );
   }
@@ -77,5 +77,5 @@ export async function PUT(request: Request) {
     data: { password: hashedPassword },
   });
 
-  return NextResponse.json({ success: true, message: "Sifreniz basariyla guncellendi" });
+  return NextResponse.json({ success: true, message: "Şifreniz başarıyla güncellendi" });
 }

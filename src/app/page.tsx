@@ -14,9 +14,9 @@ export default function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+          name: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
           url: "https://cetingungor.org.tr",
-          description: "Manisa Insaat Malzemecileri Dernegi",
+          description: "Manisa İnşaat Malzemecileri Derneği",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Manisa",

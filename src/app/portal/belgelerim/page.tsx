@@ -10,7 +10,7 @@ import { FileText, File, Download, FolderOpen } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Belgelerim | Uye Portali",
+  title: "Belgelerim | Üye Portalı",
 };
 
 interface BelgeItem {
@@ -28,30 +28,30 @@ interface BelgeKategori {
 
 const kategoriler: BelgeKategori[] = [
   {
-    baslik: "Uyelik Belgeleri",
+    baslik: "Üyelik Belgeleri",
     iconName: "FileText",
-    aciklama: "Uyeliginize ozgu resmi belgeler",
+    aciklama: "Üyeliğinize özgü resmi belgeler",
     belgeler: [
-      { ad: "Uyelik Belgesi", boyut: "245 KB", tur: "pdf" },
-      { ad: "Uye Kimlik Karti", boyut: "180 KB", tur: "pdf" },
+      { ad: "Üyelik Belgesi", boyut: "245 KB", tur: "pdf" },
+      { ad: "Üye Kimlik Kartı", boyut: "180 KB", tur: "pdf" },
     ],
   },
   {
     baslik: "Dernek Belgeleri",
     iconName: "File",
-    aciklama: "Dernege ait genel belgeler ve dokumanlar",
+    aciklama: "Derneğe ait genel belgeler ve dokümanlar",
     belgeler: [
-      { ad: "Dernek Tuzugu", boyut: "1.2 MB", tur: "pdf" },
-      { ad: "Uye El Kitabi", boyut: "3.4 MB", tur: "pdf" },
+      { ad: "Dernek Tüzüğü", boyut: "1.2 MB", tur: "pdf" },
+      { ad: "Üye El Kitabı", boyut: "3.4 MB", tur: "pdf" },
     ],
   },
   {
     baslik: "Raporlar",
     iconName: "FolderOpen",
-    aciklama: "Yillik faaliyet ve sektor raporlari",
+    aciklama: "Yıllık faaliyet ve sektör raporları",
     belgeler: [
       { ad: "2024 Faaliyet Raporu", boyut: "8.7 MB", tur: "pdf" },
-      { ad: "Sektor Raporu 2024", boyut: "5.1 MB", tur: "pdf" },
+      { ad: "Sektör Raporu 2024", boyut: "5.1 MB", tur: "pdf" },
     ],
   },
 ];
@@ -81,15 +81,16 @@ function BelgeKart({ belge }: { belge: BelgeItem }) {
         <p className="text-xs text-neutral-400 mt-0.5">{belge.boyut}</p>
       </div>
 
-      <a
-        href="#"
-        onClick={(e) => e.preventDefault()}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 hover:bg-primary-100 text-xs font-medium transition-colors duration-150 shrink-0"
-        title="Indirme Sprint 5'te aktif olacak"
+      <button
+        type="button"
+        disabled
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 text-xs font-medium shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+        title="Demoda indirme kapalı"
+        aria-label={`${belge.ad} belgesini indir (demoda kapalı)`}
       >
         <Download size={13} />
-        <span className="hidden sm:inline">Indir</span>
-      </a>
+        <span className="hidden sm:inline">İndir</span>
+      </button>
     </div>
   );
 }
@@ -103,7 +104,7 @@ export default async function PortalBelgelerimPage() {
       <div>
         <h1 className="text-2xl font-bold text-primary">Belgelerim</h1>
         <p className="text-sm text-neutral-400 mt-1">
-          Uyeliginize ait belgeler ve dernek dokumanlarini buradan indirebilirsiniz.
+          Üyeliğinize ait belgeler ve dernek dokümanlarını buradan indirebilirsiniz.
         </p>
       </div>
 
@@ -111,7 +112,7 @@ export default async function PortalBelgelerimPage() {
       <div className="bg-amber-50 border border-amber-100 rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-amber-700">
         <Download size={14} className="shrink-0 mt-0.5" />
         <span>
-          Belge indirme ozelligi Sprint 5&apos;te aktif hale getirilecektir. Su an belgeler goruntuleme amaclidir.
+          Bu demoda belge indirme kapalıdır, belgeler görüntüleme amaçlıdır.
         </span>
       </div>
 

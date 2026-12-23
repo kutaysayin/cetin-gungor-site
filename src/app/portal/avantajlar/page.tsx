@@ -15,12 +15,12 @@ import Button from "@/components/ui/Button";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Avantajlarim",
+  title: "Avantajlarım",
 };
 
 function categoryLabel(category: string): string {
-  if (category === "UYELARARASI") return "Uyeler Arasi";
-  if (category === "ANLASMALI") return "Anlasmali Kurum";
+  if (category === "UYELARARASI") return "Üyeler Arası";
+  if (category === "ANLASMALI") return "Anlaşmalı Kurum";
   return category;
 }
 
@@ -97,14 +97,14 @@ export default async function PortalAvantajlarPage() {
       {/* Baslik */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary">Avantajlarim</h1>
+          <h1 className="text-2xl font-bold text-primary">Avantajlarım</h1>
           <p className="text-sm text-neutral-500 mt-1">
-            Uyeliginize ozel indirim ve ayricaliklar.
+            Üyeliğinize özel indirim ve ayrıcalıklar.
           </p>
         </div>
         <Button href="/avantaj-rehberi" variant="outline" size="sm">
           <ExternalLink size={13} />
-          Tum Rehber
+          Tüm Rehber
         </Button>
       </div>
 
@@ -118,12 +118,12 @@ export default async function PortalAvantajlarPage() {
         <div className="flex items-center gap-2 bg-white rounded-xl px-4 py-2.5 shadow-[var(--shadow-card)] border border-neutral-100 text-sm">
           <Building2 size={14} className="text-accent-500" />
           <span className="font-semibold text-primary">{anlasmali.length}</span>
-          <span className="text-neutral-400">anlasmali kurum</span>
+          <span className="text-neutral-400">anlaşmalı kurum</span>
         </div>
         <div className="flex items-center gap-2 bg-white rounded-xl px-4 py-2.5 shadow-[var(--shadow-card)] border border-neutral-100 text-sm">
           <Tag size={14} className="text-green-500" />
           <span className="font-semibold text-primary">{uyelerArasi.length}</span>
-          <span className="text-neutral-400">uye avantaji</span>
+          <span className="text-neutral-400">üye avantajı</span>
         </div>
       </div>
 
@@ -132,7 +132,7 @@ export default async function PortalAvantajlarPage() {
         <section>
           <div className="flex items-center gap-2 mb-4">
             <div className="w-1.5 h-4 rounded-full bg-secondary-500" />
-            <h2 className="font-semibold text-primary">Anlasmali Kurumlar</h2>
+            <h2 className="font-semibold text-primary">Anlaşmalı Kurumlar</h2>
             <Badge color="blue" size="sm">{anlasmali.length}</Badge>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -148,7 +148,7 @@ export default async function PortalAvantajlarPage() {
         <section>
           <div className="flex items-center gap-2 mb-4">
             <div className="w-1.5 h-4 rounded-full bg-accent-500" />
-            <h2 className="font-semibold text-primary">Uyeler Arasi Avantajlar</h2>
+            <h2 className="font-semibold text-primary">Üyeler Arası Avantajlar</h2>
             <Badge color="green" size="sm">{uyelerArasi.length}</Badge>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -164,10 +164,10 @@ export default async function PortalAvantajlarPage() {
         <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 px-6 py-14 text-center">
           <Gift size={40} className="mx-auto mb-3 text-neutral-200" />
           <p className="font-medium text-neutral-500 text-sm">
-            Henuz aktif avantaj bulunmuyor.
+            Henüz aktif avantaj bulunmuyor.
           </p>
           <p className="text-xs text-neutral-400 mt-1">
-            Dernek avantaj anlasmalari yakinda eklenecektir.
+            Dernek avantaj anlaşmaları yakında eklenecektir.
           </p>
         </div>
       )}

@@ -5,6 +5,7 @@ import { useToast } from "@/components/admin/Toast";
 import Modal from "@/components/admin/Modal";
 import { ConfirmModal } from "@/components/admin/Modal";
 import { Mail, MailOpen, Trash2, MessageSquare } from "lucide-react";
+import { hataMetni } from "@/lib/utils";
 
 interface Message {
   id: string;
@@ -51,12 +52,12 @@ export default function MessagesClient({
       const res = await fetch(`/api/admin/messages/${deleteId}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Silme başarısız"));
       setMessages((prev) => prev.filter((m) => m.id !== deleteId));
       if (selectedMessage?.id === deleteId) setSelectedMessage(null);
       toast.success("Mesaj silindi");
-    } catch {
-      toast.error("Silme basarisiz");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Silme başarısız" : (e as Error).message);
     }
     setDeleteId(null);
   }
@@ -66,7 +67,7 @@ export default function MessagesClient({
       {messages.length === 0 ? (
         <div className="bg-white rounded-2xl shadow-card p-12 text-center text-neutral-400">
           <MessageSquare className="w-12 h-12 mx-auto mb-3" />
-          <p>Henuz mesaj yok.</p>
+          <p>Henüz mesaj yok.</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl shadow-card overflow-hidden divide-y divide-neutral-100">
@@ -98,6 +99,7 @@ export default function MessagesClient({
                   </p>
                   <span className="text-xs text-neutral-400 whitespace-nowrap">
                     {new Date(msg.createdAt).toLocaleDateString("tr-TR", {
+                      timeZone: "Europe/Istanbul",
                       day: "numeric",
                       month: "short",
                       year: "numeric",
@@ -143,7 +145,7 @@ export default function MessagesClient({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <div>
-                <span className="text-neutral-400">Gonderen</span>
+                <span className="text-neutral-400">Gönderen</span>
                 <p className="font-medium text-neutral-800">
                   {selectedMessage.name}
                 </p>
@@ -165,6 +167,7 @@ export default function MessagesClient({
                   {new Date(selectedMessage.createdAt).toLocaleDateString(
                     "tr-TR",
                     {
+                      timeZone: "Europe/Istanbul",
                       day: "numeric",
                       month: "long",
                       year: "numeric",
@@ -186,7 +189,7 @@ export default function MessagesClient({
                 className="inline-flex items-center gap-2 px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-xl text-sm font-medium transition"
               >
                 <Mail className="w-4 h-4" />
-                Yanitla
+                Yanıtla
               </a>
               <button
                 onClick={() => {
@@ -208,7 +211,7 @@ export default function MessagesClient({
         onClose={() => setDeleteId(null)}
         onConfirm={handleDelete}
         title="Mesaj Sil"
-        message="Bu mesaji silmek istediginizden emin misiniz?"
+        message="Bu mesajı silmek istediğinizden emin mısınız?"
         confirmText="Sil"
         danger
       />

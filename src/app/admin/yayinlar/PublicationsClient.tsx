@@ -6,6 +6,7 @@ import { useToast } from "@/components/admin/Toast";
 import { ConfirmModal } from "@/components/admin/Modal";
 import FormField from "@/components/admin/FormField";
 import { Plus, Pencil, Trash2, X, Save } from "lucide-react";
+import { hataMetni } from "@/lib/utils";
 
 interface Publication {
   id: string;
@@ -21,8 +22,8 @@ interface Publication {
 const typeLabels: Record<string, string> = {
   DERGI: "Dergi",
   RAPOR: "Rapor",
-  BULTEN: "Bulten",
-  DIGER: "Diger",
+  BULTEN: "Bülten",
+  DIGER: "Diğer",
 };
 
 const emptyForm = {
@@ -104,11 +105,11 @@ export default function PublicationsClient({
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error ?? "Islem basarisiz");
+        toast.error(data.error ?? "İşlem başarısız");
         return;
       }
 
-      toast.success(editingId ? "Yayin guncellendi" : "Yayin eklendi");
+      toast.success(editingId ? "Yayın güncellendi" : "Yayın eklendi");
       resetForm();
       router.refresh();
       // Refresh list
@@ -120,7 +121,7 @@ export default function PublicationsClient({
         setPublications((prev) => [data.publication, ...prev]);
       }
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -132,11 +133,11 @@ export default function PublicationsClient({
       const res = await fetch(`/api/admin/publications/${deleteId}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Silme başarısız"));
       setPublications((prev) => prev.filter((p) => p.id !== deleteId));
-      toast.success("Yayin silindi");
-    } catch {
-      toast.error("Silme basarisiz");
+      toast.success("Yayın silindi");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Silme başarısız" : (e as Error).message);
     }
     setDeleteId(null);
   }
@@ -153,7 +154,7 @@ export default function PublicationsClient({
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-medium transition"
         >
           <Plus className="w-4 h-4" />
-          Yeni Yayin Ekle
+          Yeni Yayın Ekle
         </button>
       )}
 
@@ -165,7 +166,7 @@ export default function PublicationsClient({
         >
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-semibold text-neutral-800">
-              {editingId ? "Yayin Duzenle" : "Yeni Yayin"}
+              {editingId ? "Yayın Düzenle" : "Yeni Yayın"}
             </h2>
             <button
               type="button"
@@ -177,14 +178,14 @@ export default function PublicationsClient({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
-              label="Baslik"
+              label="Başlık"
               name="title"
               value={form.title}
               onChange={handleChange}
               required
             />
             <FormField
-              label="Tur"
+              label="Tür"
               name="type"
               type="select"
               value={form.type}
@@ -192,13 +193,13 @@ export default function PublicationsClient({
               options={[
                 { value: "DERGI", label: "Dergi" },
                 { value: "RAPOR", label: "Rapor" },
-                { value: "BULTEN", label: "Bulten" },
-                { value: "DIGER", label: "Diger" },
+                { value: "BULTEN", label: "Bülten" },
+                { value: "DIGER", label: "Diğer" },
               ]}
               required
             />
             <FormField
-              label="Aciklama"
+              label="Açıklama"
               name="description"
               type="textarea"
               value={form.description}
@@ -206,7 +207,7 @@ export default function PublicationsClient({
               rows={2}
             />
             <FormField
-              label="Kapak Gorseli URL"
+              label="Kapak Görseli URL"
               name="coverImage"
               type="url"
               value={form.coverImage}
@@ -220,14 +221,14 @@ export default function PublicationsClient({
               onChange={handleChange}
             />
             <FormField
-              label="Sayi No"
+              label="Sayı No"
               name="issueNumber"
               type="number"
               value={form.issueNumber}
               onChange={handleChange}
             />
             <FormField
-              label="Yayin Tarihi"
+              label="Yayın Tarihi"
               name="publishedAt"
               type="date"
               value={form.publishedAt}
@@ -240,7 +241,7 @@ export default function PublicationsClient({
               onClick={resetForm}
               className="px-4 py-2 text-sm font-medium border border-neutral-200 rounded-xl hover:bg-neutral-50 transition"
             >
-              Vazgec
+              Vazgeç
             </button>
             <button
               type="submit"
@@ -261,19 +262,19 @@ export default function PublicationsClient({
             <thead>
               <tr className="bg-neutral-50 border-b border-neutral-200">
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Baslik
+                  Başlık
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Tur
+                  Tür
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Sayi
+                  Sayı
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
                   Tarih
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Islemler
+                  İşlemler
                 </th>
               </tr>
             </thead>
@@ -281,7 +282,7 @@ export default function PublicationsClient({
               {publications.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-4 py-12 text-center text-neutral-400">
-                    Henuz yayin eklenmemis.
+                    Henüz yayın eklenmemiş.
                   </td>
                 </tr>
               ) : (
@@ -300,14 +301,14 @@ export default function PublicationsClient({
                       {pub.issueNumber ?? "-"}
                     </td>
                     <td className="px-4 py-3 text-neutral-600">
-                      {new Date(pub.publishedAt).toLocaleDateString("tr-TR")}
+                      {new Date(pub.publishedAt).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => startEdit(pub)}
                           className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-primary-600 transition"
-                          title="Duzenle"
+                          title="Düzenle"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
@@ -332,8 +333,8 @@ export default function PublicationsClient({
         open={!!deleteId}
         onClose={() => setDeleteId(null)}
         onConfirm={handleDelete}
-        title="Yayin Sil"
-        message="Bu yayini silmek istediginizden emin misiniz? Bu islem geri alinamaz."
+        title="Yayın Sil"
+        message="Bu yayını silmek istediğinizden emin mısınız? Bu işlem geri alınamaz."
         confirmText="Sil"
         danger
       />

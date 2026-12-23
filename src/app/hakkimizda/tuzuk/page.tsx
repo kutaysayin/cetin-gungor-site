@@ -4,13 +4,13 @@ import type { Metadata } from "next";
 import { FileDown } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Dernek Tuzugu",
+  title: "Dernek Tüzüğü",
   description:
-    "Manisa Insaat Malzemecileri Dernegi tuzugu. Dernegin amaci, uyelik kosullari, organlar ve calisma esaslari.",
+    "Manisa İnşaat Malzemecileri Derneği tüzüğü. Derneğin amacı, üyelik koşulları, organlar ve çalışma esasları.",
   openGraph: {
-    title: "Dernek Tuzugu",
+    title: "Dernek Tüzüğü",
     description:
-      "Manisa Insaat Malzemecileri Dernegi tuzugu. Dernegin amaci, uyelik kosullari, organlar ve calisma esaslari.",
+      "Manisa İnşaat Malzemecileri Derneği tüzüğü. Derneğin amacı, üyelik koşulları, organlar ve çalışma esasları.",
   },
 };
 import PageHeader from "@/components/ui/PageHeader";

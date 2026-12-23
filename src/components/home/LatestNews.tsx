@@ -26,7 +26,7 @@ export default async function LatestNews() {
         <AnimatedSection>
           <SectionTitle
             title="Son Haberler"
-            linkText="Tum Haberler →"
+            linkText="Tüm Haberler →"
             linkHref="/haberler"
             className="mb-12"
           />
@@ -38,7 +38,7 @@ export default async function LatestNews() {
               <div className="w-16 h-16 rounded-2xl bg-neutral-100 flex items-center justify-center mb-4">
                 <Newspaper size={28} className="text-neutral-300" />
               </div>
-              <p className="text-neutral-400 font-medium">Henuz haber eklenmedi</p>
+              <p className="text-neutral-400 font-medium">Henüz haber eklenmedi</p>
             </div>
           </AnimatedSection>
         ) : (

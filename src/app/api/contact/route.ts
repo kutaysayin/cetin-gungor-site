@@ -4,10 +4,10 @@ import { z } from "zod/v4";
 import { prisma } from "@/lib/db";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalidir"),
-  email: z.email("Gecerli bir email adresi giriniz"),
+  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalıdır"),
+  email: z.email("Geçerli bir email adresi giriniz"),
   subject: z.string().min(1, "Konu gereklidir"),
-  message: z.string().min(10, "Mesaj en az 10 karakter olmalidir"),
+  message: z.string().min(10, "Mesaj en az 10 karakter olmalıdır"),
 });
 
 // Basit in-memory rate limiter: ip -> timestamp[]
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message:
-            "Cok fazla istek gonderdiniz. Lutfen 5 dakika bekleyip tekrar deneyin.",
+            "Çok fazla istek gönderdiniz. Lütfen 5 dakika bekleyip tekrar deneyin.",
         },
         { status: 429 }
       );
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     const parsed = contactSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json(
         { success: false, message: firstError },
         { status: 400 }
@@ -65,13 +65,13 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(
-      { success: true, message: "Mesajiniz basariyla iletildi. En kisa surede donecegiz." },
+      { success: true, message: "Mesajınız başarıyla iletildi. En kısa sürede döneceğiz." },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Iletisim formu hatasi:", error);
+    console.error("İletişim formu hatası:", error);
     return NextResponse.json(
-      { success: false, message: "Sunucu hatasi olustu, lutfen tekrar deneyin" },
+      { success: false, message: "Sunucu hatası oluştu, lütfen tekrar deneyin" },
       { status: 500 }
     );
   }

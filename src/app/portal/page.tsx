@@ -7,6 +7,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { etiket } from "@/lib/etiketler";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -22,12 +23,14 @@ import {
 } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
+import { trTarih } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 function formatDate(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
   return d.toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -40,11 +43,11 @@ function getMembershipDuration(since: Date): string {
     (now.getFullYear() - since.getFullYear()) * 12 +
     now.getMonth() -
     since.getMonth();
-  if (months < 1) return "Yeni uye";
+  if (months < 1) return "Yeni üye";
   if (months < 12) return `${months} ay`;
   const years = Math.floor(months / 12);
   const remMonths = months % 12;
-  return remMonths > 0 ? `${years} yil ${remMonths} ay` : `${years} yil`;
+  return remMonths > 0 ? `${years} yıl ${remMonths} ay` : `${years} yıl`;
 }
 
 type DuesStatus = "ODENDI" | "BEKLEMEDE" | "GECIKTI";
@@ -54,7 +57,7 @@ function DuesStatusBadge({ status }: { status: string }) {
     return (
       <span className="inline-flex items-center gap-1.5 text-green-700 bg-green-50 px-3 py-1 rounded-full text-sm font-medium ring-1 ring-green-100">
         <CheckCircle2 size={14} />
-        Odendi
+        Ödendi
       </span>
     );
   }
@@ -139,10 +142,10 @@ export default async function PortalDashboardPage() {
       {/* Hosgeldiniz basligi */}
       <div>
         <h1 className="text-2xl md:text-3xl font-bold text-primary mb-1">
-          Hosgeldiniz, {user.name.split(" ")[0]}
+          Hoş geldiniz, {user.name.split(" ")[0]}
         </h1>
         <p className="text-neutral-500 text-sm">
-          Uye panelinizden bilgilerinizi yonetebilir ve etkinliklere katilabilirsiniz.
+          Üye panelinizden bilgilerinizi yönetebilir ve etkinliklere katılabilirsiniz.
         </p>
       </div>
 
@@ -165,7 +168,7 @@ export default async function PortalDashboardPage() {
             <Users size={16} className="text-accent-600" />
           </div>
           <div>
-            <p className="text-xs text-neutral-400 mb-1">Uyelik Suresi</p>
+            <p className="text-xs text-neutral-400 mb-1">Üyelik Süresi</p>
             <p className="font-semibold text-primary text-sm">
               {getMembershipDuration(user.memberSince)}
             </p>
@@ -181,12 +184,12 @@ export default async function PortalDashboardPage() {
             <Calendar size={16} className="text-secondary-600" />
           </div>
           <div>
-            <p className="text-xs text-neutral-400 mb-1">Kayitli Etkinlik</p>
+            <p className="text-xs text-neutral-400 mb-1">Kayıtlı Etkinlik</p>
             <p className="text-2xl font-bold text-primary leading-none">
               {registrations.length}
             </p>
             <p className="text-xs text-neutral-400 mt-1">
-              {upcomingRegistrations.length} yaklasan
+              {upcomingRegistrations.length} yaklaşan
             </p>
           </div>
         </div>
@@ -197,7 +200,7 @@ export default async function PortalDashboardPage() {
             <Gift size={16} className="text-green-600" />
           </div>
           <div>
-            <p className="text-xs text-neutral-400 mb-1">Avantaj Sayisi</p>
+            <p className="text-xs text-neutral-400 mb-1">Avantaj Sayısı</p>
             <p className="text-2xl font-bold text-primary leading-none">
               {advantages}
             </p>
@@ -213,14 +216,14 @@ export default async function PortalDashboardPage() {
             <div className="flex items-center gap-2">
               <Calendar size={16} className="text-secondary-500" />
               <h2 className="font-semibold text-primary text-sm">
-                Yaklasan Etkinliklerim
+                Yaklaşan Etkinliklerim
               </h2>
             </div>
             <Link
               href="/portal/etkinliklerim"
               className="text-xs text-accent-600 hover:text-accent-700 font-medium flex items-center gap-1"
             >
-              Tumu <ArrowRight size={12} />
+              Tümü <ArrowRight size={12} />
             </Link>
           </div>
 
@@ -228,13 +231,13 @@ export default async function PortalDashboardPage() {
             <div className="px-5 py-10 text-center">
               <Calendar size={32} className="mx-auto mb-3 text-neutral-300" />
               <p className="text-sm text-neutral-400">
-                Yaklasan kayitli etkinliginiz bulunmuyor.
+                Yaklaşan kayıtlı etkinliğiniz bulunmuyor.
               </p>
               <Link
                 href="/etkinlikler"
                 className="mt-3 inline-flex items-center gap-1 text-xs text-accent-600 hover:text-accent-700 font-medium"
               >
-                Etkinliklere goz at <ArrowRight size={11} />
+                Etkinliklere göz at <ArrowRight size={11} />
               </Link>
             </div>
           ) : (
@@ -248,10 +251,10 @@ export default async function PortalDashboardPage() {
                     {/* Tarih kutusu */}
                     <div className="w-12 h-12 rounded-xl bg-primary-50 flex flex-col items-center justify-center shrink-0 text-center">
                       <span className="text-[10px] font-semibold text-secondary-500 uppercase leading-none">
-                        {new Date(reg.event.date).toLocaleDateString("tr-TR", { month: "short" })}
+                        {new Date(reg.event.date).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul", month: "short" })}
                       </span>
                       <span className="text-xl font-bold text-primary leading-none mt-0.5">
-                        {new Date(reg.event.date).getDate()}
+                        {trTarih(reg.event.date).getUTCDate()}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -285,7 +288,7 @@ export default async function PortalDashboardPage() {
               href="/haberler"
               className="text-xs text-accent-600 hover:text-accent-700 font-medium flex items-center gap-1"
             >
-              Tumu <ArrowRight size={12} />
+              Tümü <ArrowRight size={12} />
             </Link>
           </div>
 
@@ -311,7 +314,7 @@ export default async function PortalDashboardPage() {
                       </p>
                       <div className="flex items-center gap-2 mt-1">
                         <Badge color="blue" size="sm">
-                          {news.category}
+                          {etiket(news.category)}
                         </Badge>
                         <span className="text-xs text-neutral-400">
                           {formatDate(news.publishedAt)}
@@ -329,14 +332,14 @@ export default async function PortalDashboardPage() {
       {/* Hizli islemler */}
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 p-5">
         <h2 className="font-semibold text-primary text-sm mb-4">
-          Hizli Islemler
+          Hızlı İşlemler
         </h2>
         <div className="flex flex-wrap gap-3">
           <Button href="/portal/profil" variant="outline" size="sm">
-            Profil Duzenle
+            Profil Düzenle
           </Button>
           <Button href="/etkinlikler" variant="outline" size="sm">
-            Etkinliklere Goz At
+            Etkinliklere Göz At
           </Button>
           <Button href="/portal/aidat" size="sm">
             Aidat Durumu

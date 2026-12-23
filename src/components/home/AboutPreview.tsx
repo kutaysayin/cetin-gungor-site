@@ -20,33 +20,33 @@ export default function AboutPreview() {
               </span>
 
               <div className="relative">
-                <SectionTitle title="Hakkimizda" className="mb-8" />
+                <SectionTitle title="Hakkımızda" className="mb-8" />
 
                 <p className="text-neutral-600 leading-relaxed mb-4">
-                  Manisa Insaat Malzemecileri Dernegi olarak, bolgemizin insaat ve
-                  yapi sektoru profesyonellerini bir cerceve altinda bulusturarak
-                  ortak gelisimi on planda tutuyoruz. Uyelerimize mesleki destek,
-                  hukuki danismanlik ve sektor icindeki guncel bilgilere erisim
-                  olanaklari sunuyoruz.
+                  Manisa İnşaat Malzemecileri Derneği olarak, bölgemizin inşaat ve
+                  yapı sektörü profesyonellerini bir çerçeve altında buluşturarak
+                  ortak gelişimi ön planda tutuyoruz. Üyelerimize mesleki destek,
+                  hukuki danışmanlık ve sektör içindeki güncel bilgilere erişim
+                  olanakları sunuyoruz.
                 </p>
                 <p className="text-neutral-600 leading-relaxed mb-4">
-                  Kurulus amacimiz; Manisa&apos;daki insaat malzemecileri arasindaki
-                  dayanismayi guclendirilmek, sektore yonelik projeler gelistirmek
-                  ve yerel ekonomiye katkida bulunmaktir. Dernegimiz, uyelerinin
-                  ticari cikarlari dogrultusunda kurumsal bir ses olarak gorev
-                  yapmaktadir.
+                  Kuruluş amacımız; Manisa&apos;daki inşaat malzemecileri arasındaki
+                  dayanışmayı güçlendirmek, sektöre yönelik projeler geliştirmek
+                  ve yerel ekonomiye katkıda bulunmaktır. Derneğimiz, üyelerinin
+                  ticari çıkarları doğrultusunda kurumsal bir ses olarak görev
+                  yapmaktadır.
                 </p>
                 <p className="text-neutral-600 leading-relaxed mb-10">
-                  Yonetim kurulumuz, is dunyasindan deneyimli isimlerden olusmakta
-                  olup Manisa Belediyesi, Ticaret Odasi ve diger meslek kuruluslari
-                  ile aktif is birligi icerisinde calismayi surdurmektedir.
+                  Yönetim kurulumuz, iş dünyasından deneyimli isimlerden oluşmakta
+                  olup Manisa Belediyesi, Ticaret Odası ve diğer meslek kuruluşları
+                  ile aktif iş birliği içerisinde çalışmayı sürdürmektedir.
                 </p>
 
                 <Link
                   href="/hakkimizda"
                   className="inline-flex items-center gap-2 text-secondary-600 font-semibold hover:text-secondary-500 transition-colors group"
                 >
-                  Devamini Oku
+                  Devamını Oku
                   <ArrowRight
                     size={16}
                     className="group-hover:translate-x-1 transition-transform duration-200"
@@ -68,7 +68,7 @@ export default function AboutPreview() {
               <div className="relative flex flex-col items-center gap-4 text-primary-300">
                 <Building2 size={64} strokeWidth={1} />
                 <span className="text-sm font-medium text-primary-400 text-center px-8">
-                  Manisa Insaat Malzemecileri Dernegi
+                  Manisa İnşaat Malzemecileri Derneği
                 </span>
               </div>
             </div>

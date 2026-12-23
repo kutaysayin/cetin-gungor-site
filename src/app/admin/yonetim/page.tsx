@@ -4,7 +4,7 @@ import BoardClient from "./BoardClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Yonetim Kurulu Yonetimi" };
+export const metadata = { title: "Yönetim Kurulu Yönetimi" };
 
 export default async function AdminBoardPage() {
   const members = await prisma.boardMember.findMany({
@@ -16,10 +16,10 @@ export default async function AdminBoardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl md:text-3xl text-primary-900">
-            Yonetim Kurulu Yonetimi
+            Yönetim Kurulu Yönetimi
           </h1>
           <p className="text-neutral-500 mt-1">
-            Toplam {members.length} uye
+            Toplam {members.length} üye
           </p>
         </div>
       </div>

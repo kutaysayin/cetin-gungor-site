@@ -39,12 +39,12 @@ export default function EventRegisterButton({
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message ?? "Bir hata olustu. Lutfen tekrar deneyin.");
+        setError(data.message ?? "Bir hata oluştu. Lütfen tekrar deneyin.");
       } else {
         router.refresh();
       }
     } catch {
-      setError("Baglanti hatasi. Lutfen tekrar deneyin.");
+      setError("Bağlantı hatası. Lütfen tekrar deneyin.");
     } finally {
       setRegistering(false);
     }
@@ -62,12 +62,12 @@ export default function EventRegisterButton({
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message ?? "Bir hata olustu. Lutfen tekrar deneyin.");
+        setError(data.message ?? "Bir hata oluştu. Lütfen tekrar deneyin.");
       } else {
         router.refresh();
       }
     } catch {
-      setError("Baglanti hatasi. Lutfen tekrar deneyin.");
+      setError("Bağlantı hatası. Lütfen tekrar deneyin.");
     } finally {
       setUnregistering(false);
     }
@@ -90,7 +90,7 @@ export default function EventRegisterButton({
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-primary-200 text-primary-700 font-semibold text-sm hover:bg-primary-50 hover:border-primary-300 transition-all duration-200"
         >
           <LogIn size={16} />
-          Kayit olmak icin giris yapin
+          Kayıt olmak için giriş yapın
         </Link>
       )}
 
@@ -109,7 +109,7 @@ export default function EventRegisterButton({
           ) : (
             <>
               <CheckCircle size={16} />
-              Kayit Ol
+              Kayıt Ol
             </>
           )}
         </button>
@@ -120,7 +120,7 @@ export default function EventRegisterButton({
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-50 text-green-700 font-semibold text-sm border border-green-200">
             <CheckCircle size={16} className="text-green-600" />
-            Kayitlisiniz
+            Kayıtlısınız
           </div>
 
           {!confirmUnregister ? (
@@ -129,12 +129,12 @@ export default function EventRegisterButton({
                 onClick={() => setConfirmUnregister(true)}
                 className="text-sm text-neutral-400 hover:text-red-500 underline underline-offset-4 transition-colors"
               >
-                Kaydi iptal et
+                Kaydı iptal et
               </button>
             </div>
           ) : (
             <div className="flex items-center gap-3">
-              <span className="text-sm text-neutral-600">Emin misiniz?</span>
+              <span className="text-sm text-neutral-600">Emin mısınız?</span>
               <button
                 onClick={handleUnregister}
                 disabled={unregistering}
@@ -143,7 +143,7 @@ export default function EventRegisterButton({
                 {unregistering ? (
                   <>
                     <Loader2 size={13} className="animate-spin" />
-                    Iptal ediliyor...
+                    İptal ediliyor...
                   </>
                 ) : (
                   <>
@@ -156,7 +156,7 @@ export default function EventRegisterButton({
                 onClick={() => setConfirmUnregister(false)}
                 className="text-sm text-neutral-400 hover:text-neutral-600 transition-colors"
               >
-                Vazgec
+                Vazgeç
               </button>
             </div>
           )}

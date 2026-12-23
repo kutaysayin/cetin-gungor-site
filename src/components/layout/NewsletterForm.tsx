@@ -31,7 +31,7 @@ export default function NewsletterForm() {
       }
     } catch {
       setStatus("error");
-      setMessage("Bir hata olustu.");
+      setMessage("Bir hata oluştu.");
     }
 
     setTimeout(() => {
@@ -56,7 +56,7 @@ export default function NewsletterForm() {
         disabled={status === "loading"}
         className="w-full px-4 py-2.5 rounded-full bg-secondary hover:bg-secondary-400 text-white text-sm font-semibold transition-all duration-200 hover:shadow-[0_0_20px_rgba(200,149,46,0.3)] disabled:opacity-50"
       >
-        {status === "loading" ? "Gonderiliyor..." : "Abone Ol"}
+        {status === "loading" ? "Gönderiliyor..." : "Abone Ol"}
       </button>
       {message && (
         <p

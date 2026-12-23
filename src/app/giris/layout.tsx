@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Uye Girisi | MIMAD",
-  description: "Uye portalina erisim icin giris yapin.",
+  title: "Üye Girişi | MANİMAD",
+  description: "Üye portalına erişim için giriş yapın.",
 };
 
 export default function GirisLayout({

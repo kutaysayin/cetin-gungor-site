@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { etiket } from "@/lib/etiketler";
 import {
   Users,
   UserCheck,
@@ -18,6 +19,7 @@ export const dynamic = "force-dynamic";
 
 function formatDate(date: Date): string {
   return new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -99,7 +101,7 @@ export default async function AdminDashboard() {
       <div>
         <h1 className="text-2xl font-bold text-neutral-800">Dashboard</h1>
         <p className="text-sm text-neutral-500 mt-1">
-          Genel bakis ve ozet bilgiler
+          Genel bakış ve özet bilgiler
         </p>
       </div>
 
@@ -107,13 +109,13 @@ export default async function AdminDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <StatCard
           icon={<Users className="w-6 h-6 text-primary-600" />}
-          label="Toplam Uye"
+          label="Toplam Üye"
           value={totalUsers}
           color="bg-primary-100"
         />
         <StatCard
           icon={<UserCheck className="w-6 h-6 text-accent-600" />}
-          label="Aktif Uye"
+          label="Aktif Üye"
           value={activeUsers}
           color="bg-accent-100"
         />
@@ -131,13 +133,13 @@ export default async function AdminDashboard() {
         />
         <StatCard
           icon={<BookOpen className="w-6 h-6 text-purple-600" />}
-          label="Yayinlar"
+          label="Yayınlar"
           value={publicationsCount}
           color="bg-purple-100"
         />
         <StatCard
           icon={<MessageSquare className="w-6 h-6 text-red-600" />}
-          label="Okunmamis Mesaj"
+          label="Okunmamış Mesaj"
           value={unreadMessages}
           color="bg-red-100"
         />
@@ -164,7 +166,7 @@ export default async function AdminDashboard() {
           className="inline-flex items-center gap-2 px-4 py-2 border border-neutral-200 bg-white text-neutral-700 text-sm font-medium rounded-xl hover:bg-neutral-50 transition"
         >
           <Users className="w-4 h-4" />
-          Uye Listesi
+          Üye Listesi
         </Link>
       </div>
 
@@ -178,13 +180,13 @@ export default async function AdminDashboard() {
               href="/admin/haberler"
               className="text-xs text-primary-500 hover:text-primary-700 flex items-center gap-1 transition"
             >
-              Tumunu Gor <ArrowRight className="w-3 h-3" />
+              Tümünü Gör <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
           <div className="divide-y divide-neutral-100">
             {recentNews.length === 0 ? (
               <p className="px-5 py-8 text-sm text-neutral-400 text-center">
-                Henuz haber yok.
+                Henüz haber yok.
               </p>
             ) : (
               recentNews.map((news) => (
@@ -197,14 +199,14 @@ export default async function AdminDashboard() {
                       {news.title}
                     </p>
                     <p className="text-xs text-neutral-400">
-                      {news.category} &middot; {formatDate(news.publishedAt)}
+                      {etiket(news.category)} &middot; {formatDate(news.publishedAt)}
                     </p>
                   </div>
                   <Link
-                    href={`/admin/haberler/${news.slug}`}
+                    href={`/admin/haberler/${news.id}/duzenle`}
                     className="text-xs text-primary-500 hover:text-primary-700 ml-3 whitespace-nowrap transition"
                   >
-                    Duzenle
+                    Düzenle
                   </Link>
                 </div>
               ))
@@ -220,13 +222,13 @@ export default async function AdminDashboard() {
               href="/admin/mesajlar"
               className="text-xs text-primary-500 hover:text-primary-700 flex items-center gap-1 transition"
             >
-              Tumunu Gor <ArrowRight className="w-3 h-3" />
+              Tümünü Gör <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
           <div className="divide-y divide-neutral-100">
             {recentMessages.length === 0 ? (
               <p className="px-5 py-8 text-sm text-neutral-400 text-center">
-                Henuz mesaj yok.
+                Henüz mesaj yok.
               </p>
             ) : (
               recentMessages.map((msg) => (
@@ -263,17 +265,17 @@ export default async function AdminDashboard() {
       {/* Yaklasan Etkinlikler */}
       <div className="bg-white rounded-2xl shadow-card overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
-          <h3 className="font-semibold text-neutral-800">Yaklasan Etkinlikler</h3>
+          <h3 className="font-semibold text-neutral-800">Yaklaşan Etkinlikler</h3>
           <Link
             href="/admin/etkinlikler"
             className="text-xs text-primary-500 hover:text-primary-700 flex items-center gap-1 transition"
           >
-            Tumunu Gor <ArrowRight className="w-3 h-3" />
+            Tümünü Gör <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
         {upcomingEvents.length === 0 ? (
           <p className="px-5 py-8 text-sm text-neutral-400 text-center">
-            Yaklasan etkinlik bulunmuyor.
+            Yaklaşan etkinlik bulunmuyor.
           </p>
         ) : (
           <div className="divide-y divide-neutral-100">
@@ -294,7 +296,7 @@ export default async function AdminDashboard() {
                   </p>
                 </div>
                 <span className="text-xs text-neutral-500 whitespace-nowrap">
-                  {event._count.registrations} kayit
+                  {event._count.registrations} kayıt
                 </span>
               </div>
             ))}

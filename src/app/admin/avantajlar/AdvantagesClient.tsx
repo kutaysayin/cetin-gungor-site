@@ -6,6 +6,7 @@ import { useToast } from "@/components/admin/Toast";
 import { ConfirmModal } from "@/components/admin/Modal";
 import FormField from "@/components/admin/FormField";
 import { Plus, Pencil, Trash2, X, Save } from "lucide-react";
+import { hataMetni } from "@/lib/utils";
 
 interface Advantage {
   id: string;
@@ -18,12 +19,12 @@ interface Advantage {
 }
 
 const categoryOptions = [
-  { value: "insaat", label: "Insaat Malzemeleri" },
+  { value: "insaat", label: "İnşaat Malzemeleri" },
   { value: "elektrik", label: "Elektrik" },
   { value: "tesisat", label: "Tesisat" },
-  { value: "boya", label: "Boya & Yalitim" },
-  { value: "hirdavat", label: "Hirdavat" },
-  { value: "diger", label: "Diger" },
+  { value: "boya", label: "Boya & Yalıtım" },
+  { value: "hirdavat", label: "Hırdavat" },
+  { value: "diger", label: "Diğer" },
 ];
 
 const emptyForm = {
@@ -102,11 +103,11 @@ export default function AdvantagesClient({
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error ?? "Islem basarisiz");
+        toast.error(data.error ?? "İşlem başarısız");
         return;
       }
 
-      toast.success(editingId ? "Avantaj guncellendi" : "Avantaj eklendi");
+      toast.success(editingId ? "Avantaj güncellendi" : "Avantaj eklendi");
       resetForm();
 
       if (editingId) {
@@ -117,7 +118,7 @@ export default function AdvantagesClient({
         setAdvantages((prev) => [...prev, data.advantage]);
       }
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -129,11 +130,11 @@ export default function AdvantagesClient({
       const res = await fetch(`/api/admin/advantages/${deleteId}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Silme başarısız"));
       setAdvantages((prev) => prev.filter((a) => a.id !== deleteId));
       toast.success("Avantaj silindi");
-    } catch {
-      toast.error("Silme basarisiz");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Silme başarısız" : (e as Error).message);
     }
     setDeleteId(null);
   }
@@ -160,7 +161,7 @@ export default function AdvantagesClient({
         >
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-semibold text-neutral-800">
-              {editingId ? "Avantaj Duzenle" : "Yeni Avantaj"}
+              {editingId ? "Avantaj Düzenle" : "Yeni Avantaj"}
             </h2>
             <button
               type="button"
@@ -172,7 +173,7 @@ export default function AdvantagesClient({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
-              label="Firma Adi"
+              label="Firma Adı"
               name="companyName"
               value={form.companyName}
               onChange={handleChange}
@@ -188,7 +189,7 @@ export default function AdvantagesClient({
               required
             />
             <FormField
-              label="Aciklama"
+              label="Açıklama"
               name="description"
               type="textarea"
               value={form.description}
@@ -198,14 +199,14 @@ export default function AdvantagesClient({
             />
             <div className="space-y-4">
               <FormField
-                label="Indirim"
+                label="İndirim"
                 name="discount"
                 value={form.discount}
                 onChange={handleChange}
                 placeholder="%10 indirim"
               />
               <FormField
-                label="Iletisim"
+                label="İletişim"
                 name="contact"
                 value={form.contact}
                 onChange={handleChange}
@@ -232,7 +233,7 @@ export default function AdvantagesClient({
               onClick={resetForm}
               className="px-4 py-2 text-sm font-medium border border-neutral-200 rounded-xl hover:bg-neutral-50 transition"
             >
-              Vazgec
+              Vazgeç
             </button>
             <button
               type="submit"
@@ -259,13 +260,13 @@ export default function AdvantagesClient({
                   Kategori
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Indirim
+                  İndirim
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
                   Durum
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Islemler
+                  İşlemler
                 </th>
               </tr>
             </thead>
@@ -276,7 +277,7 @@ export default function AdvantagesClient({
                     colSpan={5}
                     className="px-4 py-12 text-center text-neutral-400"
                   >
-                    Henuz avantaj eklenmemis.
+                    Henüz avantaj eklenmemiş.
                   </td>
                 </tr>
               ) : (
@@ -316,7 +317,7 @@ export default function AdvantagesClient({
                         <button
                           onClick={() => startEdit(adv)}
                           className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-primary-600 transition"
-                          title="Duzenle"
+                          title="Düzenle"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
@@ -342,7 +343,7 @@ export default function AdvantagesClient({
         onClose={() => setDeleteId(null)}
         onConfirm={handleDelete}
         title="Avantaj Sil"
-        message="Bu avantaji silmek istediginizden emin misiniz?"
+        message="Bu avantajı silmek istediğinizden emin mısınız?"
         confirmText="Sil"
         danger
       />

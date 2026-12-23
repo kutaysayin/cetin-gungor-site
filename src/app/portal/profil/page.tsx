@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Profilim | Uye Portali",
+  title: "Profilim | Üye Portalı",
 };
 
 export default async function PortalProfilPage() {
@@ -41,7 +41,7 @@ export default async function PortalProfilPage() {
       <div>
         <h1 className="text-2xl font-bold text-primary">Profilim</h1>
         <p className="text-sm text-neutral-400 mt-1">
-          Kisisel ve firma bilgilerinizi guncelleyin.
+          Kişisel ve firma bilgilerinizi güncelleyin.
         </p>
       </div>
 

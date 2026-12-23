@@ -5,7 +5,7 @@ import NewsListClient from "./NewsListClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Haberler Yonetimi" };
+export const metadata = { title: "Haberler Yönetimi" };
 
 export default async function AdminNewsPage() {
   const news = await prisma.news.findMany({
@@ -18,7 +18,7 @@ export default async function AdminNewsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl md:text-3xl text-primary-900">
-            Haberler Yonetimi
+            Haberler Yönetimi
           </h1>
           <p className="text-neutral-500 mt-1">
             Toplam {news.length} haber

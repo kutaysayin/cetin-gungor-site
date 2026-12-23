@@ -1,9 +1,10 @@
-/* Proxy — portal ve admin route'larini korur (Next.js 16) */
-import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+/* Proxy — portal ve admin route'larini korur, tanitim surumunde veri degisikligini engeller (Next.js 16) */
+import { withAuth, type NextRequestWithAuth } from "next-auth/middleware";
+import { NextResponse, type NextFetchEvent } from "next/server";
+import { DEMO_MESAJI, demodaKapali } from "@/lib/demo";
 
-export const proxy = withAuth(
-  function proxy(req) {
+const oturumGerekli = withAuth(
+  function (req) {
     const token = req.nextauth.token;
     const isAdmin = req.nextUrl.pathname.startsWith("/admin");
 
@@ -23,6 +24,20 @@ export const proxy = withAuth(
   }
 );
 
+export function proxy(req: NextRequestWithAuth, event: NextFetchEvent) {
+  const yol = req.nextUrl.pathname;
+  if (!yol.startsWith("/api/")) return oturumGerekli(req, event);
+
+  if (demodaKapali(yol, req.method)) {
+    // Admin ekranlari "error", sitedeki formlar "message" alanini gosteriyor
+    return NextResponse.json(
+      { success: false, error: DEMO_MESAJI, message: DEMO_MESAJI },
+      { status: 403 }
+    );
+  }
+  return NextResponse.next();
+}
+
 export const config = {
-  matcher: ["/portal/:path*", "/admin/:path*"],
+  matcher: ["/portal/:path*", "/admin/:path*", "/api/:path*"],
 };

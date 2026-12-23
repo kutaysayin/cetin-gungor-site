@@ -10,17 +10,17 @@ import { Camera, Save, Lock, Eye, EyeOff, CheckCircle2, AlertCircle } from "luci
 import Button from "@/components/ui/Button";
 
 const sektorSecenekleri = [
-  "Yapi Malzemeleri",
-  "Demir-Celik",
-  "Ahsap & Parke",
-  "Cam & Aluminyum",
+  "Yapı Malzemeleri",
+  "Demir-Çelik",
+  "Ahşap & Parke",
+  "Cam & Alüminyum",
   "Boya & Kaplama",
   "Elektrik Malzemeleri",
-  "Sihhi Tesisat",
-  "Insaat Makinalari",
+  "Sıhhi Tesisat",
+  "İnşaat Makinaları",
   "Zemin & Seramik",
-  "Yalitim Malzemeleri",
-  "Diger",
+  "Yalıtım Malzemeleri",
+  "Diğer",
 ];
 
 interface UserData {
@@ -91,12 +91,12 @@ export default function ProfilForm({ user }: ProfilFormProps) {
       const data = await res.json();
 
       if (res.ok) {
-        setProfileAlert({ type: "success", text: "Profiliniz basariyla guncellendi." });
+        setProfileAlert({ type: "success", text: "Profiliniz başarıyla güncellendi." });
       } else {
-        setProfileAlert({ type: "error", text: data.error ?? "Bir hata olustu." });
+        setProfileAlert({ type: "error", text: data.error ?? "Bir hata oluştu." });
       }
     } catch {
-      setProfileAlert({ type: "error", text: "Sunucu hatasi. Lutfen tekrar deneyin." });
+      setProfileAlert({ type: "error", text: "Sunucu hatası. Lütfen tekrar deneyin." });
     } finally {
       setProfileLoading(false);
     }
@@ -107,11 +107,11 @@ export default function ProfilForm({ user }: ProfilFormProps) {
     setPasswordAlert(null);
 
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      setPasswordAlert({ type: "error", text: "Yeni sifreler eslesmiyor." });
+      setPasswordAlert({ type: "error", text: "Yeni şifreler eşleşmiyor." });
       return;
     }
     if (passwordData.newPassword.length < 6) {
-      setPasswordAlert({ type: "error", text: "Sifre en az 6 karakter olmalidir." });
+      setPasswordAlert({ type: "error", text: "Şifre en az 6 karakter olmalıdır." });
       return;
     }
 
@@ -130,13 +130,13 @@ export default function ProfilForm({ user }: ProfilFormProps) {
       const data = await res.json();
 
       if (res.ok) {
-        setPasswordAlert({ type: "success", text: "Sifreniz basariyla degistirildi." });
+        setPasswordAlert({ type: "success", text: "Şifreniz başarıyla değiştirildi." });
         setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
       } else {
-        setPasswordAlert({ type: "error", text: data.error ?? "Bir hata olustu." });
+        setPasswordAlert({ type: "error", text: data.error ?? "Bir hata oluştu." });
       }
     } catch {
-      setPasswordAlert({ type: "error", text: "Sunucu hatasi. Lutfen tekrar deneyin." });
+      setPasswordAlert({ type: "error", text: "Sunucu hatası. Lütfen tekrar deneyin." });
     } finally {
       setPasswordLoading(false);
     }
@@ -147,9 +147,9 @@ export default function ProfilForm({ user }: ProfilFormProps) {
       {/* Profil bilgileri formu */}
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 overflow-hidden">
         <div className="px-6 py-5 border-b border-neutral-100">
-          <h2 className="font-semibold text-primary">Kisisel Bilgiler</h2>
+          <h2 className="font-semibold text-primary">Kişisel Bilgiler</h2>
           <p className="text-sm text-neutral-400 mt-0.5">
-            Ad, iletisim ve firma bilgilerinizi guncelleyin.
+            Ad, iletişim ve firma bilgilerinizi güncelleyin.
           </p>
         </div>
 
@@ -163,7 +163,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
               <button
                 type="button"
                 className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-secondary-500 text-white flex items-center justify-center shadow-md hover:bg-secondary-600 transition-colors"
-                title="Fotograf Degistir (Sprint 5)"
+                title="Fotoğraf Değiştir"
               >
                 <Camera size={13} />
               </button>
@@ -172,7 +172,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
               <p className="font-semibold text-primary">{user.name}</p>
               <p className="text-sm text-neutral-400">{user.email}</p>
               <p className="text-xs text-neutral-300 mt-1">
-                Avatar destegi yakinda eklenecek.
+                Avatar desteği yakında eklenecek.
               </p>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
             {/* Firma Adi */}
             <div>
               <label className="block text-xs font-semibold text-neutral-600 mb-1.5 uppercase tracking-wide">
-                Firma Adi
+                Firma Adı
               </label>
               <input
                 type="text"
@@ -256,14 +256,14 @@ export default function ProfilForm({ user }: ProfilFormProps) {
                   setProfileData((p) => ({ ...p, companyName: e.target.value }))
                 }
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-800 placeholder:text-neutral-300 focus:outline-none focus:ring-2 focus:ring-secondary-300 focus:border-secondary-400 transition-all"
-                placeholder="Firma Adi A.S."
+                placeholder="Firma Adı A.Ş."
               />
             </div>
 
             {/* Sektor */}
             <div className="md:col-span-2">
               <label className="block text-xs font-semibold text-neutral-600 mb-1.5 uppercase tracking-wide">
-                Sektor
+                Sektör
               </label>
               <select
                 value={profileData.sector}
@@ -272,7 +272,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
                 }
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-secondary-300 focus:border-secondary-400 transition-all bg-white"
               >
-                <option value="">Sektor secin...</option>
+                <option value="">Sektör seçin...</option>
                 {sektorSecenekleri.map((s) => (
                   <option key={s} value={s}>
                     {s}
@@ -300,7 +300,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
             {/* Bio */}
             <div className="md:col-span-2">
               <label className="block text-xs font-semibold text-neutral-600 mb-1.5 uppercase tracking-wide">
-                Hakkimda
+                Hakkımda
               </label>
               <textarea
                 value={profileData.bio}
@@ -309,7 +309,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
                 }
                 rows={3}
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-800 placeholder:text-neutral-300 focus:outline-none focus:ring-2 focus:ring-secondary-300 focus:border-secondary-400 transition-all resize-none"
-                placeholder="Kisa bir tanitim yazisi..."
+                placeholder="Kısa bir tanıtım yazısı..."
               />
             </div>
           </div>
@@ -327,9 +327,9 @@ export default function ProfilForm({ user }: ProfilFormProps) {
       {/* Sifre degistirme bolumu */}
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 overflow-hidden">
         <div className="px-6 py-5 border-b border-neutral-100">
-          <h2 className="font-semibold text-primary">Sifre Degistir</h2>
+          <h2 className="font-semibold text-primary">Şifre Değiştir</h2>
           <p className="text-sm text-neutral-400 mt-0.5">
-            Guvenliginiz icin sifrenizi duzenli olarak degistirin.
+            Güvenliğiniz için şifrenizi düzenli olarak değiştirin.
           </p>
         </div>
 
@@ -356,7 +356,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
           {/* Mevcut sifre */}
           <div>
             <label className="block text-xs font-semibold text-neutral-600 mb-1.5 uppercase tracking-wide">
-              Mevcut Sifre
+              Mevcut Şifre
             </label>
             <div className="relative">
               <input
@@ -366,7 +366,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
                   setPasswordData((p) => ({ ...p, currentPassword: e.target.value }))
                 }
                 className="w-full px-4 py-2.5 pr-10 rounded-xl border border-neutral-200 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-secondary-300 focus:border-secondary-400 transition-all"
-                placeholder="Mevcut sifreniz"
+                placeholder="Mevcut şifreniz"
                 required
               />
               <button
@@ -383,7 +383,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
             {/* Yeni sifre */}
             <div>
               <label className="block text-xs font-semibold text-neutral-600 mb-1.5 uppercase tracking-wide">
-                Yeni Sifre
+                Yeni Şifre
               </label>
               <div className="relative">
                 <input
@@ -410,7 +410,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
             {/* Sifre tekrar */}
             <div>
               <label className="block text-xs font-semibold text-neutral-600 mb-1.5 uppercase tracking-wide">
-                Sifre Tekrar
+                Şifre Tekrar
               </label>
               <input
                 type="password"
@@ -419,7 +419,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
                   setPasswordData((p) => ({ ...p, confirmPassword: e.target.value }))
                 }
                 className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-secondary-300 focus:border-secondary-400 transition-all"
-                placeholder="Yeni sifreyi tekrar girin"
+                placeholder="Yeni şifreyi tekrar girin"
                 required
               />
             </div>
@@ -428,7 +428,7 @@ export default function ProfilForm({ user }: ProfilFormProps) {
           <div className="flex justify-end">
             <Button type="submit" loading={passwordLoading} size="sm">
               <Lock size={15} />
-              Sifre Degistir
+              Şifre Değiştir
             </Button>
           </div>
         </form>

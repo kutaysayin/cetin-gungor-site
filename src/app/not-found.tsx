@@ -13,12 +13,12 @@ export default function NotFound() {
         </h1>
 
         <h2 className="text-2xl md:text-3xl font-display text-primary-800 mb-3 -mt-4">
-          Sayfa Bulunamadi
+          Sayfa Bulunamadı
         </h2>
 
         <p className="text-neutral-500 mb-8 leading-relaxed">
-          Aradiginiz sayfa kaldirilmis, adi degistirilmis veya gecici olarak
-          kullanilamaz durumda olabilir.
+          Aradığınız sayfa kaldırılmış, adı değiştirilmiş veya geçici olarak
+          kullanılamaz durumda olabilir.
         </p>
 
         <div className="flex items-center justify-center gap-3">
@@ -26,7 +26,7 @@ export default function NotFound() {
             href="/"
             className="px-6 py-3 rounded-xl bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold hover:shadow-lg transition-all"
           >
-            Anasayfaya Don
+            Anasayfaya Dön
           </Link>
           <Link
             href="/haberler"

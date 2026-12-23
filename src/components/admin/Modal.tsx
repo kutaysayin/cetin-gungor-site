@@ -116,7 +116,7 @@ export function ConfirmModal({
             onClick={onClose}
             className="flex-1 px-4 py-2 text-sm font-medium border border-neutral-200 rounded-xl hover:bg-neutral-50 transition"
           >
-            Vazgec
+            Vazgeç
           </button>
           <button
             onClick={() => {

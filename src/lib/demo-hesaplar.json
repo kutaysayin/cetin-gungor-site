@@ -1,0 +1,28 @@
+{
+  "sifre": "deneme",
+  "hesaplar": [
+    {
+      "eposta": "admin@cetingungor.org.tr",
+      "etiket": "Yönetici olarak gez",
+      "hedef": "/admin"
+    },
+    {
+      "eposta": "uye1@test.com",
+      "etiket": "Üye olarak gez",
+      "hedef": "/portal"
+    }
+  ],
+  "ornekEpostalar": [
+    "abone1@test.com",
+    "abone2@test.com",
+    "abone3@test.com",
+    "admin@cetingungor.org.tr",
+    "bilgi@manisayapi.com.tr",
+    "info@egeseramik.com.tr",
+    "kemal.yildiz@example.com",
+    "murat.ozkan@example.com",
+    "selin.arslan@example.com",
+    "uye1@test.com",
+    "uye2@test.com"
+  ]
+}

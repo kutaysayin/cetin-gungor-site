@@ -6,8 +6,8 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const updateBoardMemberSchema = z.object({
-  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalidir"),
-  title: z.string().min(2, "Unvan en az 2 karakter olmalidir"),
+  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalıdır"),
+  title: z.string().min(2, "Unvan en az 2 karakter olmalıdır"),
   company: z.string().optional().nullable(),
   image: z.string().optional().nullable(),
   bio: z.string().optional().nullable(),
@@ -23,7 +23,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -31,7 +31,7 @@ export async function PUT(
     const parsed = updateBoardMemberSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -53,8 +53,8 @@ export async function PUT(
 
     return NextResponse.json({ member });
   } catch (error) {
-    console.error("Yonetim kurulu guncelleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Yönetim kurulu güncelleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -65,16 +65,16 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
 
     await prisma.boardMember.delete({ where: { id } });
 
-    return NextResponse.json({ message: "Yonetim kurulu uyesi silindi" });
+    return NextResponse.json({ message: "Yönetim kurulu üyesi silindi" });
   } catch (error) {
-    console.error("Yonetim kurulu silme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Yönetim kurulu silme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

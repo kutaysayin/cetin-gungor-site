@@ -6,6 +6,7 @@ import { useToast } from "@/components/admin/Toast";
 import { ConfirmModal } from "@/components/admin/Modal";
 import FormField from "@/components/admin/FormField";
 import { Plus, Pencil, Trash2, X, Save } from "lucide-react";
+import { hataMetni } from "@/lib/utils";
 
 interface BoardMember {
   id: string;
@@ -101,11 +102,11 @@ export default function BoardClient({
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error ?? "Islem basarisiz");
+        toast.error(data.error ?? "İşlem başarısız");
         return;
       }
 
-      toast.success(editingId ? "Uye guncellendi" : "Uye eklendi");
+      toast.success(editingId ? "Üye güncellendi" : "Üye eklendi");
       resetForm();
 
       if (editingId) {
@@ -122,7 +123,7 @@ export default function BoardClient({
         );
       }
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -134,11 +135,11 @@ export default function BoardClient({
       const res = await fetch(`/api/admin/board/${deleteId}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Silme başarısız"));
       setMembers((prev) => prev.filter((m) => m.id !== deleteId));
-      toast.success("Uye silindi");
-    } catch {
-      toast.error("Silme basarisiz");
+      toast.success("Üye silindi");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Silme başarısız" : (e as Error).message);
     }
     setDeleteId(null);
   }
@@ -154,7 +155,7 @@ export default function BoardClient({
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-medium transition"
         >
           <Plus className="w-4 h-4" />
-          Yeni Uye Ekle
+          Yeni Üye Ekle
         </button>
       )}
 
@@ -165,7 +166,7 @@ export default function BoardClient({
         >
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-semibold text-neutral-800">
-              {editingId ? "Uye Duzenle" : "Yeni Yonetim Kurulu Uyesi"}
+              {editingId ? "Üye Düzenle" : "Yeni Yönetim Kurulu Üyesi"}
             </h2>
             <button
               type="button"
@@ -189,7 +190,7 @@ export default function BoardClient({
               value={form.title}
               onChange={handleChange}
               required
-              placeholder="Baskan, Baskan Yardimcisi, vb."
+              placeholder="Başkan, Başkan Yardımcısı, vb."
             />
             <FormField
               label="Firma"
@@ -198,7 +199,7 @@ export default function BoardClient({
               onChange={handleChange}
             />
             <FormField
-              label="Fotograf URL"
+              label="Fotoğraf URL"
               name="image"
               type="url"
               value={form.image}
@@ -214,14 +215,14 @@ export default function BoardClient({
             />
             <div className="space-y-4">
               <FormField
-                label="Sira No"
+                label="Sıra No"
                 name="order"
                 type="number"
                 value={form.order}
                 onChange={handleChange}
               />
               <FormField
-                label="Donem"
+                label="Dönem"
                 name="period"
                 value={form.period}
                 onChange={handleChange}
@@ -248,7 +249,7 @@ export default function BoardClient({
               onClick={resetForm}
               className="px-4 py-2 text-sm font-medium border border-neutral-200 rounded-xl hover:bg-neutral-50 transition"
             >
-              Vazgec
+              Vazgeç
             </button>
             <button
               type="submit"
@@ -269,7 +270,7 @@ export default function BoardClient({
             <thead>
               <tr className="bg-neutral-50 border-b border-neutral-200">
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600 w-12">
-                  Sira
+                  Sıra
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
                   Ad Soyad
@@ -281,13 +282,13 @@ export default function BoardClient({
                   Firma
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Donem
+                  Dönem
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
                   Durum
                 </th>
                 <th className="px-4 py-3 text-left font-semibold text-neutral-600">
-                  Islemler
+                  İşlemler
                 </th>
               </tr>
             </thead>
@@ -298,7 +299,7 @@ export default function BoardClient({
                     colSpan={7}
                     className="px-4 py-12 text-center text-neutral-400"
                   >
-                    Henuz yonetim kurulu uyesi eklenmemis.
+                    Henüz yönetim kurulu üyesi eklenmemiş.
                   </td>
                 </tr>
               ) : (
@@ -338,7 +339,7 @@ export default function BoardClient({
                         <button
                           onClick={() => startEdit(member)}
                           className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-primary-600 transition"
-                          title="Duzenle"
+                          title="Düzenle"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
@@ -363,8 +364,8 @@ export default function BoardClient({
         open={!!deleteId}
         onClose={() => setDeleteId(null)}
         onConfirm={handleDelete}
-        title="Uye Sil"
-        message="Bu yonetim kurulu uyesini silmek istediginizden emin misiniz?"
+        title="Üye Sil"
+        message="Bu yönetim kurulu üyesini silmek istediğinizden emin mısınız?"
         confirmText="Sil"
         danger
       />

@@ -50,7 +50,7 @@ export default function NewEventPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Bir hata olustu");
+        setError(data.error || "Bir hata oluştu");
         setLoading(false);
         return;
       }
@@ -58,7 +58,7 @@ export default function NewEventPage() {
       setSuccess(true);
       setTimeout(() => router.push("/admin/etkinlikler"), 1000);
     } catch {
-      setError("Sunucu hatasi olustu");
+      setError("Sunucu hatası oluştu");
       setLoading(false);
     }
   }
@@ -70,7 +70,7 @@ export default function NewEventPage() {
           href="/admin/etkinlikler"
           className="text-sm text-primary-600 hover:text-primary-800"
         >
-          &larr; Etkinliklere Don
+          &larr; Etkinliklere Dön
         </Link>
         <h1 className="font-display text-2xl md:text-3xl text-primary-900 mt-3">
           Yeni Etkinlik Ekle
@@ -79,7 +79,7 @@ export default function NewEventPage() {
 
       {success && (
         <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-xl">
-          Etkinlik basariyla eklendi! Yonlendiriliyorsunuz...
+          Etkinlik başarıyla eklendi! Yönlendiriliyorsunuz...
         </div>
       )}
 
@@ -93,7 +93,7 @@ export default function NewEventPage() {
         {/* Baslik */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Baslik *
+            Başlık *
           </label>
           <input
             type="text"
@@ -101,7 +101,7 @@ export default function NewEventPage() {
             onChange={(e) => handleTitleChange(e.target.value)}
             required
             className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-            placeholder="Etkinlik basligi"
+            placeholder="Etkinlik başlığı"
           />
         </div>
 
@@ -136,7 +136,7 @@ export default function NewEventPage() {
           </div>
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-              Bitis Tarihi
+              Bitiş Tarihi
             </label>
             <input
               type="datetime-local"
@@ -171,7 +171,7 @@ export default function NewEventPage() {
               onChange={(e) => setCapacity(e.target.value)}
               min={1}
               className="w-full px-4 py-2.5 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none"
-              placeholder="Katilimci limiti (bos = sinirsiz)"
+              placeholder="Katılımcı limiti (boş = sınırsız)"
             />
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function NewEventPage() {
         {/* Gorsel URL */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Gorsel URL
+            Görsel URL
           </label>
           <input
             type="text"
@@ -193,12 +193,12 @@ export default function NewEventPage() {
         {/* Aciklama */}
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Aciklama *
+            Açıklama *
           </label>
           <RichTextEditor
             content={description}
             onChange={setDescription}
-            placeholder="Etkinlik aciklamasini yazin..."
+            placeholder="Etkinlik açıklamasını yazın..."
           />
         </div>
 
@@ -215,7 +215,7 @@ export default function NewEventPage() {
             href="/admin/etkinlikler"
             className="px-6 py-3 text-neutral-600 hover:text-neutral-800 font-medium"
           >
-            Iptal
+            İptal
           </Link>
         </div>
       </form>

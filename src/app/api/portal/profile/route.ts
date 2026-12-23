@@ -12,7 +12,7 @@ import { compare, hash } from "bcryptjs";
 import { z } from "zod";
 
 const profileSchema = z.object({
-  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalidir").max(100),
+  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalıdır").max(100),
   phone: z.string().max(20).optional().nullable(),
   companyName: z.string().max(200).optional().nullable(),
   sector: z.string().max(100).optional().nullable(),
@@ -25,7 +25,7 @@ export async function PUT(request: Request) {
 
   if (!session?.user?.id) {
     return NextResponse.json(
-      { error: "Oturum acmaniz gerekiyor" },
+      { error: "Oturum açmanız gerekiyor" },
       { status: 401 }
     );
   }
@@ -34,13 +34,13 @@ export async function PUT(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Gecersiz istek govdesi" }, { status: 400 });
+    return NextResponse.json({ error: "Geçersiz istek gövdesi" }, { status: 400 });
   }
 
   const result = profileSchema.safeParse(body);
   if (!result.success) {
     return NextResponse.json(
-      { error: "Dogrulama hatasi", details: result.error.flatten().fieldErrors },
+      { error: "Doğrulama hatası", details: result.error.flatten().fieldErrors },
       { status: 422 }
     );
   }
@@ -76,14 +76,14 @@ export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
 
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 401 });
+    return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 401 });
   }
 
   let body: Record<string, unknown>;
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Gecersiz istek govdesi" }, { status: 400 });
+    return NextResponse.json({ error: "Geçersiz istek gövdesi" }, { status: 400 });
   }
 
   const userId = session.user.id;
@@ -95,26 +95,26 @@ export async function POST(req: NextRequest) {
 
     if (!currentPassword || !newPassword) {
       return NextResponse.json(
-        { error: "Mevcut ve yeni sifre gereklidir" },
+        { error: "Mevcut ve yeni şifre gereklidir" },
         { status: 400 }
       );
     }
 
     if (newPassword.length < 6) {
       return NextResponse.json(
-        { error: "Yeni sifre en az 6 karakter olmalidir" },
+        { error: "Yeni şifre en az 6 karakter olmalıdır" },
         { status: 400 }
       );
     }
 
     const user = await prisma.user.findUnique({ where: { id: userId } });
     if (!user) {
-      return NextResponse.json({ error: "Kullanici bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Kullanıcı bulunamadı" }, { status: 404 });
     }
 
     const isValid = await compare(currentPassword, user.password);
     if (!isValid) {
-      return NextResponse.json({ error: "Mevcut sifre yanlis" }, { status: 400 });
+      return NextResponse.json({ error: "Mevcut şifre yanlış" }, { status: 400 });
     }
 
     const hashedPassword = await hash(newPassword, 12);
@@ -123,14 +123,14 @@ export async function POST(req: NextRequest) {
       data: { password: hashedPassword },
     });
 
-    return NextResponse.json({ success: true, message: "Sifre guncellendi" });
+    return NextResponse.json({ success: true, message: "Şifre güncellendi" });
   }
 
   // Profil bilgisi guncelleme
   const name = typeof body.name === "string" ? body.name.trim() : "";
   if (name.length < 2) {
     return NextResponse.json(
-      { error: "Ad soyad en az 2 karakter olmalidir" },
+      { error: "Ad soyad en az 2 karakter olmalıdır" },
       { status: 400 }
     );
   }
@@ -147,5 +147,5 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  return NextResponse.json({ success: true, message: "Profil guncellendi" });
+  return NextResponse.json({ success: true, message: "Profil güncellendi" });
 }

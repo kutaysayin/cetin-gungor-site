@@ -19,6 +19,7 @@ import {
   LayoutDashboard,
   UserCircle,
   LogOut,
+  Shield,
 } from "lucide-react";
 import NotificationBell from "@/components/ui/NotificationBell";
 
@@ -369,6 +370,16 @@ function UserMenu({ scrolled }: { scrolled: boolean }) {
               </p>
             </div>
 
+            {session.user?.role === "ADMIN" && (
+              <Link
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-primary-700 hover:bg-primary-50 hover:text-primary transition-all duration-150"
+              >
+                <Shield size={15} className="text-secondary-500" />
+                Yönetim Paneli
+              </Link>
+            )}
             <Link
               href="/portal"
               onClick={() => setOpen(false)}
@@ -462,7 +473,7 @@ export default function Header() {
                   scrolled ? "text-primary-800" : "text-white"
                 }`}
               >
-                Cetin Gungor
+                Çetin Güngör
               </span>
               <span
                 className={`text-[10px] tracking-[0.08em] uppercase font-medium transition-colors duration-400 ${
@@ -475,8 +486,8 @@ export default function Header() {
           </Link>
 
           {/* Masaüstü navigasyon */}
-          <nav className="hidden lg:block flex-1">
-            <ul className="flex items-center gap-5 xl:gap-7 justify-center">
+          <nav className="hidden xl:block flex-1">
+            <ul className="flex items-center gap-7 justify-center whitespace-nowrap">
               {navItems.map((item) => (
                 <DesktopNavItem key={item.href} item={item} scrolled={scrolled} />
               ))}
@@ -485,9 +496,10 @@ export default function Header() {
 
           {/* Sağ aksiyon butonları */}
           <div className="flex items-center gap-2 shrink-0">
-            {/* Arama ikonu */}
-            <button
-              aria-label="Ara"
+            {/* Arama ikonu — üye rehberindeki aramaya götürür */}
+            <Link
+              href="/uyeler"
+              aria-label="Üyelerde ara"
               className={`p-2 rounded-full transition-all duration-200 ${
                 scrolled
                   ? "text-primary-600 hover:bg-primary-50"
@@ -495,7 +507,7 @@ export default function Header() {
               }`}
             >
               <Search size={18} />
-            </button>
+            </Link>
 
             {/* Bildirim zili — sadece giris yapmis kullanicilar */}
             {session && <NotificationBell scrolled={scrolled} />}
@@ -507,7 +519,7 @@ export default function Header() {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Menüyü aç"
-              className={`lg:hidden p-2 rounded-full transition-all duration-200 ${
+              className={`xl:hidden p-2 rounded-full transition-all duration-200 ${
                 scrolled
                   ? "text-primary-700 hover:bg-primary-50"
                   : "text-white hover:bg-white/10"
@@ -531,7 +543,7 @@ export default function Header() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm xl:hidden"
             />
 
             {/* Panel */}
@@ -541,13 +553,13 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[90vw] bg-white rounded-l-3xl shadow-2xl flex flex-col lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[90vw] bg-white rounded-l-3xl shadow-2xl flex flex-col xl:hidden"
             >
               {/* Çekmece başlığı */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
                 <div className="flex items-center gap-2">
                   <LogoIcon scrolled={true} />
-                  <span className="font-bold text-primary tracking-tight">Cetin Gungor</span>
+                  <span className="font-bold text-primary tracking-tight">Çetin Güngör</span>
                 </div>
                 <motion.button
                   initial={{ rotate: -90, opacity: 0 }}
@@ -592,6 +604,16 @@ export default function Header() {
                   </Link>
                 ) : (
                   <div className="space-y-2">
+                    {session.user?.role === "ADMIN" && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full flex items-center gap-2 px-4 py-3 rounded-xl text-primary-800 font-medium hover:bg-primary-50 hover:text-primary transition-all duration-150"
+                      >
+                        <Shield size={16} className="text-secondary" />
+                        Yönetim Paneli
+                      </Link>
+                    )}
                     <Link
                       href="/portal"
                       onClick={() => setMobileOpen(false)}

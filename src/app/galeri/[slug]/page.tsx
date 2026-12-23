@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function formatTurkishDate(date: Date): string {
   return new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul",
     year: "numeric",
     month: "long",
     day: "numeric",

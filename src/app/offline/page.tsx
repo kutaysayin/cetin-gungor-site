@@ -24,17 +24,17 @@ export default function OfflinePage() {
           </svg>
         </div>
         <h1 className="text-2xl font-bold text-primary mb-3 font-display">
-          Baglanti Kesildi
+          Bağlantı Kesildi
         </h1>
         <p className="text-neutral-500 mb-8 leading-relaxed">
-          Internet baglantiniz kesilmis gorunuyor. Lutfen baglantinizi kontrol
+          İnternet bağlantınız kesilmiş görünüyor. Lütfen bağlantınızı kontrol
           edip tekrar deneyin.
         </p>
         <a
           href="/"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold hover:shadow-lg transition-all"
         >
-          Anasayfaya Don
+          Anasayfaya Dön
         </a>
       </div>
     </div>

@@ -21,12 +21,13 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Aidat Durumu | Uye Portali",
+  title: "Aidat Durumu | Üye Portalı",
 };
 
 function formatDate(date: Date | null): string {
   if (!date) return "-";
   return date.toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -46,8 +47,8 @@ interface StatusConfig {
 
 const statusConfig: Record<DuesStatus, StatusConfig> = {
   ODENDI: {
-    label: "Odendi",
-    description: "Aidatiniz guncel durumda. Tesekkur ederiz.",
+    label: "Ödendi",
+    description: "Aidatınız güncel durumda. Teşekkür ederiz.",
     bgClass: "bg-green-50",
     textClass: "text-green-700",
     ringClass: "ring-green-200",
@@ -55,7 +56,7 @@ const statusConfig: Record<DuesStatus, StatusConfig> = {
   },
   BEKLEMEDE: {
     label: "Beklemede",
-    description: "Aidatiniz henuz odenmemis. En kisa surede odemenizi yapmanizi rica ederiz.",
+    description: "Aidatınız henüz ödenmemiş. En kısa sürede ödemenizi yapmanızı rica ederiz.",
     bgClass: "bg-amber-50",
     textClass: "text-amber-700",
     ringClass: "ring-amber-200",
@@ -63,7 +64,7 @@ const statusConfig: Record<DuesStatus, StatusConfig> = {
   },
   GECIKTI: {
     label: "Gecikti",
-    description: "Aidatiniz vadesi gecmis durumda. Lutfen en kisa surede iletisime gecin.",
+    description: "Aidatınız vadesi geçmiş durumda. Lütfen en kısa sürede iletişime geçin.",
     bgClass: "bg-red-50",
     textClass: "text-red-700",
     ringClass: "ring-red-200",
@@ -75,15 +76,15 @@ const statusConfig: Record<DuesStatus, StatusConfig> = {
 const aidatGecmisi = [
   {
     yil: "2024",
-    aciklama: "2024 Yillik Aidat",
+    aciklama: "2024 Yıllık Aidat",
     tutar: "5.000 TL",
-    durum: "Odendi",
+    durum: "Ödendi",
     tarih: "15.01.2024",
     durumRenk: "green" as const,
   },
   {
     yil: "2025",
-    aciklama: "2025 Yillik Aidat",
+    aciklama: "2025 Yıllık Aidat",
     tutar: "6.000 TL",
     durum: "Beklemede",
     tarih: "-",
@@ -121,7 +122,7 @@ export default async function PortalAidatPage() {
       <div>
         <h1 className="text-2xl font-bold text-primary">Aidat Durumu</h1>
         <p className="text-sm text-neutral-400 mt-1">
-          Aidat durumunuzu ve odeme gecmisinizi goruntuleyin.
+          Aidat durumunuzu ve ödeme geçmişinizi görüntüleyin.
         </p>
       </div>
 
@@ -150,7 +151,7 @@ export default async function PortalAidatPage() {
           </p>
           {user.lastDuesDate && (
             <p className={["text-xs mt-2 font-medium", config.textClass, "opacity-60"].join(" ")}>
-              Son odeme tarihi: {formatDate(user.lastDuesDate)}
+              Son ödeme tarihi: {formatDate(user.lastDuesDate)}
             </p>
           )}
         </div>
@@ -160,7 +161,7 @@ export default async function PortalAidatPage() {
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 overflow-hidden">
         <div className="px-5 py-4 border-b border-neutral-100 flex items-center gap-2">
           <CreditCard size={16} className="text-secondary-500" />
-          <h2 className="font-semibold text-primary text-sm">Aidat Gecmisi</h2>
+          <h2 className="font-semibold text-primary text-sm">Aidat Geçmişi</h2>
         </div>
 
         <div className="overflow-x-auto">
@@ -168,10 +169,10 @@ export default async function PortalAidatPage() {
             <thead className="bg-neutral-50 border-b border-neutral-100">
               <tr>
                 <th className="text-left px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
-                  Donem
+                  Dönem
                 </th>
                 <th className="text-left px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
-                  Aciklama
+                  Açıklama
                 </th>
                 <th className="text-right px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
                   Tutar
@@ -220,17 +221,17 @@ export default async function PortalAidatPage() {
         <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 p-5">
           <div className="flex items-center gap-2 mb-3">
             <CreditCard size={16} className="text-secondary-500" />
-            <h3 className="font-semibold text-primary text-sm">Online Odeme</h3>
+            <h3 className="font-semibold text-primary text-sm">Online Ödeme</h3>
           </div>
           <p className="text-xs text-neutral-400 mb-4 leading-relaxed">
-            Aidatinizi online olarak kredi karti ile odeyebilirsiniz.
+            Aidatınızı online olarak kredi kartı ile ödeyebilirsiniz.
           </p>
           <Link
             href="/portal/odeme"
             className="w-full py-2.5 rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 text-white text-sm font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all"
           >
             <CreditCard size={15} />
-            Online Ode
+            Online Öde
           </Link>
         </div>
 
@@ -243,11 +244,11 @@ export default async function PortalAidatPage() {
           <div className="space-y-2 text-xs">
             <div className="flex justify-between gap-2">
               <span className="text-neutral-400">Banka</span>
-              <span className="font-medium text-primary-700">Halkbank Manisa Subesi</span>
+              <span className="font-medium text-primary-700">Halkbank Manisa Şubesi</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-neutral-400">Hesap Sahibi</span>
-              <span className="font-medium text-primary-700">Manisa Insaat Malz. Der.</span>
+              <span className="font-medium text-primary-700">Manisa İnşaat Malz. Der.</span>
             </div>
             <div className="pt-2 border-t border-neutral-100">
               <p className="text-neutral-400 mb-1">IBAN</p>
@@ -258,7 +259,7 @@ export default async function PortalAidatPage() {
           </div>
           <div className="mt-3 flex items-start gap-1.5 text-xs text-neutral-400">
             <Info size={12} className="shrink-0 mt-0.5" />
-            <span>Havale aciklamasina adinizi ve uye numaranizi yazmaniyi unutmayiniz.</span>
+            <span>Havale açıklamasına adınızı ve üye numaranızı yazmayı unutmayınız.</span>
           </div>
         </div>
       </div>

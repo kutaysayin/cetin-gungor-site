@@ -4,13 +4,13 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Yonetim Kurulu",
+  title: "Yönetim Kurulu",
   description:
-    "Manisa Insaat Malzemecileri Dernegi yonetim kurulu uyeleri ve gorevleri.",
+    "Manisa İnşaat Malzemecileri Derneği yönetim kurulu üyeleri ve görevleri.",
   openGraph: {
-    title: "Yonetim Kurulu",
+    title: "Yönetim Kurulu",
     description:
-      "Manisa Insaat Malzemecileri Dernegi yonetim kurulu uyeleri ve gorevleri.",
+      "Manisa İnşaat Malzemecileri Derneği yönetim kurulu üyeleri ve görevleri.",
   },
 };
 import SectionTitle from "@/components/ui/SectionTitle";

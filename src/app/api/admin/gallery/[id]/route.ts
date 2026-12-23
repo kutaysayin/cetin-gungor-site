@@ -6,8 +6,8 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const updateAlbumSchema = z.object({
-  title: z.string().min(2, "Baslik en az 2 karakter olmalidir"),
-  slug: z.string().min(2, "Slug en az 2 karakter olmalidir"),
+  title: z.string().min(2, "Başlık en az 2 karakter olmalıdır"),
+  slug: z.string().min(2, "Slug en az 2 karakter olmalıdır"),
   description: z.string().optional().nullable(),
   coverImage: z.string().optional().nullable(),
 });
@@ -19,7 +19,7 @@ export async function GET(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -32,13 +32,13 @@ export async function GET(
     });
 
     if (!album) {
-      return NextResponse.json({ error: "Album bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Albüm bulunamadı" }, { status: 404 });
     }
 
     return NextResponse.json({ album });
   } catch (error) {
-    console.error("Album detay hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Albüm detay hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -49,7 +49,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -57,7 +57,7 @@ export async function PUT(
     const parsed = updateAlbumSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -67,7 +67,7 @@ export async function PUT(
     const existing = await prisma.galleryAlbum.findUnique({ where: { slug } });
     if (existing && existing.id !== id) {
       return NextResponse.json(
-        { error: "Bu slug zaten kullaniliyor" },
+        { error: "Bu slug zaten kullanılıyor" },
         { status: 409 }
       );
     }
@@ -84,8 +84,8 @@ export async function PUT(
 
     return NextResponse.json({ album });
   } catch (error) {
-    console.error("Album guncelleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Albüm güncelleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -96,7 +96,7 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -105,9 +105,9 @@ export async function DELETE(
     await prisma.galleryPhoto.deleteMany({ where: { albumId: id } });
     await prisma.galleryAlbum.delete({ where: { id } });
 
-    return NextResponse.json({ message: "Album ve fotograflar silindi" });
+    return NextResponse.json({ message: "Albüm ve fotoğraflar silindi" });
   } catch (error) {
-    console.error("Album silme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Albüm silme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

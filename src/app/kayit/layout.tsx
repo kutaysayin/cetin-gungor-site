@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Uyelik Basvurusu | MIMAD",
-  description: "MIMAD uyelik basvurusu icin formu doldurun.",
+  title: "Üyelik Başvurusu | MANİMAD",
+  description: "MANİMAD üyelik başvurusu için formu doldurun.",
 };
 
 export default function KayitLayout({

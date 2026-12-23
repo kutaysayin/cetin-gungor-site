@@ -4,6 +4,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { MapPin, CalendarX } from "lucide-react";
 import Link from "next/link";
+import { trTarih } from "@/lib/utils";
 
 async function getUpcomingEvents(): Promise<Event[]> {
   try {
@@ -18,8 +19,8 @@ async function getUpcomingEvents(): Promise<Event[]> {
 }
 
 const MONTHS_TR = [
-  "OCA", "SUB", "MAR", "NIS", "MAY", "HAZ",
-  "TEM", "AGU", "EYL", "EKI", "KAS", "ARA",
+  "OCA", "ŞUB", "MAR", "NİS", "MAY", "HAZ",
+  "TEM", "AĞU", "EYL", "EKİ", "KAS", "ARA",
 ];
 
 export default async function UpcomingEvents() {
@@ -30,8 +31,8 @@ export default async function UpcomingEvents() {
       <div className="max-w-6xl mx-auto px-4">
         <AnimatedSection>
           <SectionTitle
-            title="Yaklasan Etkinlikler"
-            linkText="Tum Etkinlikler →"
+            title="Yaklaşan Etkinlikler"
+            linkText="Tüm Etkinlikler →"
             linkHref="/etkinlikler"
             className="mb-12"
           />
@@ -43,16 +44,16 @@ export default async function UpcomingEvents() {
               <div className="w-16 h-16 rounded-2xl bg-neutral-100 flex items-center justify-center mb-4">
                 <CalendarX size={28} className="text-neutral-300" />
               </div>
-              <p className="text-neutral-400 font-medium">Yaklasan etkinlik bulunmuyor</p>
+              <p className="text-neutral-400 font-medium">Yaklaşan etkinlik bulunmuyor</p>
             </div>
           </AnimatedSection>
         ) : (
           <AnimatedSection delay={0.1}>
             <div className="flex gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4">
               {events.map((event) => {
-                const d = new Date(event.date);
-                const month = MONTHS_TR[d.getMonth()];
-                const day = d.getDate();
+                const d = trTarih(event.date);
+                const month = MONTHS_TR[d.getUTCMonth()];
+                const day = d.getUTCDate();
 
                 return (
                   <div

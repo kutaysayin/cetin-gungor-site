@@ -5,12 +5,12 @@ import { hash } from "bcryptjs";
 import { prisma } from "@/lib/db";
 
 const registerSchema = z.object({
-  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalidir"),
-  email: z.email("Gecerli bir email adresi giriniz"),
-  password: z.string().min(8, "Sifre en az 8 karakter olmalidir"),
-  phone: z.string().min(1, "Telefon numarasi gereklidir"),
-  companyName: z.string().min(1, "Firma adi gereklidir"),
-  sector: z.string().min(1, "Sektor gereklidir"),
+  name: z.string().min(2, "Ad Soyad en az 2 karakter olmalıdır"),
+  email: z.email("Geçerli bir email adresi giriniz"),
+  password: z.string().min(8, "Şifre en az 8 karakter olmalıdır"),
+  phone: z.string().min(1, "Telefon numarası gereklidir"),
+  companyName: z.string().min(1, "Firma adı gereklidir"),
+  sector: z.string().min(1, "Sektör gereklidir"),
   address: z.string().optional(),
   website: z.string().optional(),
 });
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     const parsed = registerSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json(
         { success: false, message: firstError },
         { status: 400 }
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
       return NextResponse.json(
-        { success: false, message: "Bu email adresi zaten kayitlidir" },
+        { success: false, message: "Bu email adresi zaten kayıtlıdır" },
         { status: 409 }
       );
     }
@@ -64,14 +64,14 @@ export async function POST(request: NextRequest) {
       {
         success: true,
         message:
-          "Basvurunuz alindi. Incelendikten sonra email ile bilgilendirileceksiniz.",
+          "Başvurunuz alındı. İncelendikten sonra email ile bilgilendirileceksiniz.",
       },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Kayit hatasi:", error);
+    console.error("Kayıt hatası:", error);
     return NextResponse.json(
-      { success: false, message: "Sunucu hatasi olustu, lutfen tekrar deneyin" },
+      { success: false, message: "Sunucu hatası oluştu, lütfen tekrar deneyin" },
       { status: 500 }
     );
   }

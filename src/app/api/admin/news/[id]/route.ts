@@ -12,28 +12,28 @@ export async function GET(
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
     const news = await prisma.news.findUnique({ where: { id } });
 
     if (!news) {
-      return NextResponse.json({ error: "Haber bulunamadi" }, { status: 404 });
+      return NextResponse.json({ error: "Haber bulunamadı" }, { status: 404 });
     }
 
     return NextResponse.json({ news });
   } catch (error) {
-    console.error("Haber getirme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Haber getirme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
 const newsUpdateSchema = z.object({
-  title: z.string().min(1, "Baslik gereklidir"),
+  title: z.string().min(1, "Başlık gereklidir"),
   slug: z.string().min(1, "Slug gereklidir"),
-  content: z.string().min(1, "Icerik gereklidir"),
-  excerpt: z.string().min(1, "Ozet gereklidir").max(200, "Ozet en fazla 200 karakter olmalidir"),
+  content: z.string().min(1, "İçerik gereklidir"),
+  excerpt: z.string().min(1, "Özet gereklidir").max(200, "Özet en fazla 200 karakter olmalıdır"),
   category: z.enum(["SEKTOR", "DERNEK", "TIMFED", "DERNEKLERDEN"]),
   featured: z.boolean().default(false),
   image: z.string().optional(),
@@ -48,7 +48,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -56,7 +56,7 @@ export async function PUT(
     const parsed = newsUpdateSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz veri";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz veri";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -66,7 +66,7 @@ export async function PUT(
     // Slug benzersizlik kontrolu (kendi id'si haric)
     const existingSlug = await prisma.news.findUnique({ where: { slug } });
     if (existingSlug && existingSlug.id !== id) {
-      return NextResponse.json({ error: "Bu slug zaten kullaniliyor" }, { status: 409 });
+      return NextResponse.json({ error: "Bu slug zaten kullanılıyor" }, { status: 409 });
     }
 
     const news = await prisma.news.update({
@@ -86,9 +86,9 @@ export async function PUT(
 
     return NextResponse.json({ success: true, news });
   } catch (error) {
-    console.error("Haber guncelleme hatasi:", error);
+    console.error("Haber güncelleme hatası:", error);
     return NextResponse.json(
-      { error: "Sunucu hatasi olustu" },
+      { error: "Sunucu hatası oluştu" },
       { status: 500 }
     );
   }
@@ -101,18 +101,18 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
 
     await prisma.news.delete({ where: { id } });
 
-    return NextResponse.json({ success: true, message: "Haber basariyla silindi" });
+    return NextResponse.json({ success: true, message: "Haber başarıyla silindi" });
   } catch (error) {
-    console.error("Haber silme hatasi:", error);
+    console.error("Haber silme hatası:", error);
     return NextResponse.json(
-      { error: "Sunucu hatasi olustu" },
+      { error: "Sunucu hatası oluştu" },
       { status: 500 }
     );
   }

@@ -30,6 +30,7 @@ const categoryColorMap: Record<string, BadgeColor> = {
 
 function formatTurkishDate(date: Date): string {
   return date.toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -109,11 +110,11 @@ export default async function HaberDetayPage({ params }: Props) {
           dateModified: haber.updatedAt.toISOString(),
           author: {
             "@type": "Organization",
-            name: haber.authorName ?? "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+            name: haber.authorName ?? "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
           },
           publisher: {
             "@type": "Organization",
-            name: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+            name: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
           },
           ...(haber.image ? { image: haber.image } : {}),
           mainEntityOfPage: pageUrl,

@@ -1,13 +1,14 @@
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hash } from "bcryptjs";
+import demo from "../src/lib/demo-hesaplar.json";
 
 const url = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
 const adapter = new PrismaPg({ connectionString: url });
 const prisma = new PrismaClient({ adapter }) as unknown as PrismaClient;
 
 async function main() {
-  console.log("Tohum verisi yukleniyor...");
+  console.log("Tohum verisi yükleniyor...");
 
   // Mevcut verileri temizle
   await prisma.payment.deleteMany();
@@ -31,10 +32,10 @@ async function main() {
   // 1. Site Ayarlari
   await prisma.siteSettings.create({
     data: {
-      name: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+      name: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
       description:
-        "Manisa ve cevresindeki insaat malzemeleri sektoru esnaf ve ticaret erbabinin ortak cikarlari dogrultusunda faaliyet gosteren profesyonel meslek kurulusu.",
-      address: "Manisa Organize Sanayi Bolgesi, Manisa",
+        "Manisa ve çevresindeki inşaat malzemeleri sektörü esnaf ve ticaret erbabının ortak çıkarları doğrultusunda faaliyet gösteren profesyonel meslek kuruluşu.",
+      address: "Manisa Organize Sanayi Bölgesi, Manisa",
       phone: "0236 555 12 34",
       email: "info@cetingungor.org.tr",
       socialMedia: JSON.stringify({
@@ -47,24 +48,24 @@ async function main() {
     },
   });
 
-  console.log("Site ayarlari olusturuldu.");
+  console.log("Site ayarları oluşturuldu.");
 
   // 2. Yonetim Kurulu Uyeleri
   const boardMembers = [
     {
-      name: "Cetin Gungor",
-      title: "Baskan",
-      company: "Gungor Yapi Malzemeleri",
-      bio: "Manisa insaat malzemeleri sektorunde 25 yili askin deneyimiyle faaliyet gosteren Cetin Gungor, 2020 yilindan bu yana dernek baskanligini yuruten bir lider olarak sektore onemli katkilar sunmaktadir. Gungor Yapi Malzemeleri'nin kurucusu ve yonetim kurulu baskani olarak sektorun gelisimi, esnaf haklarinin korunmasi ve dernegimizin kurumsallasma surecinde belirleyici roller ustlenmistir. Sanayi Odasi ve TIMFED nezdinde aktif temsilcilik gorevlerini surduren Gungor, Manisa'nin yapi sektoru ekosisteminin guclenmesi icin kesintisiz caba gostermektedir.",
+      name: "Çetin Güngör",
+      title: "Başkan",
+      company: "Güngör Yapı Malzemeleri",
+      bio: "Manisa inşaat malzemeleri sektöründe 25 yılı aşkın deneyimiyle faaliyet gösteren Çetin Güngör, 2020 yılından bu yana dernek başkanlığını yürüten bir lider olarak sektöre önemli katkılar sunmaktadır. Güngör Yapı Malzemeleri'nin kurucusu ve yönetim kurulu başkanı olarak sektörün gelişimi, esnaf haklarının korunması ve derneğimizin kurumsallaşma sürecinde belirleyici roller üstlenmiştir. Sanayi Odası ve TIMFED nezdinde aktif temsilcilik görevlerini sürdüren Güngör, Manisa'nın yapı sektörü ekosisteminin güçlenmesi için kesintisiz çaba göstermektedir.",
       order: 0,
       period: "2024-2028",
       active: true,
     },
     {
-      name: "Ali Yilmaz",
-      title: "Baskan Yardimcisi",
-      company: "Yilmaz Insaat",
-      bio: "Yilmaz Insaat'in sahibi Ali Yilmaz, 18 yildir insaat malzemeleri ve satis sektorunde aktif olarak calismaktadir. Dernekte baskan yardimcisi gorevini ustlenen Yilmaz, ozellikle uye iliskileri, fuarlar ve sektore yeni giren isletmelerin yonlendirilmesi konularinda onemli gorevler ifa etmektedir. Ayrica Ege Bolge Insaat Malzemecileri platformunda Manisa temsilcisi olarak dernegi temsil etmektedir.",
+      name: "Ali Yılmaz",
+      title: "Başkan Yardımcısı",
+      company: "Yılmaz İnşaat",
+      bio: "Yılmaz İnşaat'ın sahibi Ali Yılmaz, 18 yıldır inşaat malzemeleri ve satış sektöründe aktif olarak çalışmaktadır. Dernekte başkan yardımcısı görevini üstlenen Yılmaz, özellikle üye ilişkileri, fuarlar ve sektöre yeni giren işletmelerin yönlendirilmesi konularında önemli görevler ifa etmektedir. Ayrıca Ege Bölge İnşaat Malzemecileri platformunda Manisa temsilcisi olarak derneği temsil etmektedir.",
       order: 1,
       period: "2024-2028",
       active: true,
@@ -72,26 +73,26 @@ async function main() {
     {
       name: "Mehmet Demir",
       title: "Genel Sekreter",
-      company: "Demir Yapi Market",
-      bio: "Demir Yapi Market'in uc nesil surdurulen aile isletmesinin basinda bulunan Mehmet Demir, dernegimizin idari ve kurumsal hafizasinin onemli bir parcasidir. Genel sekreter sifatiyla yonetim kurulu kararlarinin kayit altina alinmasi, resmi yazismalar ve uye kayit islemlerinin duzenlenmesinde kritik bir rol ustlenmektedir. Manisa Ticaret ve Sanayi Odasi ile koordinasyonu saglayan Demir, sektorel diyalogun guclendirilmesine buyuk katki sunmaktadir.",
+      company: "Demir Yapı Market",
+      bio: "Demir Yapı Market'in üç nesil sürdürülen aile işletmesinin başında bulunan Mehmet Demir, derneğimizin idari ve kurumsal hafızasının önemli bir parçasıdır. Genel sekreter sıfatıyla yönetim kurulu kararlarının kayıt altına alınması, resmi yazışmalar ve üye kayıt işlemlerinin düzenlenmesinde kritik bir rol üstlenmektedir. Manisa Ticaret ve Sanayi Odası ile koordinasyonu sağlayan Demir, sektörel diyaloğun güçlendirilmesine büyük katkı sunmaktadır.",
       order: 2,
       period: "2024-2028",
       active: true,
     },
     {
-      name: "Ayse Kaya",
+      name: "Ayşe Kaya",
       title: "Sayman",
       company: "Kaya Ticaret",
-      bio: "Mali musavirlik altyapisina sahip Ayse Kaya, Kaya Ticaret'in genel mudurlugunu ustlenmekte olup dernegimizin mali islerini titizlikle yonetmektedir. Sayman olarak butce planlama, gelir-gider takibi ve mali raporlama konularinda profesyonel bir yaklasim sergilemektedir. Kaya, kadin girisimcilerin sektordeki gorunurlugunun arttirilmasina yonelik calismalar yuruterek gencler icin mentorluk programlari duzenlenmesine de on ayak olmaktadir.",
+      bio: "Mali müşavirlik altyapısına sahip Ayşe Kaya, Kaya Ticaret'in genel müdürlüğünü üstlenmekte olup derneğimizin mali işlerini titizlikle yönetmektedir. Sayman olarak bütçe planlama, gelir-gider takibi ve mali raporlama konularında profesyonel bir yaklaşım sergilemektedir. Kaya, kadın girişimcilerin sektördeki görünürlüğünün arttırılmasına yönelik çalışmalar yürüterek gençler için mentorluk programları düzenlenmesine de ön ayak olmaktadır.",
       order: 3,
       period: "2024-2028",
       active: true,
     },
     {
-      name: "Hasan Celik",
-      title: "Uye",
-      company: "Celik Malzeme",
-      bio: "Celik Malzeme'nin kurucusu Hasan Celik, bolgede demir-celik ve yapi malzemeleri ticaretinde 20 yili askin bir kariyere sahiptir. Yonetim kurulu uyesi sifatiyla ozellikle teknik komiteler, mevzuat takibi ve sektorde standardizasyon calismalarinda aktif rol oynamaktadir. Uye dernekle iliskiler komitesinde de gorev yapan Celik, sektorun ulusal ve uluslararasi platformlarda temsili konusunda degerli katkilar saglamaktadir.",
+      name: "Hasan Çelik",
+      title: "Üye",
+      company: "Çelik Malzeme",
+      bio: "Çelik Malzeme'nin kurucusu Hasan Çelik, bölgede demir-çelik ve yapı malzemeleri ticaretinde 20 yılı aşkın bir kariyere sahiptir. Yönetim kurulu üyesi sıfatıyla özellikle teknik komiteler, mevzuat takibi ve sektörde standardizasyon çalışmalarında aktif rol oynamaktadır. Üye dernekle ilişkiler komitesinde de görev yapan Çelik, sektörün ulusal ve uluslararası platformlarda temsili konusunda değerli katkılar sağlamaktadır.",
       order: 4,
       period: "2024-2028",
       active: true,
@@ -102,7 +103,7 @@ async function main() {
     await prisma.boardMember.create({ data: member });
   }
 
-  console.log("Yonetim kurulu uyeleri olusturuldu.");
+  console.log("Yönetim kurulu üyeleri oluşturuldu.");
 
   // Tarihler icin yardimci
   const now = new Date("2026-04-09");
@@ -112,191 +113,191 @@ async function main() {
   const newsItems = [
     // SEKTOR haberleri (4 adet)
     {
-      title: "2026 Yili Insaat Malzemeleri Fiyat Endeksi Aciklandi",
+      title: "2026 Yılı İnşaat Malzemeleri Fiyat Endeksi Açıklandı",
       slug: "2026-insaat-malzemeleri-fiyat-endeksi-aciklandi",
       category: "SEKTOR",
       featured: true,
       publishedAt: daysAgo(5),
       authorName: "Sektör Masası",
       excerpt:
-        "Turkiye Insaat Malzemeleri Sanayicileri Dernegi, 2026 yili ilk ceyrek fiyat endeksini acikladi. Demir-celik ve cimento fiyatlarinda belirgin artislar goze carpiyor.",
-      content: `Turkiye Insaat Malzemeleri Sanayicileri Dernegi (TIMSAD) tarafindan yayimlanan 2026 yili ilk ceyrek fiyat endeksine gore, temel yapi malzemelerinde bir onceki yilin ayni donemine kiyasla yuzde on uc ile yuzde yirmi uc arasinda degisen oranlarda fiyat artisi yasanmistir. En yuksek artis, insaat demiri ve lamine cati malzemelerinde gozlemlenirken cimento ve tugla fiyatlarindaki yukselis gorece sinirli kalmistir.
+        "Türkiye İnşaat Malzemeleri Sanayicileri Derneği, 2026 yılı ilk çeyrek fiyat endeksini açıkladı. Demir-çelik ve çimento fiyatlarında belirgin artışlar göze çarpıyor.",
+      content: `Türkiye İnşaat Malzemeleri Sanayicileri Derneği (TİMSAD) tarafından yayımlanan 2026 yılı ilk çeyrek fiyat endeksine göre, temel yapı malzemelerinde bir önceki yılın aynı dönemine kıyasla yüzde on üç ile yüzde yirmi üç arasında değişen oranlarda fiyat artışı yaşanmıştır. En yüksek artış, inşaat demiri ve lamine çatı malzemelerinde gözlemlenirken çimento ve tuğla fiyatlarındaki yükseliş görece sınırlı kalmıştır.
 
-Raporda belirtilen temel nedenlerin basinda enerji maliyetlerindeki artis, doviz kurundaki dalgalanmalar ve ham madde teminindeki aksakliklar gelmektedir. Uzmanlar, ikinci ceyrekte de benzer bir seyrin devam edebilecegini ifade ederken sektorel talep canlanmasinin fiyatlar uzerindeki baskiyi daha da arttirabilecegi uyarisinda bulunmaktadir.
+Raporda belirtilen temel nedenlerin başında enerji maliyetlerindeki artış, döviz kurundaki dalgalanmalar ve ham madde teminindeki aksaklıklar gelmektedir. Uzmanlar, ikinci çeyrekte de benzer bir seyrin devam edebileceğini ifade ederken sektörel talep canlanmasının fiyatlar üzerindeki baskıyı daha da arttırabileceği uyarısında bulunmaktadır.
 
-Manisa Insaat Malzemecileri Dernegi olarak, uyelerimizi bu gelismeler hakkinda bilgilendirmek ve ortaya cikan zorluklarla birlikte bas etme stratejileri gelistirmek icin yakin zamanda ozel bir panel duzenleyecegiz. Uye isletmelerimizin fiyat politikalari ve stok yonetimi konusunda destek talep etmeleri halinde teknik ekibimiz hazir bulunmaktadir.`,
+Manisa İnşaat Malzemecileri Derneği olarak, üyelerimizi bu gelişmeler hakkında bilgilendirmek ve ortaya çıkan zorluklarla birlikte baş etme stratejileri geliştirmek için yakın zamanda özel bir panel düzenleyeceğiz. Üye işletmelerimizin fiyat politikaları ve stok yönetimi konusunda destek talep etmeleri halinde teknik ekibimiz hazır bulunmaktadır.`,
     },
     {
-      title: "Cephe Sistemlerinde Yeni Yangin Guvenligi Yonetmeligi Yururluge Girdi",
+      title: "Cephe Sistemlerinde Yeni Yangın Güvenliği Yönetmeliği Yürürlüğe Girdi",
       slug: "cephe-sistemleri-yangin-guvenligi-yonetmeligi",
       category: "SEKTOR",
       featured: false,
       publishedAt: daysAgo(18),
       authorName: "Mevzuat Birimi",
       excerpt:
-        "Bayindirlik ve Iskân Bakanligi tarafindan hazirlanan yeni yangin guvenligi yonetmeligi, dis cephe ve yalitim malzemeleri uretici ve saticilarini dogrudan etkiliyor.",
-      content: `Bayindirlik ve Iskân Bakanligi'nin yayimladigi yeni yangin guvenligi yonetmeligi, 1 Nisan 2026 tarihi itibarilyle yururluge girerek cephe kaplama ve isi yalitim malzemeleri sektorunde onemli degisikliklere yol acmaktadir. Yonetmelik kapsaminda; bina dis cephelerinde kullanilacak malzemelerin en az A1 ya da A2 yangina dayaniklilik sinifina sahip olmasi zorunlu kilinmis, C sinifi veya altindaki malzemelerin kullanimi yurt genelinde yasaklanmistir.
+        "Bayındırlık ve İskân Bakanlığı tarafından hazırlanan yeni yangın güvenliği yönetmeliği, dış cephe ve yalıtım malzemeleri üretici ve satıcılarını doğrudan etkiliyor.",
+      content: `Bayındırlık ve İskân Bakanlığı'nın yayımladığı yeni yangın güvenliği yönetmeliği, 1 Nisan 2026 tarihi itibarıyla yürürlüğe girerek cephe kaplama ve ısı yalıtım malzemeleri sektöründe önemli değişikliklere yol açmaktadır. Yönetmelik kapsamında; bina dış cephelerinde kullanılacak malzemelerin en az A1 ya da A2 yangına dayanıklılık sınıfına sahip olması zorunlu kılınmış, C sınıfı veya altındaki malzemelerin kullanımı yurt genelinde yasaklanmıştır.
 
-Uygulamayi denetlemekle yukumlu olan belediye fen isleri mudurluklerinin ve yapi denetim kuruluslarinin net bir program cercevesinde harekete gecmesi beklenmekte olup, sertifikasyon surecleri de hizlandirilmaktadir. Uyumsuz malzemelerin piyasadan cekilmesi asamasinda isletmeler, mevcut stoklarini nakde donusturmek ya da urun yelpazelerini hizla guncellemek durumunda kalacaklar.
+Uygulamayı denetlemekle yükümlü olan belediye fen işleri müdürlüklerinin ve yapı denetim kuruluşlarının net bir program çerçevesinde harekete geçmesi beklenmekte olup, sertifikasyon süreçleri de hızlandırılmaktadır. Uyumsuz malzemelerin piyasadan çekilmesi aşamasında işletmeler, mevcut stoklarını nakde dönüştürmek ya da ürün yelpazelerini hızla güncellemek durumunda kalacaklar.
 
-Manisa Insaat Malzemecileri Dernegi, bu yonetmeligi derin bir dikkatle incelemekte; uye isletmelerin compliance (uyum) sureclerinde aksaksiz destek alabilmesi icin bir danismanlik protokolu gelistirmektedir. Detayli bilgilendirme ve sorulariniz icin dernek sekreterligimizle iletisime gecmenizi oneririz.`,
+Manisa İnşaat Malzemecileri Derneği, bu yönetmeliği derin bir dikkatle incelemekte; üye işletmelerin compliance (uyum) süreçlerinde aksaksız destek alabilmesi için bir danışmanlık protokolü geliştirmektedir. Detaylı bilgilendirme ve sorularınız için dernek sekreterliğimizle iletişime geçmenizi öneririz.`,
     },
     {
-      title: "Ege Bolgesi Insaat Sektoru 2025 Yilini Buyume ile Kapatti",
+      title: "Ege Bölgesi İnşaat Sektörü 2025 Yılını Büyüme ile Kapattı",
       slug: "ege-bolgesi-insaat-sektoru-2025-yili-degerlendirme",
       category: "SEKTOR",
       featured: false,
       publishedAt: daysAgo(35),
-      authorName: "Arastirma Birimi",
+      authorName: "Araştırma Birimi",
       excerpt:
-        "TurkStat verilerine gore Ege Bolgesi insaat sektoru 2025 yilinda yuzde sekiz buyume kaydetti. Manisa ili bu performansin onde gelen katkilayicilari arasinda yer aldi.",
-      content: `Turkiye Istatistik Kurumu'nun (TurkStat) 2025 yili sonu verilerine gore, Ege Bolgesi insaat sektoru bir onceki yila kiyasla yuzde sekiz buyume kaydetmistir. Bu oran, ulke ortalamasinin belirgin bicimde uzerinde olup bolgenin sanayi ve konut yatirimlarindaki guclenmesini yansitiyor. Manisa ilindeki organize sanayi bolgeleri genislemesi ve kentsel donusum projeleri, bu buyumeye onemli katki saglamistir.
+        "TürkStat verilerine göre Ege Bölgesi inşaat sektörü 2025 yılında yüzde sekiz büyüme kaydetti. Manisa ili bu performansın önde gelen katkı sağlayanları arasında yer aldı.",
+      content: `Türkiye İstatistik Kurumu'nun (TürkStat) 2025 yılı sonu verilerine göre, Ege Bölgesi inşaat sektörü bir önceki yıla kıyasla yüzde sekiz büyüme kaydetmiştir. Bu oran, ülke ortalamasının belirgin biçimde üzerinde olup bölgenin sanayi ve konut yatırımlarındaki güçlenmesini yansıtıyor. Manisa ilindeki organize sanayi bölgeleri genişlemesi ve kentsel dönüşüm projeleri, bu büyümeye önemli katkı sağlamıştır.
 
-Raporun dikkat ceken bulgulari arasinda insaat ruhsatlarindaki artis, yabanci sermayeli projelerin bolgeye cekimi ve kamu alt yapi yatirimlarinin ivmelenmesi yer almaktadir. Manisa Buyuksehir Belediyesi'nin son bic yilda hayata gecirdigi projeler, insaat malzemeleri piyasasina onemli bir canlilik kazandirmistir.
+Raporun dikkat çeken bulguları arasında inşaat ruhsatlarındaki artış, yabancı sermayeli projelerin bölgeye çekimi ve kamu alt yapı yatırımlarının ivmelenmesi yer almaktadır. Manisa Büyükşehir Belediyesi'nin son birkaç yılda hayata geçirdiği projeler, inşaat malzemeleri piyasasına önemli bir canlılık kazandırmıştır.
 
-Dernegimiz bu gelismelerin uye isletmelerimize surekli kaynak olarak yansimasi icin Manisa Buyuksehir Belediyesi Imar ve Sehircilik Dairesi ile aktif diyalog icindedir. Bolgesel buyume trendi, yakın vadede yapi malzemeleri talebinin artmasini destekleyecek gozukmektedir.`,
+Derneğimiz bu gelişmelerin üye işletmelerimize sürekli kaynak olarak yansıması için Manisa Büyükşehir Belediyesi İmar ve Şehircilik Dairesi ile aktif diyalog içindedir. Bölgesel büyüme trendi, yakın vadede yapı malzemeleri talebinin artmasını destekleyecek gözükmektedir.`,
     },
     {
-      title: "Deprem Yonetmeligi Kapsaminda Yapi Malzemelerinde Zorunlu Sertifikasyon Genisledi",
+      title: "Deprem Yönetmeliği Kapsamında Yapı Malzemelerinde Zorunlu Sertifikasyon Genişledi",
       slug: "deprem-yonetmeligi-zorunlu-sertifikasyon",
       category: "SEKTOR",
       featured: true,
       publishedAt: daysAgo(52),
       authorName: "Teknik Komite",
       excerpt:
-        "Guncellenen deprem yonetmeligi uyarinca kolon, kiriş ve temel sistemleri icin kullanilan malzemelerin zorunlu TSE sertifikasyonu kapsamina alinmasi sektorde yeni duzenlemeler gerektiriyor.",
-      content: `Afet ve Acil Durum Yonetimi Baskanligi (AFAD) ve Cevre, Sehircilik ve Iklim Degisikligi Bakanligi'nin ortaklasa hazirlanan guncel deprem yonetmeliginin yapi malzemeleri sertifikasyonuna iliskin eki 15 Subat 2026 tarihinde Resmi Gazete'de yayimlanarak yururluge girdi. Buna gore kolon, kiriş ve temel yapilarinda kullanilan beton, celik ve ankraj malzemeleri TSE zorunlu belgelendirme kapsamina alinmistir.
+        "Güncellenen deprem yönetmeliği uyarınca kolon, kiriş ve temel sistemleri için kullanılan malzemelerin zorunlu TSE sertifikasyonu kapsamına alınması sektörde yeni düzenlemeler gerektiriyor.",
+      content: `Afet ve Acil Durum Yönetimi Başkanlığı (AFAD) ve Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın ortaklaşa hazırlanan güncel deprem yönetmeliğinin yapı malzemeleri sertifikasyonuna ilişkin eki 15 Şubat 2026 tarihinde Resmi Gazete'de yayımlanarak yürürlüğe girdi. Buna göre kolon, kiriş ve temel yapılarında kullanılan beton, çelik ve ankraj malzemeleri TSE zorunlu belgelendirme kapsamına alınmıştır.
 
-Yonetmelikteki degisiklikler, bayii ve distributorlerin envanter yonetimine de dogrudan etki etmektedir. Belgesiz malzeme satisi yapan isletmelere uygulanacak idari para cezalari ile satis durdurma yaptirimlari ciddi boyutlara ulasmaktadir. Sektor aktörleri, bu surecin gecis doneminin asil zorlugu olacagini vurgulamaktadir.
+Yönetmelikteki değişiklikler, bayi ve distribütörlerin envanter yönetimine de doğrudan etki etmektedir. Belgesiz malzeme satışı yapan işletmelere uygulanacak idari para cezaları ile satış durdurma yaptırımları ciddi boyutlara ulaşmaktadır. Sektör aktörleri, bu sürecin geçiş döneminin asıl zorluğu olacağını vurgulamaktadır.
 
-Dernek olarak Mevzuat Komisyonumuz bu duzenlemelere iliskin kapsamli bir kiyaslama rehberi hazirlamis olup uye isletmelerimize dagitilmak uzere baski surecindedir. Belgelendirme konusundaki destek ve sorulariniz icin komisyon baskaniniz Hasan Celik ile dogrudan iletisime gecebilirsiniz.`,
+Dernek olarak Mevzuat Komisyonumuz bu düzenlemelere ilişkin kapsamlı bir kıyaslama rehberi hazırlamış olup üye işletmelerimize dağıtılmak üzere baskı sürecindedir. Belgelendirme konusundaki destek ve sorularınız için komisyon başkanınız Hasan Çelik ile doğrudan iletişime geçebilirsiniz.`,
     },
 
     // DERNEK haberleri (4 adet)
     {
-      title: "Olagan Genel Kurul Toplantisi Basariyla Tamamlandi",
+      title: "Olağan Genel Kurul Toplantısı Başarıyla Tamamlandı",
       slug: "olagan-genel-kurul-toplantisi-tamamlandi",
       category: "DERNEK",
       featured: true,
       publishedAt: daysAgo(10),
       authorName: "Dernek Sekreterya",
       excerpt:
-        "Manisa Insaat Malzemecileri Dernegi'nin 2026 yili olagan genel kurulu gerceklestirildi. Toplantida mali tablo onaylandi, yeni donem hedefleri belirlendi.",
-      content: `Manisa Insaat Malzemecileri Dernegi'nin 2026 yili Olagan Genel Kurul Toplantisi, 5 Nisan 2026 Pazar gunu Manisa Buyuksehir Belediyesi Konferans Salonu'nda 87 uye isletme temsilcisinin katilimiyla gerceklestirildi. Toplantida 2025 yili faaliyet raporu ve mali tablolar oybirligiyle kabul edildi.
+        "Manisa İnşaat Malzemecileri Derneği'nin 2026 yılı olağan genel kurulu gerçekleştirildi. Toplantıda mali tablo onaylandı, yeni dönem hedefleri belirlendi.",
+      content: `Manisa İnşaat Malzemecileri Derneği'nin 2026 yılı Olağan Genel Kurul Toplantısı, 5 Nisan 2026 Pazar günü Manisa Büyükşehir Belediyesi Konferans Salonu'nda 87 üye işletme temsilcisinin katılımıyla gerçekleştirildi. Toplantıda 2025 yılı faaliyet raporu ve mali tablolar oybirliğiyle kabul edildi.
 
-Yonetim Kurulu Baskani Cetin Gungor, acilis konusmasinda dernegimizin 2025 yilinda kazandigi yeni uyeleri, gerceklestirilen egitim ve fuarcilik faaliyetlerini ve TIMFED nezdinde sagladigimiz temsil basarisini vurguladi. 2026-2028 donemi icin hazirlanan stratejik plan da uyelerin onayina sunuldu ve kabul gordu.
+Yönetim Kurulu Başkanı Çetin Güngör, açılış konuşmasında derneğimizin 2025 yılında kazandığı yeni üyeleri, gerçekleştirilen eğitim ve fuarcılık faaliyetlerini ve TIMFED nezdinde sağladığımız temsil başarısını vurguladı. 2026-2028 dönemi için hazırlanan stratejik plan da üyelerin onayına sunuldu ve kabul gördü.
 
-Toplantinin gundem disinda kalan serbest konusma bolumunde uyeler, fiyat artislari, mevzuat uyum sureleri ve genc girisimci destegi konularinda oneri ve goruslerini paylasarak aktif bir katilim sergiled. Bir sonraki olaganustu genel kurul gerektigi takdirde uc ay icinde yapilacagi da duyuruldu.`,
+Toplantının gündem dışında kalan serbest konuşma bölümünde üyeler, fiyat artışları, mevzuat uyum süreleri ve genç girişimci desteği konularında öneri ve görüşlerini paylaşarak aktif bir katılım sergiledi. Bir sonraki olağanüstü genel kurul gerektiği takdirde üç ay içinde yapılacağı da duyuruldu.`,
     },
     {
-      name: "Yonetim Kurulu Yillik Butce ve Faaliyet Planini Onayladi",
-      title: "Yonetim Kurulu Yillik Butce ve Faaliyet Planini Onayladi",
+      name: "Yönetim Kurulu Yıllık Bütçe ve Faaliyet Planını Onayladı",
+      title: "Yönetim Kurulu Yıllık Bütçe ve Faaliyet Planını Onayladı",
       slug: "yonetim-kurulu-butce-faaliyet-plan-2026",
       category: "DERNEK",
       featured: false,
       publishedAt: daysAgo(22),
       authorName: "Dernek Sekreterya",
       excerpt:
-        "Mart 2026 yonetim kurulu toplantisinda 2026 yili butcesi ve faaliyet plani onaylandi. Egitim, fuarcilik ve dijital donusum odakli yatirimlar on plana cikti.",
-      content: `Manisa Insaat Malzemecileri Dernegi Yonetim Kurulu'nun Mart 2026 olaganustü toplantisinda 2026 yili butcesi ve faaliyet plani oybirligiyle kabul edildi. Toplam butcenin yuzde kirkbes'i egitim faaliyetleri ve kapasite gelistirme programlarina, yuzde yirmisi fuar organizasyonlari ve katilimlarina, yuzde on besi dijital altyapi yatirimina ve kalan bolumu operasyonel giderlere ayrildi.
+        "Mart 2026 yönetim kurulu toplantısında 2026 yılı bütçesi ve faaliyet planı onaylandı. Eğitim, fuarcılık ve dijital dönüşüm odaklı yatırımlar ön plana çıktı.",
+      content: `Manisa İnşaat Malzemecileri Derneği Yönetim Kurulu'nun Mart 2026 olağanüstü toplantısında 2026 yılı bütçesi ve faaliyet planı oybirliğiyle kabul edildi. Toplam bütçenin yüzde kırk beşi eğitim faaliyetleri ve kapasite geliştirme programlarına, yüzde yirmisi fuar organizasyonları ve katılımlarına, yüzde on beşi dijital altyapı yatırımına ve kalan bölümü operasyonel giderlere ayrıldı.
 
-Baskan Cetin Gungor, onaylanan planin Manisa sektorunun ulusal gundeme tasinmasinda etkili bir arac olacagini belirterek yeni doneme iliskin iyimserligi yansitan bir konusma yapti. Sayman Ayse Kaya ise butce kalemi detaylarini ve tasarrufu on gorulen harcamalari kurula aktarirken mali disiplinin her asamada korunmasi gerektigini vurguladi.
+Başkan Çetin Güngör, onaylanan planın Manisa sektörünün ulusal gündeme taşınmasında etkili bir araç olacağını belirterek yeni döneme ilişkin iyimserliği yansıtan bir konuşma yaptı. Sayman Ayşe Kaya ise bütçe kalemi detaylarını ve tasarruf öngörülen harcamaları kurula aktarırken mali disiplinin her aşamada korunması gerektiğini vurguladı.
 
-Faaliyet planinin onemli maddelerinden birini olusturan dijital uye portali projesinin Haziran 2026'ya kadar tamamlanmasi planlanmaktadir. Ayrica genclik komisyonu kurulmasina yonelik on calismalarin baslatilmasi da kabul edilen maddeler arasinda yer aldi.`,
+Faaliyet planının önemli maddelerinden birini oluşturan dijital üye portalı projesinin Haziran 2026'ya kadar tamamlanması planlanmaktadır. Ayrıca gençlik komisyonu kurulmasına yönelik ön çalışmaların başlatılması da kabul edilen maddeler arasında yer aldı.`,
     },
     {
-      title: "Dernek Uyelerine Yonetim Becerisi ve Muhasebe Egitimi Verildi",
+      title: "Dernek Üyelerine Yönetim Becerisi ve Muhasebe Eğitimi Verildi",
       slug: "uyelere-yonetim-muhasebe-egitimi",
       category: "DERNEK",
       featured: false,
       publishedAt: daysAgo(48),
-      authorName: "Egitim Komisyonu",
+      authorName: "Eğitim Komisyonu",
       excerpt:
-        "Egitim Komisyonu tarafindan duzenlenen isletme yonetimi ve on muhasebe egitimi programina 34 uye isletme temsilcisi katildi.",
-      content: `Manisa Insaat Malzemecileri Dernegi Egitim Komisyonu'nun organizasyonuyla duzenlenen iki gunluk isletme yonetimi ve on muhasebe egitimi, 10-11 Subat 2026 tarihlerinde Manisa Ticaret ve Sanayi Odasi toplanti salonunda gerceklestirildi. Programa 34 uye isletme sahibi ve yoneticisi katildi.
+        "Eğitim Komisyonu tarafından düzenlenen işletme yönetimi ve ön muhasebe eğitimi programına 34 üye işletme temsilcisi katıldı.",
+      content: `Manisa İnşaat Malzemecileri Derneği Eğitim Komisyonu'nun organizasyonuyla düzenlenen iki günlük işletme yönetimi ve ön muhasebe eğitimi, 10-11 Şubat 2026 tarihlerinde Manisa Ticaret ve Sanayi Odası toplantı salonunda gerçekleştirildi. Programa 34 üye işletme sahibi ve yöneticisi katıldı.
 
-Egitimin ilk gunu, temel finans okur-yazarligina iliskin calistiray ile stok yonetimi ilkeleri uzerine yogunlasirken ikinci gun dijital muhasebe yazilimlari ve e-belge sistemleri konulari islendi. Egitmen olarak gorev yapan Serbest Mali Musavir Ozlem Sahin, buyuk bir ilgiyle karsilanan sunumlarinda sektore ozel pratik uygulamalara genis yer verdi.
+Eğitimin ilk günü, temel finans okur-yazarlığına ilişkin çalıştay ile stok yönetimi ilkeleri üzerine yoğunlaşırken ikinci gün dijital muhasebe yazılımları ve e-belge sistemleri konuları işlendi. Eğitmen olarak görev yapan Serbest Mali Müşavir Özlem Şahin, büyük bir ilgiyle karşılanan sunumlarında sektöre özel pratik uygulamalara geniş yer verdi.
 
-Egitim sonucunda hazirlanan geri bildirim formlarinda katilimcilar yuzde doksanbeslik bir memnuniyet orani kaydetmis ve bunun gibi etkinliklerin yil boyunca daha sik duzenlenmesi talep edilmistir. Egitim Komisyonu, bir sonraki programi Mayis 2026 icin daha genis bir kapsam ve katilimciyla planlamaktadir.`,
+Eğitim sonucunda hazırlanan geri bildirim formlarında katılımcılar yüzde doksan beşlik bir memnuniyet oranı kaydetmiş ve bunun gibi etkinliklerin yıl boyunca daha sık düzenlenmesi talep edilmiştir. Eğitim Komisyonu, bir sonraki programı Mayıs 2026 için daha geniş bir kapsam ve katılımcıyla planlamaktadır.`,
     },
     {
-      title: "Uye Isletme Ziyaret Programi Tamamlandi: Saha Gozlemleri Raporlandi",
+      title: "Üye İşletme Ziyaret Programı Tamamlandı: Saha Gözlemleri Raporlandı",
       slug: "uye-isletme-ziyaret-programi-tamamlandi",
       category: "DERNEK",
       featured: false,
       publishedAt: daysAgo(70),
-      authorName: "Ali Yilmaz",
+      authorName: "Ali Yılmaz",
       excerpt:
-        "Baskan Yardimcisi Ali Yilmaz liderligindeki heyet, Ocak ayinda 20 uye isletmeyi ziyaret ederek saha gozlemlerini tamamladi. Raporun temel bulgulari paylasiliyor.",
-      content: `Dernek Baskan Yardimcisi Ali Yilmaz ve iki yonetim kurulu uye esligindeki heyet, Ocak 2026 boyunca 20 uye isletmeyi yerinde ziyaret etti. Programin amaci, uyelerin guncel sorunlarini dogrudan sahada tespit etmek ve stratejik plan icin somut veri toplamaktir.
+        "Başkan Yardımcısı Ali Yılmaz liderliğindeki heyet, Ocak ayında 20 üye işletmeyi ziyaret ederek saha gözlemlerini tamamladı. Raporun temel bulguları paylaşılıyor.",
+      content: `Dernek Başkan Yardımcısı Ali Yılmaz ve iki yönetim kurulu üyesi eşliğindeki heyet, Ocak 2026 boyunca 20 üye işletmeyi yerinde ziyaret etti. Programın amacı, üyelerin güncel sorunlarını doğrudan sahada tespit etmek ve stratejik plan için somut veri toplamaktır.
 
-Ziyaret raporuna gore isletmelerin basli sorunlari; artan kira maliyetleri, nitelikli eleman teminindeki gucluklер ve tedarik sureclerindeki belirsizlikler olarak siralanmaktadir. Ozellikle KOBi desteklerine erisimde bürokratik engellerden yakinan isletme sahipleri, dernekten lobi ve aracilık destegi talep etmistir.
+Ziyaret raporuna göre işletmelerin başlıca sorunları; artan kira maliyetleri, nitelikli eleman teminindeki güçlükler ve tedarik süreçlerindeki belirsizlikler olarak sıralanmaktadır. Özellikle KOBİ desteklerine erişimde bürokratik engellerden yakınan işletme sahipleri, dernekten lobi ve aracılık desteği talep etmiştir.
 
-Ziyaret bulgulari yonetim kuruluna sunulmus olup bu bulgular isiginда egitim programi icerikleri revize edilmis ve yeni bir uye destek hatti olusturulmustur. Ziyaret programinin yillik periyodik bir uygulama olarak surdurulebilmesi icin gereken kaynaklar butcede ayrilmistir.`,
+Ziyaret bulguları yönetim kuruluna sunulmuş olup bu bulgular ışığında eğitim programı içerikleri revize edilmiş ve yeni bir üye destek hattı oluşturulmuştur. Ziyaret programının yıllık periyodik bir uygulama olarak sürdürülebilmesi için gereken kaynaklar bütçede ayrılmıştır.`,
     },
 
     // TIMFED haberleri (2 adet)
     {
-      title: "TIMFED 2026 Olaganüstü Genel Kurulu Ankara'da Yapildi",
+      title: "TIMFED 2026 Olağanüstü Genel Kurulu Ankara'da Yapıldı",
       slug: "timfed-2026-olaganustu-genel-kurulu",
       category: "TIMFED",
       featured: true,
       publishedAt: daysAgo(14),
       authorName: "TIMFED Haber Merkezi",
       excerpt:
-        "Turkiye Insaat Malzemecileri Federasyonu'nun olaganustu genel kurulunda sektore iliskin kritik kararlar alindi. Manisa Dernegi de bu toplantida temsil edildi.",
-      content: `Turkiye Insaat Malzemecileri Federasyonu (TIMFED), 28 Mart 2026 tarihinde Ankara Kongre Merkezi'nde olaganustu genel kurul toplantisi duzenleddi. Yurt genelinden 38 uye dernegin temsilcilerinin katildigi toplantida federasyonun 2026-2028 stratejik plani ve butcesi oylandi. Manisa Insaat Malzemecileri Dernegi'ni Baskan Cetin Gungor temsil etti.
+        "Türkiye İnşaat Malzemecileri Federasyonu'nun olağanüstü genel kurulunda sektöre ilişkin kritik kararlar alındı. Manisa Derneği de bu toplantıda temsil edildi.",
+      content: `Türkiye İnşaat Malzemecileri Federasyonu (TIMFED), 28 Mart 2026 tarihinde Ankara Kongre Merkezi'nde olağanüstü genel kurul toplantısı düzenledi. Yurt genelinden 38 üye derneğin temsilcilerinin katıldığı toplantıda federasyonun 2026-2028 stratejik planı ve bütçesi oylandı. Manisa İnşaat Malzemecileri Derneği'ni Başkan Çetin Güngör temsil etti.
 
-Toplantinin en kritik gundemi, son iki yilda yasanan fiyat artislarina ve KOBi'lerin hammadde teminindeki zorlуklara karsi federasyon duzeyi ortak savunuculuk stratejisinin sekillenmesiydi. Alinan kararlar arasinda Hazine ve Maliye Bakanligi ile gorusme talebinde bulunulmasi, KOSGEB destek paketlerinin guncellenmesi icin ortak bildiri hazirlanmasi ve bolgesel federasyon temsilciliklerinin guclendirilmesi yer aldi.
+Toplantının en kritik gündemi, son iki yılda yaşanan fiyat artışlarına ve KOBİ'lerin hammadde teminindeki zorluklara karşı federasyon düzeyi ortak savunuculuk stratejisinin şekillenmesiydi. Alınan kararlar arasında Hazine ve Maliye Bakanlığı ile görüşme talebinde bulunulması, KOSGEB destek paketlerinin güncellenmesi için ortak bildiri hazırlanması ve bölgesel federasyon temsilciliklerinin güçlendirilmesi yer aldı.
 
-Manisa Dernegi bu sure icinde sunulan tekliflerin bircoguna destek vermis ve Ege Bolgesi'nin ozel kosullarini vurgulayan ek bir mutabakat notu toplantiya sunmustur. Federasyon kararlari yakin zamanda uye derneklere resmi yazismayla iletilecektir.`,
+Manisa Derneği bu süre içinde sunulan tekliflerin birçoğuna destek vermiş ve Ege Bölgesi'nin özel koşullarını vurgulayan ek bir mutabakat notu toplantıya sunmuştur. Federasyon kararları yakın zamanda üye derneklere resmi yazışmayla iletilecektir.`,
     },
     {
-      title: "TIMFED Sektor Raporu: Turkiye Insaat Malzemeleri Ihracati Yuzde On Bes Artti",
+      title: "TIMFED Sektör Raporu: Türkiye İnşaat Malzemeleri İhracatı Yüzde On Beş Arttı",
       slug: "timfed-sektor-raporu-insaat-ihracat-artisi",
       category: "TIMFED",
       featured: false,
       publishedAt: daysAgo(42),
-      authorName: "TIMFED Arastirma Birimi",
+      authorName: "TIMFED Araştırma Birimi",
       excerpt:
-        "TIMFED'in 2025 yili ihracat raporuna gore Turkiye insaat malzemeleri ihracati 8,4 milyar dolara ulasarak yuzde on bes artis kaydetti.",
-      content: `Turkiye Insaat Malzemecileri Federasyonu (TIMFED) tarafindan yayimlanan 2025 yili ihracat raporuna gore, Turkiye'nin insaat malzemeleri sektorü ihracati bir onceki yila kiyasla yuzde on bes artisla 8,4 milyar dolara ulasмistir. En yuksek ihracat payi seramik kaplamalar, cam sistemleri ve saniter urunlerde gerceklesmistir.
+        "TIMFED'in 2025 yılı ihracat raporuna göre Türkiye inşaat malzemeleri ihracatı 8,4 milyar dolara ulaşarak yüzde on beş artış kaydetti.",
+      content: `Türkiye İnşaat Malzemecileri Federasyonu (TIMFED) tarafından yayımlanan 2025 yılı ihracat raporuna göre, Türkiye'nin inşaat malzemeleri sektörü ihracatı bir önceki yıla kıyasla yüzde on beş artışla 8,4 milyar dolara ulaşmıştır. En yüksek ihracat payı seramik kaplamalar, cam sistemleri ve saniter ürünlerde gerçekleşmiştir.
 
-Raporda Orta Asya, Orta Dogu ve Afrika pazarlarinin Turkiye kokenli yapi malzemeleri icin en dinamik talebi olusturan bolgeler oldugu vurgulanmaktadir. AB ulkeleri de ozellikle surdurulebilir bina malzemeleri ve yalitim sistemleri alaninda dikkat ceken alimlar yapmistir.
+Raporda Orta Asya, Orta Doğu ve Afrika pazarlarının Türkiye kökenli yapı malzemeleri için en dinamik talebi oluşturan bölgeler olduğu vurgulanmaktadır. AB ülkeleri de özellikle sürdürülebilir bina malzemeleri ve yalıtım sistemleri alanında dikkat çeken alımlar yapmıştır.
 
-TIMFED Genel Baskani, ihracat alanindaki bu basarinin sureклiligini saglamak icin uretici-ihracatci-bayi zincirindeki is birliginin kritik oneme sahip oldugunu vurgulamiştir. Dernegimiz, uye isletmelere ihracata yonelik destek programlari ve Ticaret Bakanligi ihracat tesvikleri hakkinda bilgi sunmeye hazirdir.`,
+TIMFED Genel Başkanı, ihracat alanındaki bu başarının sürekliliğini sağlamak için üretici-ihracatçı-bayi zincirindeki iş birliğinin kritik öneme sahip olduğunu vurgulamıştır. Derneğimiz, üye işletmelere ihracata yönelik destek programları ve Ticaret Bakanlığı ihracat teşvikleri hakkında bilgi sunmaya hazırdır.`,
     },
 
     // DERNEKLERDEN haberleri (2 adet)
     {
-      title: "Izmir Yapi Malzemecileri Dernegi ile Kardes Dernek Protokolu Imzalandi",
+      title: "İzmir Yapı Malzemecileri Derneği ile Kardeş Dernek Protokolü İmzalandı",
       slug: "izmir-yapi-malzemecileri-kardes-dernek-protokolu",
       category: "DERNEKLERDEN",
       featured: false,
       publishedAt: daysAgo(28),
       authorName: "Dernek Sekreterya",
       excerpt:
-        "Manisa ve Izmir insaat malzemecileri dernekleri arasinda is birligi ve kardes dernek protokolu imzalandi. Ortak egitim ve fuar projeleri hayata gecirilecek.",
-      content: `Manisa Insaat Malzemecileri Dernegi ile Izmir Yapi Malzemecileri ve Esnafi Dernegi arasinda 20 Mart 2026 tarihinde bir is birligi ve kardes dernek protokolu imzalandi. Izmir'deki Buyuk Efes Oteli'nde gerceklestirilen imza toreninе her iki dernekten yonetim kurulu uyeleri katildi.
+        "Manisa ve İzmir inşaat malzemecileri dernekleri arasında iş birliği ve kardeş dernek protokolü imzalandı. Ortak eğitim ve fuar projeleri hayata geçirilecek.",
+      content: `Manisa İnşaat Malzemecileri Derneği ile İzmir Yapı Malzemecileri ve Esnafı Derneği arasında 20 Mart 2026 tarihinde bir iş birliği ve kardeş dernek protokolü imzalandı. İzmir'deki Büyük Efes Oteli'nde gerçekleştirilen imza törenine her iki dernekten yönetim kurulu üyeleri katıldı.
 
-Protokol cercevesinde iki dernek; ortak fuarcilik projeleri, egitim programlari, hukuki ve mevzuat bilgi paylasimdı ile genc girisimci destegi konularında yillik en az iki ortak etkinlik duzenlemeyi taahhut etmistir. Ayrica her iki dernegin uye isletmelerine karsilikli ziyaret ve is birligi firsatlari saglanacaktir.
+Protokol çerçevesinde iki dernek; ortak fuarcılık projeleri, eğitim programları, hukuki ve mevzuat bilgi paylaşımı ile genç girişimci desteği konularında yıllık en az iki ortak etkinlik düzenlemeyi taahhüt etmiştir. Ayrıca her iki derneğin üye işletmelerine karşılıklı ziyaret ve iş birliği fırsatları sağlanacaktır.
 
-Manisa Dernegi Baskani Cetin Gungor, kardes dernek protokolunun iki kentin ekonomik dinamiklerini birbiriyle butunlestirme yolunda onemli bir adim oldugunu belirtti. Ilk ortak fuar projesinin Eylul 2026'da hayata gecirilmesi planlanmaktadir.`,
+Manisa Derneği Başkanı Çetin Güngör, kardeş dernek protokolünün iki kentin ekonomik dinamiklerini birbiriyle bütünleştirme yolunda önemli bir adım olduğunu belirtti. İlk ortak fuar projesinin Eylül 2026'da hayata geçirilmesi planlanmaktadır.`,
     },
     {
-      title: "Ankara Insaat Malzemecileri Dernegi'nin Dijital Donusum Deneyimi Paylasimi",
+      title: "Ankara İnşaat Malzemecileri Derneği'nin Dijital Dönüşüm Deneyimi Paylaşımı",
       slug: "ankara-insaat-dijital-donusum-deneyimi",
       category: "DERNEKLERDEN",
       featured: false,
       publishedAt: daysAgo(60),
-      authorName: "Arastirma Birimi",
+      authorName: "Araştırma Birimi",
       excerpt:
-        "Ankara Insaat Malzemecileri Dernegi'nin uye isletmelere yonelik dijital donusum programindan elde etтigi deneyimler ve basari hikayeleri Manisa Dernegi ile paylasіldi.",
-      content: `Ankara Insaat Malzemecileri Dernegi Baskani Ahmet Ozturk ve teknoloji danismanlari, 15 Subat 2026 tarihinde bir ziyaret programi kapsaminda Manisa'ya gelerek uye isletmelerin dijital donusum sureclеrine iliskin deneyimlerini paylasti. Sunus ve soru-cevap formatinda yurутulen etkinlige 28 uye isletme temsilcisi katildi.
+        "Ankara İnşaat Malzemecileri Derneği'nin üye işletmelere yönelik dijital dönüşüm programından elde ettiği deneyimler ve başarı hikayeleri Manisa Derneği ile paylaşıldı.",
+      content: `Ankara İnşaat Malzemecileri Derneği Başkanı Ahmet Öztürk ve teknoloji danışmanları, 15 Şubat 2026 tarihinde bir ziyaret programı kapsamında Manisa'ya gelerek üye işletmelerin dijital dönüşüm süreçlerine ilişkin deneyimlerini paylaştı. Sunuş ve soru-cevap formatında yürütülen etkinliğe 28 üye işletme temsilcisi katıldı.
 
-Ankara Dernegi'nin iki yil once basladigi dijital donusum programinda isletmelerin e-ticaret platformlarina entegrasyonu, dijital stok takip sistemleri ve musteгi iliskileri yonetimi yazilimlarinin benimsenmesi gerceklestirilmis; bu uygulamalarin uye isletmelerin cirosuna yillik ortalama yuzde yirmi ilа otuz arasinda net katki sagladigi aktarilmistir.
+Ankara Derneği'nin iki yıl önce başladığı dijital dönüşüm programında işletmelerin e-ticaret platformlarına entegrasyonu, dijital stok takip sistemleri ve müşteri ilişkileri yönetimi yazılımlarının benimsenmesi gerçekleştirilmiş; bu uygulamaların üye işletmelerin cirosuna yıllık ortalama yüzde yirmi ila otuz arasında net katkı sağladığı aktarılmıştır.
 
-Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 2026 yili ikinci yarisi icin gundemine almistir. Egitim Komisyonu, Ankara Dernegi ile is birligi icinde hazırlanacak bir pilot proje modeli uzerinde calismalarini surdurmektedir.`,
+Manisa Derneği bu deneyimlerden yola çıkarak kendi dijital dönüşüm programını 2026 yılı ikinci yarısı için gündemine almıştır. Eğitim Komisyonu, Ankara Derneği ile iş birliği içinde hazırlanacak bir pilot proje modeli üzerinde çalışmalarını sürdürmektedir.`,
     },
   ] as const;
 
@@ -315,38 +316,38 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     });
   }
 
-  console.log("Haberler olusturuldu.");
+  console.log("Haberler oluşturuldu.");
 
   // 4. Etkinlikler
   const events = [
     {
-      title: "2026-2027 Donemi Olagan Genel Kurul Toplantisi",
+      title: "2026-2027 Dönemi Olağan Genel Kurul Toplantısı",
       slug: "2026-2027-donemi-genel-kurul-toplantisi",
       description:
-        "Manisa Insaat Malzemecileri Dernegi'nin 2026-2027 donemi olagan genel kurul toplantisi. Toplantida yonetim kurulu faaliyet raporu, mali tablo denetim raporu ve 2027 yili butce taslagi oylanacaktir. Tum uye isletme temsilcilerinin katilimi beklenmektedir. Toplantida dernek icerigine iliskin onerilerin sunulabilmesi icin onerilerin en gec toplanti tarihinden on gun once sekreterlige bildirilmesi gerekmektedir.",
+        "Manisa İnşaat Malzemecileri Derneği'nin 2026-2027 dönemi olağan genel kurul toplantısı. Toplantıda yönetim kurulu faaliyet raporu, mali tablo denetim raporu ve 2027 yılı bütçe taslağı oylanacaktır. Tüm üye işletme temsilcilerinin katılımı beklenmektedir. Toplantıda dernek içeriğine ilişkin önerilerin sunulabilmesi için önerilerin en geç toplantı tarihinden on gün önce sekreterliğe bildirilmesi gerekmektedir.",
       date: new Date("2026-06-15T10:00:00"),
       endDate: new Date("2026-06-15T13:00:00"),
-      location: "Manisa Buyuksehir Belediyesi Konferans Salonu, Manisa",
+      location: "Manisa Büyükşehir Belediyesi Konferans Salonu, Manisa",
       capacity: 150,
     },
     {
-      title: "Sektor Bulusma Etkinligi: Yapi Malzemeleri ve Gelecek",
+      title: "Sektör Buluşma Etkinliği: Yapı Malzemeleri ve Gelecek",
       slug: "sektor-bulusma-etkinligi-yapi-malzemeleri-gelecek",
       description:
-        "Ege Bolgesi insaat malzemeleri sektorunun lider temsilcilerini bir araya getiren bu etkinlikte guncel piyasa egilimleri, surdurulebilir malzeme trendleri ve dijital ticaret firsatlari ele alinacaktir. Izmir, Aydin ve Mugla derneklerinin temsilcilerinin de katilmasi beklenen etkinlikte panel oturumlari, urun tanitim alanlari ve networking bolumu yer alacaktir. Erken kayit firsatini kacirmayin.",
-      date: new Date("2026-07-22T09:00:00"),
-      endDate: new Date("2026-07-22T18:00:00"),
-      location: "Manisa Buyuksehir Belediyesi Kulturpark Acikhava Sahnesi, Manisa",
+        "Ege Bölgesi inşaat malzemeleri sektörünün lider temsilcilerini bir araya getiren bu etkinlikte güncel piyasa eğilimleri, sürdürülebilir malzeme trendleri ve dijital ticaret fırsatları ele alınacaktır. İzmir, Aydın ve Muğla derneklerinin temsilcilerinin de katılması beklenen etkinlikte panel oturumları, ürün tanıtım alanları ve networking bölümü yer alacaktır. Erken kayıt fırsatını kaçırmayın.",
+      date: new Date("2027-07-22T09:00:00"),
+      endDate: new Date("2027-07-22T18:00:00"),
+      location: "Manisa Büyükşehir Belediyesi Kültürpark Açıkhava Sahnesi, Manisa",
       capacity: 300,
     },
     {
-      title: "TIMFED Ege Bolgesi Temsilciler Toplantisi",
+      title: "TIMFED Ege Bölgesi Temsilciler Toplantısı",
       slug: "timfed-ege-bolgesi-temsilciler-toplantisi",
       description:
-        "Turkiye Insaat Malzemecileri Federasyonu'nun Ege Bolgesi temsilcilerini bulusturan bu ceyreklik toplantida federasyon stratejik plani guncellemesi, bolgesel piyasa verileri ve yasal mevzuat degisikliklerinin bolgedeki etkileri tartisılacaktir. Manisa Insaat Malzemecileri Dernegi ev sahibi dernegimiz sifatiyla toplantiya katkilarini sunacaktir. Toplantiya katilim, yonetim kurulu uyelerini ve komisyon baskanlarini kapsamaktadir.",
-      date: new Date("2026-09-10T10:30:00"),
-      endDate: new Date("2026-09-10T16:00:00"),
-      location: "Manisa Ticaret ve Sanayi Odasi Toplanti Salonu, Manisa",
+        "Türkiye İnşaat Malzemecileri Federasyonu'nun Ege Bölgesi temsilcilerini buluşturan bu çeyreklik toplantıda federasyon stratejik planı güncellemesi, bölgesel piyasa verileri ve yasal mevzuat değişikliklerinin bölgedeki etkileri tartışılacaktır. Manisa İnşaat Malzemecileri Derneği ev sahibi derneğimiz sıfatıyla toplantıya katkılarını sunacaktır. Toplantıya katılım, yönetim kurulu üyelerini ve komisyon başkanlarını kapsamaktadır.",
+      date: new Date("2027-09-10T10:30:00"),
+      endDate: new Date("2027-09-10T16:00:00"),
+      location: "Manisa Ticaret ve Sanayi Odası Toplantı Salonu, Manisa",
       capacity: 80,
       fee: 500,
     },
@@ -356,56 +357,56 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     await prisma.event.create({ data: event });
   }
 
-  console.log("Etkinlikler olusturuldu.");
+  console.log("Etkinlikler oluşturuldu.");
 
   // 5. Calisma Gruplari
   const workGroups = [
     {
-      name: "Egitim Komisyonu",
+      name: "Eğitim Komisyonu",
       description:
-        "Uye isletme calisanlarinin mesleki gelisimini desteklemek amaciyla egitim programlari, seminerler ve sertifikasyon sureclerini planlayan ve yuruten komisyon. Komisyon, yilda en az dort egitim etkinligi duzenlemekte; icerik konusunda akademik kurumlar ve sertifikasyon organlariyla is birligi yapmaktadir.",
+        "Üye işletme çalışanlarının mesleki gelişimini desteklemek amacıyla eğitim programları, seminerler ve sertifikasyon süreçlerini planlayan ve yürüten komisyon. Komisyon, yılda en az dört eğitim etkinliği düzenlemekte; içerik konusunda akademik kurumlar ve sertifikasyon organlarıyla iş birliği yapmaktadır.",
       members: JSON.stringify([
-        "Ayse Kaya",
+        "Ayşe Kaya",
         "Fatma Arslan",
-        "Ibrahim Sahin",
-        "Zeynep Yildirim",
-        "Murat Ozkan",
+        "İbrahim Şahin",
+        "Zeynep Yıldırım",
+        "Murat Özkan",
       ]),
       order: 0,
     },
     {
       name: "Fuarlar Komisyonu",
       description:
-        "Yurt ici ve yurt disi fuar katilimlarini organize eden, dernek uyelerinin kolektif fuar organizasyonlarindan maksimum fayda saglamasini destekleyen komisyon. Komisyon, CNR Expo, WIN Istanbul ve bolgesel fuar takvimlerini takip ederek uye isletmelerin katilimini koordine etmektedir.",
+        "Yurt içi ve yurt dışı fuar katılımlarını organize eden, dernek üyelerinin kolektif fuar organizasyonlarından maksimum fayda sağlamasını destekleyen komisyon. Komisyon, CNR Expo, WIN İstanbul ve bölgesel fuar takvimlerini takip ederek üye işletmelerin katılımını koordine etmektedir.",
       members: JSON.stringify([
-        "Ali Yilmaz",
+        "Ali Yılmaz",
         "Serkan Demir",
-        "Nurcan Koc",
-        "Burak Yildiz",
+        "Nurcan Koç",
+        "Burak Yıldız",
       ]),
       order: 1,
     },
     {
       name: "Mevzuat Komisyonu",
       description:
-        "Insaat malzemeleri sektorunu etkileyen yasal duzenleme, yonetmelik degisiklikleri ve standart guncellemelerini takip eden ve uye isletmelere zamaninda bilgi saglayan komisyon. Komisyon, Ticaret Bakanligi, TSE ve ilgili resmi kuruluslarla surekli iletisim icinde bulunmaktadir.",
+        "İnşaat malzemeleri sektörünü etkileyen yasal düzenleme, yönetmelik değişiklikleri ve standart güncellemelerini takip eden ve üye işletmelere zamanında bilgi sağlayan komisyon. Komisyon, Ticaret Bakanlığı, TSE ve ilgili resmi kuruluşlarla sürekli iletişim içinde bulunmaktadır.",
       members: JSON.stringify([
-        "Hasan Celik",
-        "Leyla Aktas",
+        "Hasan Çelik",
+        "Leyla Aktaş",
         "Mustafa Karaca",
         "Emre Bulut",
-        "Senem Yilmaz",
+        "Senem Yılmaz",
       ]),
       order: 2,
     },
     {
       name: "Sosyal Sorumluluk Komisyonu",
       description:
-        "Dernegimizin toplumsal etki alanini genisleten sosyal sorumluluk projeleri, cevre duyarliligi girisimleri ve toplumla butunlesme calismalarini koordine eden komisyon. Komisyon; okul destegi, meslek lisesi iş birlikleri ve cevre bilinci kampanyalari gibi projeleri hayata gecirmektedir.",
+        "Derneğimizin toplumsal etki alanını genişleten sosyal sorumluluk projeleri, çevre duyarlılığı girişimleri ve toplumla bütünleşme çalışmalarını koordine eden komisyon. Komisyon; okul desteği, meslek lisesi iş birlikleri ve çevre bilinci kampanyaları gibi projeleri hayata geçirmektedir.",
       members: JSON.stringify([
         "Mehmet Demir",
         "Selin Kaya",
-        "Omer Polat",
+        "Ömer Polat",
         "Gamze Arslan",
       ]),
       order: 3,
@@ -416,42 +417,42 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     await prisma.workGroup.create({ data: wg });
   }
 
-  console.log("Calisma gruplari olusturuldu.");
+  console.log("Çalışma grupları oluşturuldu.");
 
   // 6. Uye Sirketler
   const memberCompanies = [
     // Seramik & Fayans (4)
     {
       name: "Ege Seramik Market",
-      owner: "Bulent Ozturk",
+      owner: "Bülent Öztürk",
       sector: "Seramik & Fayans",
-      address: "Yunusemre Mahallesi, Ataturk Caddesi No:45, Yunusemre / Manisa",
+      address: "Yunusemre Mahallesi, Atatürk Caddesi No:45, Yunusemre / Manisa",
       phone: "0236 231 44 10",
       email: "info@egeseramik.com.tr",
       website: "https://www.egeseramik.com.tr",
       active: true,
     },
     {
-      name: "Manisa Fayans Dunyasi",
+      name: "Manisa Fayans Dünyası",
       owner: "Recep Kaplan",
       sector: "Seramik & Fayans",
-      address: "Sehzadeler Mahallesi, Izmir Caddesi No:78, Sehzadeler / Manisa",
+      address: "Şehzadeler Mahallesi, İzmir Caddesi No:78, Şehzadeler / Manisa",
       phone: "0236 234 15 62",
       email: "info@manisafayans.com.tr",
       active: true,
     },
     {
-      name: "Ozturk Seramik",
-      owner: "Hikmet Ozturk",
+      name: "Öztürk Seramik",
+      owner: "Hikmet Öztürk",
       sector: "Seramik & Fayans",
-      address: "Cumhuriyet Mahallesi, Kazim Karabekir Caddesi No:12, Turgutlu / Manisa",
+      address: "Cumhuriyet Mahallesi, Kazım Karabekir Caddesi No:12, Turgutlu / Manisa",
       phone: "0236 312 88 20",
       email: "info@ozturkseramik.com.tr",
       website: "https://www.ozturkseramik.com.tr",
       active: true,
     },
     {
-      name: "Sehzade Kaplama",
+      name: "Şehzade Kaplama",
       owner: "Tayfun Arslan",
       sector: "Seramik & Fayans",
       address: "Yeni Mahalle, Ege Caddesi No:33, Akhisar / Manisa",
@@ -461,19 +462,19 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     },
     // Boya & Yalitim (3)
     {
-      name: "Renk Dunyasi Boya",
+      name: "Renk Dünyası Boya",
       owner: "Serdar Polat",
-      sector: "Boya & Yalitim",
-      address: "Barbaros Mahallesi, Cumhuriyet Bulvari No:91, Yunusemre / Manisa",
+      sector: "Boya & Yalıtım",
+      address: "Barbaros Mahallesi, Cumhuriyet Bulvarı No:91, Yunusemre / Manisa",
       phone: "0236 233 60 41",
       email: "info@renkdunyasi.com.tr",
       website: "https://www.renkdunyasi.com.tr",
       active: true,
     },
     {
-      name: "Yildirim Yalitim Sistemleri",
-      owner: "Fatih Yildirim",
-      sector: "Boya & Yalitim",
+      name: "Yıldırım Yalıtım Sistemleri",
+      owner: "Fatih Yıldırım",
+      sector: "Boya & Yalıtım",
       address: "Emre Mahallesi, Sanayii Caddesi No:22, Salihli / Manisa",
       phone: "0236 715 33 80",
       email: "info@yildirimyalitim.com.tr",
@@ -481,9 +482,9 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     },
     {
       name: "Manisa Boya Merkezi",
-      owner: "Gulsen Akdeniz",
-      sector: "Boya & Yalitim",
-      address: "Sehzadeler Mahallesi, Dogancilar Caddesi No:5, Sehzadeler / Manisa",
+      owner: "Gülsen Akdeniz",
+      sector: "Boya & Yalıtım",
+      address: "Şehzadeler Mahallesi, Doğancılar Caddesi No:5, Şehzadeler / Manisa",
       phone: "0236 236 19 73",
       email: "info@manisaboyamerkezi.com.tr",
       active: true,
@@ -492,26 +493,26 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     {
       name: "Aksu Tesisat",
       owner: "Orhan Aksu",
-      sector: "Tesisat & Isitma",
-      address: "Organize Sanayi Bolgesi, 3. Cadde No:14, Yunusemre / Manisa",
+      sector: "Tesisat & Isıtma",
+      address: "Organize Sanayi Bölgesi, 3. Cadde No:14, Yunusemre / Manisa",
       phone: "0236 239 50 04",
       email: "info@aksutesisat.com.tr",
       website: "https://www.aksutesisat.com.tr",
       active: true,
     },
     {
-      name: "Merkez Isitma Sistemleri",
+      name: "Merkez Isıtma Sistemleri",
       owner: "Cengiz Turan",
-      sector: "Tesisat & Isitma",
-      address: "Sahintepe Mahallesi, Izmir Caddesi No:100, Sehzadeler / Manisa",
+      sector: "Tesisat & Isıtma",
+      address: "Şahintepe Mahallesi, İzmir Caddesi No:100, Şehzadeler / Manisa",
       phone: "0236 235 77 18",
       email: "info@merkezisitma.com.tr",
       active: true,
     },
     {
-      name: "Gungor Tesisat",
-      owner: "Sinan Gungor",
-      sector: "Tesisat & Isitma",
+      name: "Güngör Tesisat",
+      owner: "Sinan Güngör",
+      sector: "Tesisat & Isıtma",
       address: "Atatürk Mahallesi, Bahar Sokak No:8, Turgutlu / Manisa",
       phone: "0236 313 24 66",
       email: "info@gungortesisat.com.tr",
@@ -519,8 +520,8 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     },
     {
       name: "Ege Kombi",
-      owner: "Suleyman Cakir",
-      sector: "Tesisat & Isitma",
+      owner: "Süleyman Çakır",
+      sector: "Tesisat & Isıtma",
       address: "Yeni Sanayi Sitesi, 5. Blok No:18, Akhisar / Manisa",
       phone: "0236 414 92 37",
       email: "info@egekombi.com.tr",
@@ -530,17 +531,17 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     // Elektrik & Aydinlatma (3)
     {
       name: "Volt Elektrik",
-      owner: "Emre Kocak",
-      sector: "Elektrik & Aydinlatma",
-      address: "Kucuk Sanayi Sitesi, B Blok No:31, Yunusemre / Manisa",
+      owner: "Emre Koçak",
+      sector: "Elektrik & Aydınlatma",
+      address: "Küçük Sanayi Sitesi, B Blok No:31, Yunusemre / Manisa",
       phone: "0236 232 41 58",
       email: "info@voltlektrik.com.tr",
       active: true,
     },
     {
-      name: "Isik Aydinlatma",
-      owner: "Dilek Sahin",
-      sector: "Elektrik & Aydinlatma",
+      name: "Işık Aydınlatma",
+      owner: "Dilek Şahin",
+      sector: "Elektrik & Aydınlatma",
       address: "Merkez Mahallesi, Anafartalar Caddesi No:62, Salihli / Manisa",
       phone: "0236 713 05 29",
       email: "info@isikaydinlatma.com.tr",
@@ -549,19 +550,19 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     },
     {
       name: "Manisa Kablo",
-      owner: "Kemal Dogan",
-      sector: "Elektrik & Aydinlatma",
-      address: "OSB, Plastikcilar Caddesi No:7, Yunusemre / Manisa",
+      owner: "Kemal Doğan",
+      sector: "Elektrik & Aydınlatma",
+      address: "OSB, Plastikçiler Caddesi No:7, Yunusemre / Manisa",
       phone: "0236 238 63 14",
       email: "info@manisakablo.com.tr",
       active: true,
     },
     // Hirdavat & Nalburiye (4)
     {
-      name: "Demir Hirdavat",
-      owner: "Ismail Demir",
-      sector: "Hirdavat & Nalburiye",
-      address: "Sehzadeler Mahallesi, Carsamba Pazari Caddesi No:17, Sehzadeler / Manisa",
+      name: "Demir Hırdavat",
+      owner: "İsmail Demir",
+      sector: "Hırdavat & Nalburiye",
+      address: "Şehzadeler Mahallesi, Çarşamba Pazarı Caddesi No:17, Şehzadeler / Manisa",
       phone: "0236 237 80 03",
       email: "info@demirhirdavat.com.tr",
       website: "https://www.demirhirdavat.com.tr",
@@ -569,17 +570,17 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     },
     {
       name: "Ustalar Nalburiye",
-      owner: "Mevlut Uslu",
-      sector: "Hirdavat & Nalburiye",
-      address: "Bahcelievler Mahallesi, Esnaf Sokak No:4, Turgutlu / Manisa",
+      owner: "Mevlüt Uslu",
+      sector: "Hırdavat & Nalburiye",
+      address: "Bahçelievler Mahallesi, Esnaf Sokak No:4, Turgutlu / Manisa",
       phone: "0236 314 55 92",
       email: "info@ustarlar.com.tr",
       active: true,
     },
     {
-      name: "Sehir Hirdavat",
-      owner: "Ramazan Cetin",
-      sector: "Hirdavat & Nalburiye",
+      name: "Şehir Hırdavat",
+      owner: "Ramazan Çetin",
+      sector: "Hırdavat & Nalburiye",
       address: "Cumhuriyet Mahallesi, Sanayi Caddesi No:53, Akhisar / Manisa",
       phone: "0236 415 67 44",
       email: "info@sehirhirdavat.com.tr",
@@ -588,8 +589,8 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     {
       name: "Manisa Vida",
       owner: "Erkan Bulut",
-      sector: "Hirdavat & Nalburiye",
-      address: "Organize Sanayi Bolgesi, Metal Sanayicileri Caddesi No:29, Yunusemre / Manisa",
+      sector: "Hırdavat & Nalburiye",
+      address: "Organize Sanayi Bölgesi, Metal Sanayicileri Caddesi No:29, Yunusemre / Manisa",
       phone: "0236 240 11 76",
       email: "info@manisavida.com.tr",
       website: "https://www.manisavida.com.tr",
@@ -601,58 +602,58 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     await prisma.memberCompany.create({ data: company });
   }
 
-  console.log("Uye sirketler olusturuldu.");
+  console.log("Üye şirketler oluşturuldu.");
 
   // 7. Ek Etkinlikler (5 yeni)
   const additionalEvents = [
     {
-      title: "2024 Genel Kurul Toplantisi",
+      title: "2024 Genel Kurul Toplantısı",
       slug: "2024-genel-kurul-toplantisi",
       description:
-        "Manisa Insaat Malzemecileri Dernegi'nin 2024 yili olagan genel kurul toplantisi Manisa Ataturk Kultur Merkezi'nde gerceklestirildi. Toplantida 2023 yili faaliyet raporu ve mali tablolar oybirligiyle kabul edildi. Yeni donem yonetim kurulu gorevlendirmeleri tamamlandi ve 2024-2026 donemi stratejik hedefleri belirlendi.",
+        "Manisa İnşaat Malzemecileri Derneği'nin 2024 yılı olağan genel kurul toplantısı Manisa Atatürk Kültür Merkezi'nde gerçekleştirildi. Toplantıda 2023 yılı faaliyet raporu ve mali tablolar oybirliğiyle kabul edildi. Yeni dönem yönetim kurulu görevlendirmeleri tamamlandı ve 2024-2026 dönemi stratejik hedefleri belirlendi.",
       date: new Date("2025-03-20T10:00:00"),
       endDate: new Date("2025-03-20T13:30:00"),
-      location: "Ataturk Kultur Merkezi, Manisa",
+      location: "Atatürk Kültür Merkezi, Manisa",
       capacity: 130,
     },
     {
-      title: "Sektor Bulusma Kahvaltisi",
+      title: "Sektör Buluşma Kahvaltısı",
       slug: "sektor-bulusma-kahvaltisi-2025",
       description:
-        "Manisa insaat malzemeleri sektoru temsilcilerinin bir araya geldigi geleneksel sektor bulusma kahvaltisi Point Hotel Manisa'da yapildi. Etkinlikte sektorun guncel sorunlari, fuar takvimi ve uye derneklerin katkiyla olusturulan piyasa degerlendirme raporu ele alindi. Kahvalti formatinin sagladigi samimi atmosfer, uye isletmeler arasinda yeni is birliklerinin temelini atti.",
+        "Manisa inşaat malzemeleri sektörü temsilcilerinin bir araya geldiği geleneksel sektör buluşma kahvaltısı Point Hotel Manisa'da yapıldı. Etkinlikte sektörün güncel sorunları, fuar takvimi ve üye derneklerin katkısıyla oluşturulan piyasa değerlendirme raporu ele alındı. Kahvaltı formatının sağladığı samimi atmosfer, üye işletmeler arasında yeni iş birliklerinin temelini attı.",
       date: new Date("2025-06-10T09:00:00"),
       endDate: new Date("2025-06-10T12:00:00"),
       location: "Point Hotel Manisa, Manisa",
       capacity: 80,
     },
     {
-      title: "Is Guvenligi Egitimi",
+      title: "İş Güvenliği Eğitimi",
       slug: "is-guvenligi-egitimi-2025",
       description:
-        "Manisa Insaat Malzemecileri Dernegi ve Manisa Ticaret Odasi is birligi ile duzenlenen is guvenligi egitimi OSB Konferans Salonu'nda gerceklestirildi. Egitimde yapi malzemeleri deposu ve satış noktalarinda is kazasi onleme, yangin guvenligi prosedurler ve ilk yardim konulari uzman egitmenler tarafindan aktarildi. Programa katilan isletme temsilcilerine katilim sertifikasi duzenle.",
+        "Manisa İnşaat Malzemecileri Derneği ve Manisa Ticaret Odası iş birliği ile düzenlenen iş güvenliği eğitimi OSB Konferans Salonu'nda gerçekleştirildi. Eğitimde yapı malzemeleri deposu ve satış noktalarında iş kazası önleme, yangın güvenliği prosedürleri ve ilk yardım konuları uzman eğitmenler tarafından aktarıldı. Programa katılan işletme temsilcilerine katılım sertifikası düzenlendi.",
       date: new Date("2025-11-15T09:30:00"),
       endDate: new Date("2025-11-15T17:00:00"),
       location: "OSB Konferans Salonu, Manisa",
       capacity: 60,
     },
     {
-      title: "Yapi Fuari Gezisi 2026",
+      title: "Yapı Fuarı Gezisi 2026",
       slug: "yapi-fuari-gezisi-2026",
       description:
-        "Manisa Insaat Malzemecileri Dernegi organizasyonuyla Izmir'de duzenlenecek Yapi Fuari'na toplu katilim gezisi planlanmaktadir. Uye isletme temsilcilerinin yeni urun ve tedarikci agiyla tanisamasi, sektordeki yeni trendleri yerinde gozlemlemesi ve fuarda bulunan diger dernek temsilcileriyle ag kurabilmesi icin ozel bir program hazirlandi. Katilim icin on kayit zorunludur; kontenjan sinirlidir.",
+        "Manisa İnşaat Malzemecileri Derneği organizasyonuyla İzmir'de düzenlenecek Yapı Fuarı'na toplu katılım gezisi planlanmaktadır. Üye işletme temsilcilerinin yeni ürün ve tedarikçi ağıyla tanışması, sektördeki yeni trendleri yerinde gözlemlemesi ve fuarda bulunan diğer dernek temsilcileriyle ağ kurabilmesi için özel bir program hazırlandı. Katılım için ön kayıt zorunludur; kontenjan sınırlıdır.",
       date: new Date("2026-10-05T07:30:00"),
       endDate: new Date("2026-10-05T20:00:00"),
-      location: "Manisa Ticaret Odasi Toplanti Salonu (Bulus Noktasi), Manisa",
+      location: "Manisa Ticaret Odası Toplantı Salonu (Buluş Noktası), Manisa",
       capacity: 50,
     },
     {
-      title: "Dijital Donusum Semineri",
+      title: "Dijital Dönüşüm Semineri",
       slug: "dijital-donusum-semineri-2026",
       description:
-        "Insaat malzemeleri sektorunde dijital donusumun pratik boyutlarini ele alan bu seminer Manisa Ticaret Odasi konferans salonunda yapilacaktir. E-ticaret entegrasyonu, dijital envanter yonetimi, musteri iliskileri yazilimlari ve sosyal medya ile marka yonetimi konularinda uzman konusmacilar sunum yapacak. Seminer sonrasinda uygulamali demo oturumu ve soru-cevap bolumu yer alacaktir.",
-      date: new Date("2026-11-20T10:00:00"),
-      endDate: new Date("2026-11-20T17:30:00"),
-      location: "Manisa Ticaret Odasi Konferans Salonu, Manisa",
+        "İnşaat malzemeleri sektöründe dijital dönüşümün pratik boyutlarını ele alan bu seminer Manisa Ticaret Odası konferans salonunda yapılacaktır. E-ticaret entegrasyonu, dijital envanter yönetimi, müşteri ilişkileri yazılımları ve sosyal medya ile marka yönetimi konularında uzman konuşmacılar sunum yapacak. Seminer sonrasında uygulamalı demo oturumu ve soru-cevap bölümü yer alacaktır.",
+      date: new Date("2027-04-16T10:00:00"),
+      endDate: new Date("2027-04-16T17:30:00"),
+      location: "Manisa Ticaret Odası Konferans Salonu, Manisa",
       capacity: 100,
     },
   ];
@@ -661,82 +662,82 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     await prisma.event.create({ data: event });
   }
 
-  console.log("Ek etkinlikler olusturuldu.");
+  console.log("Ek etkinlikler oluşturuldu.");
 
   // 8. Yayinlar
   const publications = [
     // DERGI (4 adet)
     {
-      title: "Cetin Gungor Dergisi Sayi 1",
+      title: "Çetin Güngör Dergisi Sayı 1",
       type: "DERGI",
       description:
-        "Manisa Insaat Malzemecileri Dernegi'nin ilk kurumsal dergisi. Bu sayida dernek tarihcesi, kurucu uye profilleri ve Manisa insaat sektoru genel degerlendirmesi yer almaktadir.",
+        "Manisa İnşaat Malzemecileri Derneği'nin ilk kurumsal dergisi. Bu sayıda dernek tarihçesi, kurucu üye profilleri ve Manisa inşaat sektörü genel değerlendirmesi yer almaktadır.",
       issueNumber: 1,
       publishedAt: new Date("2024-03-01"),
     },
     {
-      title: "Cetin Gungor Dergisi Sayi 2",
+      title: "Çetin Güngör Dergisi Sayı 2",
       type: "DERGI",
       description:
-        "Derginin ikinci sayisinda surdurulebilir yapi malzemeleri, enerji verimliligi trendleri ve Manisa'daki kentsel donusum projelerinin sektore yansimalari ele alinmaktadir.",
+        "Derginin ikinci sayısında sürdürülebilir yapı malzemeleri, enerji verimliliği trendleri ve Manisa'daki kentsel dönüşüm projelerinin sektöre yansımaları ele alınmaktadır.",
       issueNumber: 2,
       publishedAt: new Date("2024-06-01"),
     },
     {
-      title: "Cetin Gungor Dergisi Sayi 3",
+      title: "Çetin Güngör Dergisi Sayı 3",
       type: "DERGI",
       description:
-        "Ucuncu sayida deprem yonetmeligi guncellemeleri, uye isletme basari hikayeleri ve Ege Bolgesi insaat sektoru piyasa analizi kapsamli bicimde incelenmektedir.",
+        "Üçüncü sayıda deprem yönetmeliği güncellemeleri, üye işletme başarı hikayeleri ve Ege Bölgesi inşaat sektörü piyasa analizi kapsamlı biçimde incelenmektedir.",
       issueNumber: 3,
       publishedAt: new Date("2024-09-01"),
     },
     {
-      title: "Cetin Gungor Dergisi Sayi 4",
+      title: "Çetin Güngör Dergisi Sayı 4",
       type: "DERGI",
       description:
-        "Dorduncu sayida yil sonu sektör degerlendirmesi, 2025 yili beklentileri ve uye sirketlerin yeni urun ve hizmetleri tanitim bolumu yer almaktadir.",
+        "Dördüncü sayıda yıl sonu sektör değerlendirmesi, 2025 yılı beklentileri ve üye şirketlerin yeni ürün ve hizmetleri tanıtım bölümü yer almaktadır.",
       issueNumber: 4,
       publishedAt: new Date("2024-12-01"),
     },
     // RAPOR (3 adet)
     {
-      title: "2024 Manisa Insaat Sektoru Raporu",
+      title: "2024 Manisa İnşaat Sektörü Raporu",
       type: "RAPOR",
       description:
-        "Manisa ilinin 2024 yili insaat malzemeleri sektoru buyume verileri, fiyat endeksleri, istihdam istatistikleri ve on goruler bu raporda derlenilmistir. Uye isletmeler ve paydas kuruluslar icin temel referans kaynagi niteligindedir.",
+        "Manisa ilinin 2024 yılı inşaat malzemeleri sektörü büyüme verileri, fiyat endeksleri, istihdam istatistikleri ve öngörüler bu raporda derlenmiştir. Üye işletmeler ve paydaş kuruluşlar için temel referans kaynağı niteliğindedir.",
       issueNumber: null,
       publishedAt: new Date("2025-02-15"),
     },
     {
-      title: "Sektor Analiz Raporu Q3 2025",
+      title: "Sektör Analiz Raporu Q3 2025",
       type: "RAPOR",
       description:
-        "2025 yili uc ceyrek donemini kapsayan bu rapor, ham madde fiyat hareketleri, ithalat-ihracat verileri ve Manisa bolgesi satis endekslerini analiz etmektedir. Piyasa beklentileri ve risk faktörleri de ayrintili bicimde degerlendirilmistir.",
+        "2025 yılı üçüncü çeyrek dönemini kapsayan bu rapor, ham madde fiyat hareketleri, ithalat-ihracat verileri ve Manisa bölgesi satış endekslerini analiz etmektedir. Piyasa beklentileri ve risk faktörleri de ayrıntılı biçimde değerlendirilmiştir.",
       issueNumber: null,
       publishedAt: new Date("2025-10-20"),
     },
     {
-      title: "Deprem Risk Degerlendirmesi Manisa",
+      title: "Deprem Risk Değerlendirmesi Manisa",
       type: "RAPOR",
       description:
-        "Manisa ve cevresindeki deprem risk haritasi ile bölgedeki yapi stokunun mevcut durumunu degerlendiren bu rapor, yapi malzemeleri sektoru icin onerileri de icerir. Teknik komite ve bagimsiz uzman akademisyenler tarafindan hazirlanan rapor, merkezi ve yerel yonetimlere sunulmak uzere derlenmistir.",
+        "Manisa ve çevresindeki deprem risk haritası ile bölgedeki yapı stokunun mevcut durumunu değerlendiren bu rapor, yapı malzemeleri sektörü için önerileri de içerir. Teknik komite ve bağımsız uzman akademisyenler tarafından hazırlanan rapor, merkezi ve yerel yönetimlere sunulmak üzere derlenmiştir.",
       issueNumber: null,
       publishedAt: new Date("2025-07-10"),
     },
     // REHBER (2 adet)
     {
-      title: "Uye El Kitabi 2024",
+      title: "Üye El Kitabı 2024",
       type: "REHBER",
       description:
-        "Manisa Insaat Malzemecileri Dernegi'ne yeni katilan uyelerin dernek hizmetleri, tuzuk hukumleri, iletisim kanallari ve uye haklari konusunda bilgi edinebilecegi kapsamli el kitabi. Tum uye isletmelere basvuru kaynagi olarak dagitilmaktadir.",
+        "Manisa İnşaat Malzemecileri Derneği'ne yeni katılan üyelerin dernek hizmetleri, tüzük hükümleri, iletişim kanalları ve üye hakları konusunda bilgi edinebileceği kapsamlı el kitabı. Tüm üye işletmelere başvuru kaynağı olarak dağıtılmaktadır.",
       issueNumber: null,
       publishedAt: new Date("2024-01-15"),
     },
     {
-      title: "Kaliteli Malzeme Secim Rehberi",
+      title: "Kaliteli Malzeme Seçim Rehberi",
       type: "REHBER",
       description:
-        "Insaat malzemeleri aliminda dikkat edilmesi gereken kalite standartlari, TSE sertifikalari ve sahte urun tespitine iliskin pratik bilgileri iceren rehber. Hem uye isletmeler hem de tuketic bilincini gelistirmeye yonelik kapsamli bir kaynak olarak hazirlanmistir.",
+        "İnşaat malzemeleri alımında dikkat edilmesi gereken kalite standartları, TSE sertifikaları ve sahte ürün tespitine ilişkin pratik bilgileri içeren rehber. Hem üye işletmeler hem de tüketici bilincini geliştirmeye yönelik kapsamlı bir kaynak olarak hazırlanmıştır.",
       issueNumber: null,
       publishedAt: new Date("2024-05-20"),
     },
@@ -746,7 +747,7 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     await prisma.publication.create({ data: pub });
   }
 
-  console.log("Yayinlar olusturuldu.");
+  console.log("Yayınlar oluşturuldu.");
 
   // 9. Galeri Albumleri ve Fotograflari
   await prisma.galleryAlbum.create({
@@ -754,17 +755,17 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
       title: "Genel Kurul 2024",
       slug: "genel-kurul-2024",
       description:
-        "Manisa Insaat Malzemecileri Dernegi 2024 yili Olagan Genel Kurul Toplantisi'ndan fotograflar. Toplantiya 130'dan fazla uye katildi.",
+        "Manisa İnşaat Malzemecileri Derneği 2024 yılı Olağan Genel Kurul Toplantısı'ndan fotoğraflar. Toplantıya 130'dan fazla üye katıldı.",
       date: new Date("2025-03-20"),
       photos: {
         create: [
-          { url: "/placeholder/gallery/genel-kurul-2024-1.jpg", caption: "Genel kurul acilis konusmasi — Baskan Cetin Gungor", order: 0 },
-          { url: "/placeholder/gallery/genel-kurul-2024-2.jpg", caption: "Yonetim kurulu uyeleri kürsüde", order: 1 },
-          { url: "/placeholder/gallery/genel-kurul-2024-3.jpg", caption: "Oy sayim sureci", order: 2 },
-          { url: "/placeholder/gallery/genel-kurul-2024-4.jpg", caption: "Uye isletme temsilcilerinden genel gorunum", order: 3 },
-          { url: "/placeholder/gallery/genel-kurul-2024-5.jpg", caption: "Mali tablo sunumu — Sayman Ayse Kaya", order: 4 },
-          { url: "/placeholder/gallery/genel-kurul-2024-6.jpg", caption: "Stratejik plan tanitimi", order: 5 },
-          { url: "/placeholder/gallery/genel-kurul-2024-7.jpg", caption: "Kapanista yonetim kurulu ve katilimcilar toplu fotografi", order: 6 },
+          { url: "/placeholder/gallery/genel-kurul-2024-1.jpg", caption: "Genel kurul açılış konuşması — Başkan Çetin Güngör", order: 0 },
+          { url: "/placeholder/gallery/genel-kurul-2024-2.jpg", caption: "Yönetim kurulu üyeleri kürsüde", order: 1 },
+          { url: "/placeholder/gallery/genel-kurul-2024-3.jpg", caption: "Oy sayım süreci", order: 2 },
+          { url: "/placeholder/gallery/genel-kurul-2024-4.jpg", caption: "Üye işletme temsilcilerinden genel görünüm", order: 3 },
+          { url: "/placeholder/gallery/genel-kurul-2024-5.jpg", caption: "Mali tablo sunumu — Sayman Ayşe Kaya", order: 4 },
+          { url: "/placeholder/gallery/genel-kurul-2024-6.jpg", caption: "Stratejik plan tanıtımı", order: 5 },
+          { url: "/placeholder/gallery/genel-kurul-2024-7.jpg", caption: "Kapanışta yönetim kurulu ve katılımcılar toplu fotoğrafı", order: 6 },
         ],
       },
     },
@@ -772,21 +773,21 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
 
   await prisma.galleryAlbum.create({
     data: {
-      title: "Sektor Bulusma Etkinligi",
+      title: "Sektör Buluşma Etkinliği",
       slug: "sektor-bulusma-etkinligi",
       description:
-        "2025 yili haziran ayinda Point Hotel'de duzenlenen sektor bulusma kahvaltisi etkinliginden kareler.",
+        "2025 yılı haziran ayında Point Hotel'de düzenlenen sektör buluşma kahvaltısı etkinliğinden kareler.",
       date: new Date("2025-06-10"),
       photos: {
         create: [
-          { url: "/placeholder/gallery/sektor-bulusma-1.jpg", caption: "Etkinlik giris tabelasi ve kayit masasi", order: 0 },
-          { url: "/placeholder/gallery/sektor-bulusma-2.jpg", caption: "Acilis konusmasi — Baskan Cetin Gungor", order: 1 },
-          { url: "/placeholder/gallery/sektor-bulusma-3.jpg", caption: "Kahvalti sirasinda networking anlari", order: 2 },
-          { url: "/placeholder/gallery/sektor-bulusma-4.jpg", caption: "Piyasa degerlendirme sunumu", order: 3 },
-          { url: "/placeholder/gallery/sektor-bulusma-5.jpg", caption: "Uye isletmeler arasinda sohbet ve is gorusmesi", order: 4 },
-          { url: "/placeholder/gallery/sektor-bulusma-6.jpg", caption: "Panel oturumu — sektordeki guncel sorunlar", order: 5 },
-          { url: "/placeholder/gallery/sektor-bulusma-7.jpg", caption: "Etkinlik kapanisinda toplu fotograf", order: 6 },
-          { url: "/placeholder/gallery/sektor-bulusma-8.jpg", caption: "Manisa'nin ileri gelen insaat malzemecileri bir arada", order: 7 },
+          { url: "/placeholder/gallery/sektor-bulusma-1.jpg", caption: "Etkinlik giriş tabelası ve kayıt masası", order: 0 },
+          { url: "/placeholder/gallery/sektor-bulusma-2.jpg", caption: "Açılış konuşması — Başkan Çetin Güngör", order: 1 },
+          { url: "/placeholder/gallery/sektor-bulusma-3.jpg", caption: "Kahvaltı sırasında networking anları", order: 2 },
+          { url: "/placeholder/gallery/sektor-bulusma-4.jpg", caption: "Piyasa değerlendirme sunumu", order: 3 },
+          { url: "/placeholder/gallery/sektor-bulusma-5.jpg", caption: "Üye işletmeler arasında sohbet ve iş görüşmesi", order: 4 },
+          { url: "/placeholder/gallery/sektor-bulusma-6.jpg", caption: "Panel oturumu — sektördeki güncel sorunlar", order: 5 },
+          { url: "/placeholder/gallery/sektor-bulusma-7.jpg", caption: "Etkinlik kapanışında toplu fotoğraf", order: 6 },
+          { url: "/placeholder/gallery/sektor-bulusma-8.jpg", caption: "Manisa'nın ileri gelen inşaat malzemecileri bir arada", order: 7 },
         ],
       },
     },
@@ -794,20 +795,20 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
 
   await prisma.galleryAlbum.create({
     data: {
-      title: "TIMFED Toplantisi",
+      title: "TIMFED Toplantısı",
       slug: "timfed-toplantisi",
       description:
-        "Turkiye Insaat Malzemecileri Federasyonu toplantisina Manisa Dernegi temsilcilerinin katilimindan kareler.",
+        "Türkiye İnşaat Malzemecileri Federasyonu toplantısına Manisa Derneği temsilcilerinin katılımından kareler.",
       date: new Date("2025-09-15"),
       photos: {
         create: [
-          { url: "/placeholder/gallery/timfed-1.jpg", caption: "TIMFED toplanti salonu genel gorunum", order: 0 },
-          { url: "/placeholder/gallery/timfed-2.jpg", caption: "Manisa Dernegi Baskani Cetin Gungor federasyon temsilcileriyle", order: 1 },
-          { url: "/placeholder/gallery/timfed-3.jpg", caption: "Federasyon genel baskani acilis konusmasi", order: 2 },
-          { url: "/placeholder/gallery/timfed-4.jpg", caption: "Bolgesel rapor sunumu sirasinda", order: 3 },
-          { url: "/placeholder/gallery/timfed-5.jpg", caption: "Ege Bolgesi dernekleri temsilcileri bir arada", order: 4 },
-          { url: "/placeholder/gallery/timfed-6.jpg", caption: "Toplanti arasi networking", order: 5 },
-          { url: "/placeholder/gallery/timfed-7.jpg", caption: "Imzalanan mutabakat notunun teslimi", order: 6 },
+          { url: "/placeholder/gallery/timfed-1.jpg", caption: "TIMFED toplantı salonu genel görünüm", order: 0 },
+          { url: "/placeholder/gallery/timfed-2.jpg", caption: "Manisa Derneği Başkanı Çetin Güngör federasyon temsilcileriyle", order: 1 },
+          { url: "/placeholder/gallery/timfed-3.jpg", caption: "Federasyon genel başkanı açılış konuşması", order: 2 },
+          { url: "/placeholder/gallery/timfed-4.jpg", caption: "Bölgesel rapor sunumu sırasında", order: 3 },
+          { url: "/placeholder/gallery/timfed-5.jpg", caption: "Ege Bölgesi dernekleri temsilcileri bir arada", order: 4 },
+          { url: "/placeholder/gallery/timfed-6.jpg", caption: "Toplantı arası networking", order: 5 },
+          { url: "/placeholder/gallery/timfed-7.jpg", caption: "İmzalanan mutabakat notunun teslimi", order: 6 },
         ],
       },
     },
@@ -818,87 +819,87 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
       title: "Fuar Ziyareti 2024",
       slug: "fuar-ziyareti-2024",
       description:
-        "Manisa Insaat Malzemecileri Dernegi uyelerinin 2024 yilinda birlikte katildigi yapi malzemeleri fuarindan goruntüler.",
+        "Manisa İnşaat Malzemecileri Derneği üyelerinin 2024 yılında birlikte katıldığı yapı malzemeleri fuarından görüntüler.",
       date: new Date("2025-04-22"),
       photos: {
         create: [
-          { url: "/placeholder/gallery/fuar-2024-1.jpg", caption: "Fuar girisinde dernek temsilcileri", order: 0 },
-          { url: "/placeholder/gallery/fuar-2024-2.jpg", caption: "Seramik ve fayans fuarcilari standini gezerken", order: 1 },
-          { url: "/placeholder/gallery/fuar-2024-3.jpg", caption: "Yeni yalitim urun tanitimi sirasinda", order: 2 },
-          { url: "/placeholder/gallery/fuar-2024-4.jpg", caption: "Tedarikci firma temsilcileriyle gorusme", order: 3 },
-          { url: "/placeholder/gallery/fuar-2024-5.jpg", caption: "Elektrik ve aydinlatma sektoru standlari", order: 4 },
-          { url: "/placeholder/gallery/fuar-2024-6.jpg", caption: "Uye isletmeler ürün incelerken", order: 5 },
-          { url: "/placeholder/gallery/fuar-2024-7.jpg", caption: "Fuar cikisinda grup hatira fotografı", order: 6 },
-          { url: "/placeholder/gallery/fuar-2024-8.jpg", caption: "Yeni urun katalogu inceleme oturumu", order: 7 },
+          { url: "/placeholder/gallery/fuar-2024-1.jpg", caption: "Fuar girişinde dernek temsilcileri", order: 0 },
+          { url: "/placeholder/gallery/fuar-2024-2.jpg", caption: "Seramik ve fayans fuarcıları standını gezerken", order: 1 },
+          { url: "/placeholder/gallery/fuar-2024-3.jpg", caption: "Yeni yalıtım ürün tanıtımı sırasında", order: 2 },
+          { url: "/placeholder/gallery/fuar-2024-4.jpg", caption: "Tedarikçi firma temsilcileriyle görüşme", order: 3 },
+          { url: "/placeholder/gallery/fuar-2024-5.jpg", caption: "Elektrik ve aydınlatma sektörü standları", order: 4 },
+          { url: "/placeholder/gallery/fuar-2024-6.jpg", caption: "Üye işletmeler ürün incelerken", order: 5 },
+          { url: "/placeholder/gallery/fuar-2024-7.jpg", caption: "Fuar çıkışında grup hatıra fotoğrafı", order: 6 },
+          { url: "/placeholder/gallery/fuar-2024-8.jpg", caption: "Yeni ürün kataloğu inceleme oturumu", order: 7 },
         ],
       },
     },
   });
 
-  console.log("Galeri albumleri ve fotograflari olusturuldu.");
+  console.log("Galeri albümleri ve fotoğrafları oluşturuldu.");
 
   // 10. Avantajlar (Uye Haklari)
   const advantages = [
     // UYELARARASI (4 adet)
     {
-      companyName: "Celik A.S.",
+      companyName: "Çelik A.Ş.",
       description:
-        "Dernek uyelerinin Celik A.S. urunlerinden toplu alim yapmasina ozel yuzde on indirim hakki. Indirimden yararlanmak icin dernek uye kimlik belgesi ibraz edilmesi yeterlidir.",
+        "Dernek üyelerinin Çelik A.Ş. ürünlerinden toplu alım yapmasına özel yüzde on indirim hakkı. İndirimden yararlanmak için dernek üye kimlik belgesi ibraz edilmesi yeterlidir.",
       category: "UYELARARASI",
-      discount: "%10 toplu alim indirimi",
+      discount: "%10 toplu alım indirimi",
       contact: "0236 241 33 55",
       active: true,
     },
     {
       companyName: "Manisa Nakliyat",
       description:
-        "Uye isletmelerin il siniri icerisinde yapacaklari malzeme tasimaciliginda ucretsiz teslimat hizmeti. Haftalik en fazla iki teslimat hakkini kapsayan bu avantaj, uye isletme sahibinin talep etmesiyle aktive olur.",
+        "Üye işletmelerin il sınırı içerisinde yapacakları malzeme taşımacılığında ücretsiz teslimat hizmeti. Haftalık en fazla iki teslimat hakkını kapsayan bu avantaj, üye işletme sahibinin talep etmesiyle aktif olur.",
       category: "UYELARARASI",
-      discount: "Ucretsiz il ici teslimat",
+      discount: "Ücretsiz il içi teslimat",
       contact: "0236 225 80 17",
       active: true,
     },
     {
-      companyName: "Ozdemir Depo",
+      companyName: "Özdemir Depo",
       description:
-        "Uye isletmelerin Ozdemir Depo'nun modern depolarinda yapacaklari stok depolama islemlerinde yuzde bes indirim uygulanmaktadir. Uzun sureli depolama anlasmalari icin ek donem indirimi de mumkundur.",
+        "Üye işletmelerin Özdemir Depo'nun modern depolarında yapacakları stok depolama işlemlerinde yüzde beş indirim uygulanmaktadır. Uzun süreli depolama anlaşmaları için ek dönem indirimi de mümkündür.",
       category: "UYELARARASI",
       discount: "%5 depolama indirimi",
       contact: "0236 243 10 64",
       active: true,
     },
     {
-      companyName: "Guven Sigorta Acentesi",
+      companyName: "Güven Sigorta Acentesi",
       description:
-        "Is yeri sigortasinda uye isletmelere ozel yuzde sekiz prim indirimi saglayan anlasma. Yangin, hirsizlik ve isyeri sorumluluk sigortalarini kapsamaktadir; kapsam icin acenta ile gorusunuz.",
+        "İş yeri sigortasında üye işletmelere özel yüzde sekiz prim indirimi sağlayan anlaşma. Yangın, hırsızlık ve işyeri sorumluluk sigortalarını kapsamaktadır; kapsam için acente ile görüşünüz.",
       category: "UYELARARASI",
-      discount: "Is yeri sigortasinda %8 indirim",
+      discount: "İş yeri sigortasında %8 indirim",
       contact: "0236 231 76 90",
       active: true,
     },
     // ANLASMALI (4 adet)
     {
-      companyName: "Ozel Manisa Hastanesi",
+      companyName: "Özel Manisa Hastanesi",
       description:
-        "Uye isletme sahipleri ve birinci derece yakinlari icin Ozel Manisa Hastanesi'nde kapsamli saglik check-up paketinde yuzde yirmi indirim imkani. Randevu icin dernek kimligini ibraz ediniz.",
+        "Üye işletme sahipleri ve birinci derece yakınları için Özel Manisa Hastanesi'nde kapsamlı sağlık check-up paketinde yüzde yirmi indirim imkanı. Randevu için dernek kimliğini ibraz ediniz.",
       category: "ANLASMALI",
-      discount: "%20 saglik check-up paketi indirimi",
+      discount: "%20 sağlık check-up paketi indirimi",
       contact: "0236 236 50 00",
       active: true,
     },
     {
       companyName: "ABC Sigorta",
       description:
-        "Uye isletmelerin ABC Sigorta araciligiyla yaptirtacaklari isyeri sigortasinda yuzde on bes oraninda prim indirimi saglanmaktadir. Teklife basvuru sirasinda dernek uyelik belgesi sunulmasi gerekmektedir.",
+        "Üye işletmelerin ABC Sigorta aracılığıyla yaptıracakları işyeri sigortasında yüzde on beş oranında prim indirimi sağlanmaktadır. Teklife başvuru sırasında dernek üyelik belgesi sunulması gerekmektedir.",
       category: "ANLASMALI",
-      discount: "Isyeri sigortasinda %15 indirim",
+      discount: "İşyeri sigortasında %15 indirim",
       contact: "0236 234 44 22",
       active: true,
     },
     {
       companyName: "Manisa Park Otel",
       description:
-        "Is seyahatlerinizde Manisa Park Otel'in standart oda fiyatlarindan yuzde yirmi bes indirimle yararlanabilirsiniz. Rezervasyon yapilirken dernek uye numaranizi belirtmeniz yeterlidir.",
+        "İş seyahatlerinizde Manisa Park Otel'in standart oda fiyatlarından yüzde yirmi beş indirimle yararlanabilirsiniz. Rezervasyon yapılırken dernek üye numaranızı belirtmeniz yeterlidir.",
       category: "ANLASMALI",
       discount: "Konaklama %25 indirim",
       contact: "0236 239 75 00",
@@ -907,9 +908,9 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     {
       companyName: "Ege Rent A Car",
       description:
-        "Is amacli arac kiralama ihtiyaclari icin Ege Rent A Car'dan uye isletmelere ozel yuzde on bes indirim. Tum arac siniflarini kapsayan bu indirimden yararlanmak icin rezervasyon sirasinda dernek uyelik numaranizi kullaniniz.",
+        "İş amaçlı araç kiralama ihtiyaçları için Ege Rent A Car'dan üye işletmelere özel yüzde on beş indirim. Tüm araç sınıflarını kapsayan bu indirimden yararlanmak için rezervasyon sırasında dernek üyelik numaranızı kullanınız.",
       category: "ANLASMALI",
-      discount: "Arac kiralamada %15 indirim",
+      discount: "Araç kiralamada %15 indirim",
       contact: "0236 230 58 13",
       active: true,
     },
@@ -919,22 +920,22 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     await prisma.advantage.create({ data: adv });
   }
 
-  console.log("Avantajlar olusturuldu.");
+  console.log("Avantajlar oluşturuldu.");
 
   // 11. Kullanicilar
-  const adminPassword = await hash("Admin123!", 12);
-  const memberPassword = await hash("Test1234!", 12);
+  // Tanitim sifresi: src/lib/demo-hesaplar.json
+  const demoSifre = await hash(demo.sifre, 12);
 
   const adminUser = await prisma.user.create({
     data: {
       email: "admin@cetingungor.org.tr",
-      password: adminPassword,
-      name: "Cetin Gungor",
+      password: demoSifre,
+      name: "Çetin Güngör",
       role: "ADMIN",
       active: true,
       duesStatus: "ODENDI",
-      companyName: "Gungor Yapi Malzemeleri",
-      sector: "Hirdavat & Nalburiye",
+      companyName: "Güngör Yapı Malzemeleri",
+      sector: "Hırdavat & Nalburiye",
       memberSince: new Date("2024-01-15"),
     },
   });
@@ -942,13 +943,13 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
   const uye1 = await prisma.user.create({
     data: {
       email: "uye1@test.com",
-      password: memberPassword,
-      name: "Ahmet Yilmaz",
+      password: demoSifre,
+      name: "Ahmet Yılmaz",
       role: "MEMBER",
       active: true,
       duesStatus: "ODENDI",
-      companyName: "Yilmaz Tesisat",
-      sector: "Tesisat & Isitma",
+      companyName: "Yılmaz Tesisat",
+      sector: "Tesisat & Isıtma",
       memberSince: new Date("2024-03-01"),
     },
   });
@@ -956,7 +957,7 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
   const uye2 = await prisma.user.create({
     data: {
       email: "uye2@test.com",
-      password: memberPassword,
+      password: demoSifre,
       name: "Fatma Demir",
       role: "MEMBER",
       active: true,
@@ -967,7 +968,7 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     },
   });
 
-  console.log("Kullanicilar olusturuldu.");
+  console.log("Kullanıcılar oluşturuldu.");
 
   // 12. Etkinlik Kayitlari
   const regEvent1 = await prisma.event.findUnique({
@@ -1001,39 +1002,39 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     });
   }
 
-  console.log("Etkinlik kayitlari olusturuldu.");
+  console.log("Etkinlik kayıtları oluşturuldu.");
 
   // 13. Iletisim Mesajlari
   await prisma.contactMessage.createMany({
     data: [
       {
-        name: "Murat Ozkan",
+        name: "Murat Özkan",
         email: "murat.ozkan@example.com",
-        subject: "Uyelik Basvurusu",
+        subject: "Üyelik Başvurusu",
         message:
-          "Merhabalar, Manisa Insaat Malzemecileri Dernegi'ne uye olmak istiyorum. Uyelik sartlari ve basvuru sureci hakkinda bilgi alabilir miyim? Insaat malzemeleri perakende sektorunde faaliyet gostermekteyim.",
+          "Merhabalar, Manisa İnşaat Malzemecileri Derneği'ne üye olmak istiyorum. Üyelik şartları ve başvuru süreci hakkında bilgi alabilir miyim? İnşaat malzemeleri perakende sektöründe faaliyet göstermekteyim.",
         read: false,
       },
       {
         name: "Selin Arslan",
         email: "selin.arslan@example.com",
-        subject: "Is Birligi Teklifi",
+        subject: "İş Birliği Teklifi",
         message:
-          "Sayin Yetkili, seramik ve yapi malzemeleri alaninda ulusal capli bir distributoruz. Derneginiz ile stratejik is birligi yaparak uye isletmelere ozel avantajli tedarik kosullari sunmak istiyoruz. Gorusme talebimizi iletmek icin bu formu kullaniyorum.",
+          "Sayın Yetkili, seramik ve yapı malzemeleri alanında ulusal çaplı bir distribütörüz. Derneğiniz ile stratejik iş birliği yaparak üye işletmelere özel avantajlı tedarik koşulları sunmak istiyoruz. Görüşme talebimizi iletmek için bu formu kullanıyorum.",
         read: false,
       },
       {
-        name: "Kemal Yildiz",
+        name: "Kemal Yıldız",
         email: "kemal.yildiz@example.com",
         subject: "Genel Bilgi",
         message:
-          "Merhaba, derneginizin duzenledigi etkinlikler ve egitim programlari hakkinda bilgi almak istiyorum. Ayrica yeni acilan isletmeler icin ozel bir uyelik programi var mi? Tesekkurler.",
+          "Merhaba, derneğinizin düzenlediği etkinlikler ve eğitim programları hakkında bilgi almak istiyorum. Ayrıca yeni açılan işletmeler için özel bir üyelik programı var mı? Teşekkürler.",
         read: false,
       },
     ],
   });
 
-  console.log("Iletisim mesajlari olusturuldu.");
+  console.log("İletişim mesajları oluşturuldu.");
 
   // 14. Odemeler
   const allUsers = await prisma.user.findMany();
@@ -1043,7 +1044,7 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
       data: {
         userId: user.id,
         amount: 5000,
-        description: "2025 Yillik Aidat",
+        description: "2025 Yıllık Aidat",
         type: "AIDAT",
         status: "ODENDI",
         paymentMethod: "HAVALE",
@@ -1056,7 +1057,7 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
       data: {
         userId: user.id,
         amount: 6000,
-        description: "2026 Yillik Aidat",
+        description: "2026 Yıllık Aidat",
         type: "AIDAT",
         status: "BEKLEMEDE",
       },
@@ -1067,7 +1068,7 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
         data: {
           userId: user.id,
           amount: 500,
-          description: "TIMFED Bolge Toplantisi Katilim Ucreti",
+          description: "TIMFED Bölge Toplantısı Katılım Ücreti",
           type: "ETKINLIK",
           status: "BEKLEMEDE",
         },
@@ -1075,27 +1076,27 @@ Manisa Dernegi bu deneyimlerden yola cikarak kendi dijital donusum programini 20
     }
   }
 
-  console.log("Odeme verileri olusturuldu.");
+  console.log("Ödeme verileri oluşturuldu.");
 
   // 15. Newsletter
   const newsletterEmails = [
-    { email: "abone1@test.com", name: "Ahmet Yilmaz" },
+    { email: "abone1@test.com", name: "Ahmet Yılmaz" },
     { email: "abone2@test.com", name: "Fatma Demir" },
     { email: "abone3@test.com", name: "Mehmet Kaya" },
     { email: "info@egeseramik.com.tr", name: "Ege Seramik" },
-    { email: "bilgi@manisayapi.com.tr", name: "Manisa Yapi" },
+    { email: "bilgi@manisayapi.com.tr", name: "Manisa Yapı" },
   ];
   for (const sub of newsletterEmails) {
     await prisma.newsletter.create({ data: sub });
   }
 
-  console.log("Newsletter verileri olusturuldu.");
-  console.log("Tohum verisi basariyla yuklendi!");
+  console.log("Newsletter verileri oluşturuldu.");
+  console.log("Tohum verisi başarıyla yüklendi!");
 }
 
 main()
   .catch((e) => {
-    console.error("Tohum yukleme hatasi:", e);
+    console.error("Tohum yükleme hatası:", e);
     process.exit(1);
   })
   .finally(async () => {

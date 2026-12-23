@@ -32,10 +32,10 @@ export default function Error({
           </svg>
         </div>
         <h1 className="text-2xl font-display font-bold text-primary-800 mb-3">
-          Bir Hata Olustu
+          Bir Hata Oluştu
         </h1>
         <p className="text-neutral-500 mb-8 leading-relaxed">
-          Beklenmeyen bir hata meydana geldi. Lutfen sayfayi yenileyerek tekrar
+          Beklenmeyen bir hata meydana geldi. Lütfen sayfayı yenileyerek tekrar
           deneyin.
         </p>
         <button

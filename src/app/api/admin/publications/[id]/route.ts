@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { z } from "zod/v4";
 
 const updatePublicationSchema = z.object({
-  title: z.string().min(2, "Baslik en az 2 karakter olmalidir"),
+  title: z.string().min(2, "Başlık en az 2 karakter olmalıdır"),
   type: z.enum(["DERGI", "RAPOR", "BULTEN", "DIGER"]),
   description: z.string().optional().nullable(),
   coverImage: z.string().optional().nullable(),
@@ -22,7 +22,7 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -30,7 +30,7 @@ export async function PUT(
     const parsed = updatePublicationSchema.safeParse(body);
 
     if (!parsed.success) {
-      const firstError = parsed.error.issues[0]?.message ?? "Gecersiz form verisi";
+      const firstError = parsed.error.issues[0]?.message ?? "Geçersiz form verisi";
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -52,8 +52,8 @@ export async function PUT(
 
     return NextResponse.json({ publication });
   } catch (error) {
-    console.error("Yayin guncelleme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Yayın güncelleme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }
 
@@ -64,16 +64,16 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     if (!session || (session.user as { role: string }).role !== "ADMIN") {
-      return NextResponse.json({ error: "Yetkisiz erisim" }, { status: 403 });
+      return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
     }
 
     const { id } = await params;
 
     await prisma.publication.delete({ where: { id } });
 
-    return NextResponse.json({ message: "Yayin silindi" });
+    return NextResponse.json({ message: "Yayın silindi" });
   } catch (error) {
-    console.error("Yayin silme hatasi:", error);
-    return NextResponse.json({ error: "Sunucu hatasi olustu" }, { status: 500 });
+    console.error("Yayın silme hatası:", error);
+    return NextResponse.json({ error: "Sunucu hatası oluştu" }, { status: 500 });
   }
 }

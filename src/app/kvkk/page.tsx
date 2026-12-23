@@ -7,18 +7,18 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "KVKK Aydinlatma Metni",
+  title: "KVKK Aydınlatma Metni",
   description:
-    "Manisa Insaat Malzemecileri Dernegi KVKK Aydinlatma Metni — 6698 sayili Kisisel Verilerin Korunmasi Kanunu kapsaminda kisisel verilerinizin islenmesine iliskin bilgilendirme.",
+    "Manisa İnşaat Malzemecileri Derneği KVKK Aydınlatma Metni — 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında kişisel verilerinizin işlenmesine ilişkin bilgilendirme.",
 };
 
 export default function KVKKPage() {
   return (
     <>
       <PageHeader
-        title="KVKK Aydinlatma Metni"
-        subtitle="6698 sayili Kisisel Verilerin Korunmasi Kanunu kapsaminda aydinlatma metni"
-        breadcrumbs={[{ label: "KVKK Aydinlatma Metni" }]}
+        title="KVKK Aydınlatma Metni"
+        subtitle="6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında aydınlatma metni"
+        breadcrumbs={[{ label: "KVKK Aydınlatma Metni" }]}
       />
 
       <section className="py-16 md:py-20">
@@ -30,36 +30,36 @@ export default function KVKKPage() {
                 1. Veri Sorumlusu
               </h2>
               <p className="text-neutral-700 leading-relaxed">
-                Manisa Insaat Malzemecileri Dernegi (&quot;Dernek&quot;) olarak
-                kisisel verilerinizin guvenligine onem veriyoruz. 6698 sayili
-                Kisisel Verilerin Korunmasi Kanunu (&quot;KVKK&quot;)
-                kapsaminda asagidaki aydinlatma metnini bilginize sunuyoruz.
+                Manisa İnşaat Malzemecileri Derneği (&quot;Dernek&quot;) olarak
+                kişisel verilerinizin güvenliğine önem veriyoruz. 6698 sayılı
+                Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;)
+                kapsamında aşağıdaki aydınlatma metnini bilginize sunuyoruz.
               </p>
             </div>
 
             {/* 2. Islenen Kisisel Veriler */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                2. Islenen Kisisel Veriler
+                2. İşlenen Kişisel Veriler
               </h2>
               <ul className="list-disc list-inside space-y-2 text-neutral-700 leading-relaxed">
                 <li>
                   <strong>Kimlik bilgileri:</strong> Ad, soyad
                 </li>
                 <li>
-                  <strong>Iletisim bilgileri:</strong> E-posta adresi, telefon
-                  numarasi, adres
+                  <strong>İletişim bilgileri:</strong> E-posta adresi, telefon
+                  numarası, adres
                 </li>
                 <li>
-                  <strong>Mesleki bilgiler:</strong> Firma adi, sektor, unvan
+                  <strong>Mesleki bilgiler:</strong> Firma adı, sektör, unvan
                 </li>
                 <li>
-                  <strong>Dijital veriler:</strong> IP adresi, cerez verileri,
-                  site kullanim istatistikleri
+                  <strong>Dijital veriler:</strong> IP adresi, çerez verileri,
+                  site kullanım istatistikleri
                 </li>
                 <li>
-                  <strong>Uyelik bilgileri:</strong> Uyelik tarihi, aidat
-                  durumu, etkinlik katilim bilgileri
+                  <strong>Üyelik bilgileri:</strong> Üyelik tarihi, aidat
+                  durumu, etkinlik katılım bilgileri
                 </li>
               </ul>
             </div>
@@ -67,80 +67,80 @@ export default function KVKKPage() {
             {/* 3. Kisisel Verilerin Islenme Amaci */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                3. Kisisel Verilerin Islenme Amaci
+                3. Kişisel Verilerin İşlenme Amacı
               </h2>
               <ul className="list-disc list-inside space-y-2 text-neutral-700 leading-relaxed">
-                <li>Dernek uyelik islemlerinin yurutulmesi</li>
-                <li>Etkinlik ve toplanti organizasyonu</li>
-                <li>Aidat takibi ve mali islemlerin yurutulmesi</li>
-                <li>Iletisim faaliyetlerinin yurutulmesi</li>
-                <li>Yasal yukumluluklerin yerine getirilmesi</li>
-                <li>Dernek faaliyetleri hakkinda bilgilendirme</li>
+                <li>Dernek üyelik işlemlerinin yürütülmesi</li>
+                <li>Etkinlik ve toplantı organizasyonu</li>
+                <li>Aidat takibi ve mali işlemlerin yürütülmesi</li>
+                <li>İletişim faaliyetlerinin yürütülmesi</li>
+                <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+                <li>Dernek faaliyetleri hakkında bilgilendirme</li>
               </ul>
             </div>
 
             {/* 4. Kisisel Verilerin Aktarilmasi */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                4. Kisisel Verilerin Aktarilmasi
+                4. Kişisel Verilerin Aktarılması
               </h2>
               <p className="text-neutral-700 leading-relaxed">
-                Kisisel verileriniz, yasal zorunluluklar cercevesinde yetkili
-                kamu kurumlarina ve is ortaklarimiza aktarilabilir. Verileriniz
-                yurt disina aktarilmamaktadir.
+                Kişisel verileriniz, yasal zorunluluklar çerçevesinde yetkili
+                kamu kurumlarına ve iş ortaklarımıza aktarılabilir. Verileriniz
+                yurt dışına aktarılmamaktadır.
               </p>
             </div>
 
             {/* 5. Kisisel Veri Toplamanin Yontemi ve Hukuki Sebebi */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                5. Kisisel Veri Toplamanin Yontemi ve Hukuki Sebebi
+                5. Kişisel Veri Toplamanın Yöntemi ve Hukuki Sebebi
               </h2>
               <p className="text-neutral-700 leading-relaxed">
-                Kisisel verileriniz; web sitemiz, uyelik basvuru formu, iletisim
-                formu ve etkinlik kayit formlari araciligiyla elektronik ortamda
-                toplanmaktadir. Hukuki sebepler: acik riza, sozlesmenin
-                kurulmasi/ifasi, hukuki yukumluluk, mesru menfaat.
+                Kişisel verileriniz; web sitemiz, üyelik başvuru formu, iletişim
+                formu ve etkinlik kayıt formları aracılığıyla elektronik ortamda
+                toplanmaktadır. Hukuki sebepler: açık rıza, sözleşmenin
+                kurulması/ifası, hukuki yükümlülük, meşru menfaat.
               </p>
             </div>
 
             {/* 6. KVKK Madde 11 Kapsamindaki Haklariniz */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                6. KVKK Madde 11 Kapsamindaki Haklariniz
+                6. KVKK Madde 11 Kapsamındaki Haklarınız
               </h2>
               <ul className="list-disc list-inside space-y-2 text-neutral-700 leading-relaxed">
                 <li>
-                  Kisisel verilerinizin islenip islenmedigini ogrenme
+                  Kişisel verilerinizin işlenip işlenmediğini öğrenme
                 </li>
-                <li>Islenmisse buna iliskin bilgi talep etme</li>
+                <li>İşlenmişse buna ilişkin bilgi talep etme</li>
                 <li>
-                  Islenme amacini ve amacina uygun kullanilip kullanilmadigini
-                  ogrenme
+                  İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını
+                  öğrenme
                 </li>
                 <li>
-                  Yurt icinde veya yurt disinda aktarildigi ucuncu kisileri
+                  Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri
                   bilme
                 </li>
                 <li>
-                  Eksik veya yanlis islenmisse duzeltilmesini isteme
+                  Eksik veya yanlış işlenmişse düzeltilmesini isteme
                 </li>
                 <li>
-                  KVKK&apos;nin 7. maddesinde ongorulen sartlar cercevesinde
+                  KVKK&apos;nın 7. maddesinde öngörülen şartlar çerçevesinde
                   silinmesini/yok edilmesini isteme
                 </li>
                 <li>
-                  Duzeltme/silme islemlerinin aktarilmis ucuncu kisilere
+                  Düzeltme/silme işlemlerinin aktarılmış üçüncü kişilere
                   bildirilmesini isteme
                 </li>
                 <li>
-                  Islenen verilerin munhasiran otomatik sistemler vasitasiyla
+                  İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla
                   analiz edilmesi suretiyle aleyhinize bir sonucun ortaya
-                  cikmasina itiraz etme
+                  çıkmasına itiraz etme
                 </li>
                 <li>
-                  Kanuna aykiri olarak islenmesi sebebiyle zarara ugramaniz
-                  halinde zararin giderilmesini talep etme
+                  Kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız
+                  halinde zararın giderilmesini talep etme
                 </li>
               </ul>
             </div>
@@ -148,13 +148,13 @@ export default function KVKKPage() {
             {/* 7. Veri Saklama Suresi */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                7. Veri Saklama Suresi
+                7. Veri Saklama Süresi
               </h2>
               <p className="text-neutral-700 leading-relaxed">
-                Kisisel verileriniz, islenme amacinin gerektirdigi sure boyunca
-                ve yasal yukumluluklerin ongordugu zorunlu saklama sureleri
-                boyunca muhafaza edilir. Uyelik sona erdikten sonra yasal
-                zorunluluklar disinda verileriniz silinir veya anonim hale
+                Kişisel verileriniz, işlenme amacının gerektirdiği süre boyunca
+                ve yasal yükümlülüklerin öngördüğü zorunlu saklama süreleri
+                boyunca muhafaza edilir. Üyelik sona erdikten sonra yasal
+                zorunluluklar dışında verileriniz silinir veya anonim hale
                 getirilir.
               </p>
             </div>
@@ -162,19 +162,19 @@ export default function KVKKPage() {
             {/* 8. Iletisim */}
             <div>
               <h2 className="text-2xl font-bold text-primary-800 mb-4">
-                8. Iletisim
+                8. İletişim
               </h2>
               <p className="text-neutral-700 leading-relaxed mb-4">
-                Kisisel verilerinizle ilgili taleplerinizi asagidaki iletisim
-                bilgileri uzerinden iletebilirsiniz:
+                Kişisel verilerinizle ilgili taleplerinizi aşağıdaki iletişim
+                bilgileri üzerinden iletebilirsiniz:
               </p>
               <div className="bg-neutral-50 rounded-2xl p-6 space-y-2 text-neutral-700">
                 <p className="font-semibold text-primary-800">
-                  Manisa Insaat Malzemecileri Dernegi
+                  Manisa İnşaat Malzemecileri Derneği
                 </p>
                 <p>
                   <strong>Adres:</strong> Laleli Mah. Mimar Sinan Blv. No:45
-                  Kat:3, Sehzadeler/Manisa
+                  Kat:3, Şehzadeler/Manisa
                 </p>
                 <p>
                   <strong>E-posta:</strong>{" "}

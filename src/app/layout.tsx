@@ -7,9 +7,8 @@ import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
+import SiteKabugu from "@/components/layout/SiteKabugu";
 import Footer from "@/components/layout/Footer";
-import ScrollToTop from "@/components/ui/ScrollToTop";
 import CookieConsent from "@/components/ui/CookieConsent";
 import SessionProvider from "@/components/providers/SessionProvider";
 import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
@@ -35,20 +34,20 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
-    default: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+    template: "%s | Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
+    default: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
   },
   description:
-    "Manisa Insaat Malzemecileri Dernegi — sektorun sesi, uyelerin gucu. Haberler, etkinlikler ve uye hizmetleri icin resmi web sitemizi ziyaret edin.",
+    "Manisa İnşaat Malzemecileri Derneği — sektörün sesi, üyelerin gücü. Haberler, etkinlikler ve üye hizmetleri için resmi web sitemizi ziyaret edin.",
   keywords: [
-    "Manisa insaat malzemeleri",
-    "insaat dernegi",
+    "Manisa inşaat malzemeleri",
+    "inşaat derneği",
     "Manisa dernek",
-    "yapi malzemeleri",
-    "Cetin Gungor",
+    "yapı malzemeleri",
+    "Çetin Güngör",
   ],
-  authors: [{ name: "Cetin Gungor" }],
-  creator: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+  authors: [{ name: "Çetin Güngör" }],
+  creator: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
   robots: { index: true, follow: true },
   manifest: "/manifest.json",
   themeColor: "#1a2744",
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    siteName: "Cetin Gungor - Manisa Insaat Malzemecileri Dernegi",
+    siteName: "Çetin Güngör - Manisa İnşaat Malzemecileri Derneği",
   },
 };
 
@@ -79,10 +78,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col antialiased">
         <SessionProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <ScrollToTop />
+          <SiteKabugu footer={<Footer />}>{children}</SiteKabugu>
           <CookieConsent />
           <ServiceWorkerRegister />
         </SessionProvider>

@@ -18,13 +18,13 @@ interface Payment {
 const typeBadge: Record<string, { label: string; className: string }> = {
   AIDAT: { label: "Aidat", className: "bg-blue-50 text-blue-700 ring-1 ring-blue-200" },
   ETKINLIK: { label: "Etkinlik", className: "bg-green-50 text-green-700 ring-1 ring-green-200" },
-  DIGER: { label: "Diger", className: "bg-neutral-100 text-neutral-600 ring-1 ring-neutral-200" },
+  DIGER: { label: "Diğer", className: "bg-neutral-100 text-neutral-600 ring-1 ring-neutral-200" },
 };
 
 const statusBadge: Record<string, { label: string; className: string }> = {
   BEKLEMEDE: { label: "Beklemede", className: "bg-amber-50 text-amber-700 ring-1 ring-amber-200" },
-  ODENDI: { label: "Odendi", className: "bg-green-50 text-green-700 ring-1 ring-green-200" },
-  IPTAL: { label: "Iptal", className: "bg-red-50 text-red-700 ring-1 ring-red-200" },
+  ODENDI: { label: "Ödendi", className: "bg-green-50 text-green-700 ring-1 ring-green-200" },
+  IPTAL: { label: "İptal", className: "bg-red-50 text-red-700 ring-1 ring-red-200" },
 };
 
 function formatCurrency(amount: number): string {
@@ -38,6 +38,7 @@ function formatCurrency(amount: number): string {
 function formatDate(dateStr: string | null): string {
   if (!dateStr) return "-";
   return new Date(dateStr).toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -85,9 +86,9 @@ export default function OdemeGecmisPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-primary">Odeme Gecmisi</h1>
+        <h1 className="text-2xl font-bold text-primary">Ödeme Geçmişi</h1>
         <p className="text-sm text-neutral-400 mt-1">
-          Tum odemelerinizin detayli gecmisini goruntuleyin.
+          Tüm ödemelerinizin detaylı geçmişini görüntüleyin.
         </p>
       </div>
 
@@ -99,23 +100,23 @@ export default function OdemeGecmisPage() {
           onChange={(e) => setTypeFilter(e.target.value)}
           className="text-sm px-3 py-1.5 rounded-lg border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-secondary-300"
         >
-          <option value="ALL">Tum Turler</option>
+          <option value="ALL">Tüm Türler</option>
           <option value="AIDAT">Aidat</option>
           <option value="ETKINLIK">Etkinlik</option>
-          <option value="DIGER">Diger</option>
+          <option value="DIGER">Diğer</option>
         </select>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           className="text-sm px-3 py-1.5 rounded-lg border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-secondary-300"
         >
-          <option value="ALL">Tum Durumlar</option>
-          <option value="ODENDI">Odendi</option>
+          <option value="ALL">Tüm Durumlar</option>
+          <option value="ODENDI">Ödendi</option>
           <option value="BEKLEMEDE">Beklemede</option>
-          <option value="IPTAL">Iptal</option>
+          <option value="IPTAL">İptal</option>
         </select>
         <span className="text-xs text-neutral-400 ml-auto">
-          {filteredPayments.length} kayit
+          {filteredPayments.length} kayıt
         </span>
       </div>
 
@@ -123,13 +124,13 @@ export default function OdemeGecmisPage() {
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-neutral-100 overflow-hidden">
         <div className="px-5 py-4 border-b border-neutral-100 flex items-center gap-2">
           <History size={16} className="text-secondary-500" />
-          <h2 className="font-semibold text-primary text-sm">Tum Odemeler</h2>
+          <h2 className="font-semibold text-primary text-sm">Tüm Ödemeler</h2>
         </div>
 
         {filteredPayments.length === 0 ? (
           <div className="p-8 text-center">
             <Receipt size={40} className="text-neutral-200 mx-auto mb-3" />
-            <p className="text-sm text-neutral-400">Filtreye uygun odeme bulunamadi.</p>
+            <p className="text-sm text-neutral-400">Filtreye uygun ödeme bulunamadı.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -140,19 +141,19 @@ export default function OdemeGecmisPage() {
                     Tarih
                   </th>
                   <th className="text-left px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
-                    Aciklama
+                    Açıklama
                   </th>
                   <th className="text-right px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
                     Tutar
                   </th>
                   <th className="text-center px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
-                    Tur
+                    Tür
                   </th>
                   <th className="text-center px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
                     Durum
                   </th>
                   <th className="text-left px-5 py-3 text-xs font-semibold text-neutral-400 uppercase tracking-wide">
-                    Islem No
+                    İşlem No
                   </th>
                 </tr>
               </thead>

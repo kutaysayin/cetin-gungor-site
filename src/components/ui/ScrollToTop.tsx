@@ -24,7 +24,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-primary-600 text-white shadow-elevated hover:bg-primary-700 hover:shadow-glow-primary transition-all duration-200 cursor-pointer"
-          aria-label="Sayfa basina don"
+          aria-label="Sayfa başına dön"
         >
           <ArrowUp size={20} />
         </motion.button>

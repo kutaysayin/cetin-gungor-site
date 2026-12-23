@@ -64,7 +64,7 @@ export default function HeroSection() {
         <motion.div variants={itemVariants} className="mb-7">
           <span className="inline-flex items-center gap-2 bg-secondary/10 border border-secondary/30 backdrop-blur-sm text-secondary-300 rounded-full px-5 py-1.5 text-sm tracking-wide font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary-400 animate-pulse" />
-            Manisa Insaat Sektorunun Sesi
+            Manisa İnşaat Sektörünün Sesi
           </span>
         </motion.div>
 
@@ -74,9 +74,9 @@ export default function HeroSection() {
           className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6"
           style={{ textShadow: "0 2px 40px rgba(0,0,0,0.3)" }}
         >
-          Birlikte Guclu,{" "}
+          Birlikte Güçlü,{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary-300 to-secondary-500">
-            Birlikte Buyuk
+            Birlikte Büyük
           </span>
         </motion.h1>
 
@@ -85,8 +85,8 @@ export default function HeroSection() {
           variants={itemVariants}
           className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Manisa insaat malzemecileri olarak sektorumuzu ileriye tasiyoruz.
-          Uyelerimize mesleki destek, dayanisma ve gelecege kapi araliyoruz.
+          Manisa inşaat malzemecileri olarak sektörümüzü ileriye taşıyoruz.
+          Üyelerimize mesleki destek, dayanışma ve geleceğe kapı aralıyoruz.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -95,27 +95,27 @@ export default function HeroSection() {
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <Link
-            href="/uyelik"
+            href="/kayit"
             className="inline-flex items-center justify-center bg-gradient-to-r from-secondary-500 to-secondary-400 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-[var(--shadow-glow-secondary)] hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
           >
-            Uye Ol
+            Üye Ol
           </Link>
           <Link
             href="/hakkimizda"
             className="inline-flex items-center justify-center border-2 border-white/20 text-white/80 px-8 py-4 rounded-full text-lg hover:bg-white/10 hover:border-white/40 transition-all duration-300"
           >
-            Bizi Taniyin
+            Bizi Tanıyın
           </Link>
         </motion.div>
       </motion.div>
 
       {/* Scroll down indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1">
-        <span className="text-white/30 text-xs tracking-widest uppercase">Kesfet</span>
+        <span className="text-white/30 text-xs tracking-widest uppercase">Keşfet</span>
         <ChevronDown
           size={28}
           className="text-white/30 animate-bounce"
-          aria-label="Asagi kaydir"
+          aria-label="Aşağı kaydır"
         />
       </div>
     </section>

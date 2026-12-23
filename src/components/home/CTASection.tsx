@@ -21,28 +21,28 @@ export default function CTASection() {
           <div className="mb-5">
             <span className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white/60 rounded-full px-4 py-1.5 text-sm tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-secondary-400 animate-pulse" />
-              Uyeliginizi Baslatin
+              Üyeliğinizi Başlatın
             </span>
           </div>
 
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
             Siz de Ailemize{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary-300 to-secondary-500">
-              Katilin
+              Katılın
             </span>
           </h2>
 
           <p className="text-white/50 text-lg max-w-xl mx-auto mt-4 leading-relaxed">
-            Manisa insaat sektorunde birlikte daha gucluyuz. Uyelerimizin
-            yaninda olmak icin buradayiz.
+            Manisa inşaat sektöründe birlikte daha güçlüyüz. Üyelerimizin
+            yanında olmak için buradayız.
           </p>
 
           <div className="mt-8">
             <Link
-              href="/uyelik"
+              href="/kayit"
               className="inline-flex items-center justify-center bg-white text-primary-600 font-bold px-10 py-4 rounded-full text-lg hover:shadow-[var(--shadow-elevated)] hover:scale-[1.02] transition-all duration-300"
             >
-              Uyelik Basvurusu
+              Üyelik Başvurusu
             </Link>
           </div>
         </AnimatedSection>

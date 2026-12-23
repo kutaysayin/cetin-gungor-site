@@ -15,6 +15,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { hataMetni } from "@/lib/utils";
 
 interface Photo {
   id: string;
@@ -127,11 +128,11 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error ?? "Islem basarisiz");
+        toast.error(data.error ?? "İşlem başarısız");
         return;
       }
 
-      toast.success(editingAlbumId ? "Album guncellendi" : "Album eklendi");
+      toast.success(editingAlbumId ? "Albüm güncellendi" : "Albüm eklendi");
       resetAlbumForm();
 
       if (editingAlbumId) {
@@ -144,7 +145,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         setAlbums((prev) => [{ ...data.album, photos: [] }, ...prev]);
       }
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -156,11 +157,11 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
       const res = await fetch(`/api/admin/gallery/${deleteAlbumId}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Silme başarısız"));
       setAlbums((prev) => prev.filter((a) => a.id !== deleteAlbumId));
-      toast.success("Album silindi");
-    } catch {
-      toast.error("Silme basarisiz");
+      toast.success("Albüm silindi");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Silme başarısız" : (e as Error).message);
     }
     setDeleteAlbumId(null);
   }
@@ -182,7 +183,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
 
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error ?? "Fotograf eklenemedi");
+        toast.error(data.error ?? "Fotoğraf eklenemedi");
         return;
       }
 
@@ -194,9 +195,9 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         )
       );
       setPhotoForm(emptyPhotoForm);
-      toast.success("Fotograf eklendi");
+      toast.success("Fotoğraf eklendi");
     } catch {
-      toast.error("Sunucu hatasi olustu");
+      toast.error("Sunucu hatası oluştu");
     } finally {
       setSaving(false);
     }
@@ -209,7 +210,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         `/api/admin/gallery/${deletePhotoId.albumId}/photos?photoId=${deletePhotoId.photoId}`,
         { method: "DELETE" }
       );
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await hataMetni(res, "Silme başarısız"));
       setAlbums((prev) =>
         prev.map((a) =>
           a.id === deletePhotoId.albumId
@@ -222,9 +223,9 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
             : a
         )
       );
-      toast.success("Fotograf silindi");
-    } catch {
-      toast.error("Silme basarisiz");
+      toast.success("Fotoğraf silindi");
+    } catch (e) {
+      toast.error(e instanceof TypeError ? "Silme başarısız" : (e as Error).message);
     }
     setDeletePhotoId(null);
   }
@@ -241,7 +242,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-medium transition"
         >
           <Plus className="w-4 h-4" />
-          Yeni Album
+          Yeni Albüm
         </button>
       )}
 
@@ -253,7 +254,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         >
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-semibold text-neutral-800">
-              {editingAlbumId ? "Album Duzenle" : "Yeni Album"}
+              {editingAlbumId ? "Albüm Düzenle" : "Yeni Albüm"}
             </h2>
             <button
               type="button"
@@ -265,7 +266,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
-              label="Album Adi"
+              label="Albüm Adı"
               name="title"
               value={albumForm.title}
               onChange={handleAlbumChange}
@@ -280,7 +281,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
               placeholder="album-url-yolu"
             />
             <FormField
-              label="Aciklama"
+              label="Açıklama"
               name="description"
               type="textarea"
               value={albumForm.description}
@@ -288,7 +289,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
               rows={2}
             />
             <FormField
-              label="Kapak Gorseli URL"
+              label="Kapak Görseli URL"
               name="coverImage"
               type="url"
               value={albumForm.coverImage}
@@ -301,7 +302,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
               onClick={resetAlbumForm}
               className="px-4 py-2 text-sm font-medium border border-neutral-200 rounded-xl hover:bg-neutral-50 transition"
             >
-              Vazgec
+              Vazgeç
             </button>
             <button
               type="submit"
@@ -320,7 +321,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         {albums.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-card p-12 text-center text-neutral-400">
             <ImageIcon className="w-12 h-12 mx-auto mb-3" />
-            <p>Henuz album eklenmemis.</p>
+            <p>Henüz albüm eklenmemiş.</p>
           </div>
         ) : (
           albums.map((album) => (
@@ -348,8 +349,8 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
                       {album.title}
                     </h3>
                     <p className="text-xs text-neutral-400">
-                      {album.photos.length} fotograf &middot;{" "}
-                      {new Date(album.date).toLocaleDateString("tr-TR")}
+                      {album.photos.length} fotoğraf &middot;{" "}
+                      {new Date(album.date).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}
                     </p>
                   </div>
                 </button>
@@ -357,7 +358,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
                   <button
                     onClick={() => startEditAlbum(album)}
                     className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-primary-600 transition"
-                    title="Duzenle"
+                    title="Düzenle"
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
@@ -381,7 +382,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
                   >
                     <div className="flex-1 min-w-[200px]">
                       <FormField
-                        label="Fotograf URL"
+                        label="Fotoğraf URL"
                         name="url"
                         type="url"
                         value={photoForm.url}
@@ -392,11 +393,11 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
                     </div>
                     <div className="flex-1 min-w-[200px]">
                       <FormField
-                        label="Aciklama"
+                        label="Açıklama"
                         name="caption"
                         value={photoForm.caption}
                         onChange={handlePhotoChange}
-                        placeholder="Fotograf aciklamasi"
+                        placeholder="Fotoğraf açıklaması"
                       />
                     </div>
                     <button
@@ -412,7 +413,7 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
                   {/* Photos grid */}
                   {album.photos.length === 0 ? (
                     <p className="text-sm text-neutral-400 text-center py-4">
-                      Bu albumde henuz fotograf yok.
+                      Bu albümde henüz fotoğraf yok.
                     </p>
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -462,8 +463,8 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         open={!!deleteAlbumId}
         onClose={() => setDeleteAlbumId(null)}
         onConfirm={handleDeleteAlbum}
-        title="Album Sil"
-        message="Bu albumu ve tum fotograflarini silmek istediginizden emin misiniz? Bu islem geri alinamaz."
+        title="Albüm Sil"
+        message="Bu albümü ve tüm fotoğraflarını silmek istediğinizden emin mısınız? Bu işlem geri alınamaz."
         confirmText="Sil"
         danger
       />
@@ -471,8 +472,8 @@ export default function GalleryClient({ albums: initial }: { albums: Album[] }) 
         open={!!deletePhotoId}
         onClose={() => setDeletePhotoId(null)}
         onConfirm={handleDeletePhoto}
-        title="Fotograf Sil"
-        message="Bu fotografi silmek istediginizden emin misiniz?"
+        title="Fotoğraf Sil"
+        message="Bu fotoğrafı silmek istediğinizden emin mısınız?"
         confirmText="Sil"
         danger
       />
